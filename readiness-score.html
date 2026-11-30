@@ -6,7 +6,7 @@
 <title>AFL Readiness Score · VFL · Footy Lab</title>
 <meta name="description" content="Which VFL players are closest to AFL level? Each player gets a chance of playing AFL next season, tested against the players who actually made it.">
 <style>
-:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#1f8a4c;--accent-light:#ecebe9;--blue:#2f5f99;--text:#141414;--text-mid:#3d3d3a;--muted:#6f6e69;--muted-light:#9c9a94;--gold:#ca8a04;}
+:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#0f9a4f;--accent-light:#ecebe9;--blue:#2f63b8;--text:#141414;--text-mid:#3d3d3a;--muted:#6f6e69;--muted-light:#9c9a94;--gold:#ca8a04;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;font-size:15px;line-height:1.7;}
 a{color:inherit;text-decoration:none;}
@@ -61,7 +61,7 @@ select,input[type=text]{width:100%;font-family:"Inter",sans-serif;font-size:14px
 @media(max-width:780px){.ctrls{grid-template-columns:1fr 1fr;}.bt{grid-template-columns:1fr;}.row{grid-template-columns:26px 1fr 72px;}.bars{grid-column:2/4;grid-row:2;}.page{padding:32px 16px 72px;}}
 </style>
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f8a4c;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#0f9a4f;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -141,8 +141,8 @@ const D={"seasons": {"2024": [{"n": "Ted Clohesy", "t": "Geelong", "p": "Midfiel
 const YRS=['2026','2025','2024'];
 let st={yr:'2026',pos:'',club:'',q:'',noafl:true,u23:false,g8:false,lim:25};
 const $=id=>document.getElementById(id);
-const PC={'Key Forward':'#f2542d','Gen. Forward':'#ca8a04','Mid-Forward':'#0891b2','Midfielder':'#1f8a4c','Key Defender':'#2f5f99','Gen. Defender':'#7c3aed','Ruck':'#6f6e69'};
-function tier(s){if(s>=30)return['Next in line','#14663a'];if(s>=15)return['Genuine prospect','#1f8a4c'];if(s>=8)return['On the radar','#6f6e69'];return['Long way off','#9c9a94'];}
+const PC={'Key Forward':'#f2542d','Gen. Forward':'#ca8a04','Mid-Forward':'#0891b2','Midfielder':'#0f9a4f','Key Defender':'#2f63b8','Gen. Defender':'#7c3aed','Ruck':'#6f6e69'};
+function tier(s){if(s>=30)return['Next in line','#0b7a3e'];if(s>=15)return['Genuine prospect','#0f9a4f'];if(s>=8)return['On the radar','#6f6e69'];return['Long way off','#9c9a94'];}
 const pct=x=>x<1?'<1':Math.round(x);
 function bt(){const b=D.bt;const cal=b.cal;const mx=Math.max(...cal.map(c=>Math.max(c[2],c[3])));$('bt').innerHTML=
  `<div class="btc"><div class="btn">${b['2025'].top25} of 25</div><div class="btl">of the top 25 VFL-only players in 2025 played AFL in 2026. Across all ${b['2025'].n} of them it was ${b['2025'].base}%, about 2 in 25.</div></div>`+
@@ -186,7 +186,7 @@ function plot(f){
  [0,10,20,30,40,50,60,70,80,90,100].filter(t=>t>=x0).forEach(t=>g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="#eeede8"/><text x="${X(t)}" y="${H-B+18*FS}" text-anchor="middle" font-size="${12*FS}" fill="#6f6e69">${t}</text>`);
  for(let t=Math.ceil(y0*2)/2;t<=y1;t+=.5)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===0?'#d2d0c9':'#eeede8'}"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" font-size="${12*FS}" fill="#6f6e69">${t>0?'+':''}${t.toFixed(1)}</text>`;
  g+=`<text x="${(L+W-R)/2}" y="${H-8}" text-anchor="middle" font-size="${14*FS}" font-weight="600" fill="#3d3d3a">VFL level (percentile at his position)</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="${14*FS}" font-weight="600" fill="#3d3d3a">Projected AFL WAR per 20 games</text>`;
- const col=p=>p>=30?'#14663a':'#9fd5b4';
+ const col=p=>p>=30?'#0b7a3e':'#9fd5b4';
  const o=f.map((r,i)=>i).sort((a,b)=>f[a].pr-f[b].pr);
  o.forEach(i=>{const r=f[i],rad=(r.pr>=30?9:6.5)*FS,made=past&&r.nx>0;
   g+=`<circle data-i="${i}" cx="${X(r.lvl).toFixed(1)}" cy="${Y(r.pj).toFixed(1)}" r="${rad.toFixed(1)}" fill="${col(r.pr)}" fill-opacity=".95" stroke="${made?'#141414':'#ffffff'}" stroke-width="${made?2:.8}"/>`;});
@@ -195,7 +195,7 @@ function plot(f){
  $('plot').querySelectorAll('circle').forEach(c=>{const r=f[+c.dataset.i];
   c.onmouseenter=e=>{$('tip').innerHTML=`<b>${r.n}</b> · ${r.t} · ${r.p}<br>Chance: ${pct(r.pr)}% · VFL level ${r.lvl} · AFL projection ${(r.pj>=0?'+':'')+r.pj.toFixed(1)}`+(past?`<br>${r.nx>0?`Played ${r.nx} AFL games in ${+st.yr+1}`:`No AFL games in ${+st.yr+1}`}`:'');$('tip').style.opacity=1;mv(e);};
   c.onmousemove=mv;c.onmouseleave=()=>$('tip').style.opacity=0;});
- $('leg').innerHTML=[['#14663a','30%+ (in the list below)'],['#9fd5b4','15 to 30%']].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+(past?`<span><i style="background:#ffffff;border:2px solid #141414"></i>Played AFL in ${+st.yr+1}</span>`:'');
+ $('leg').innerHTML=[['#0b7a3e','30%+ (in the list below)'],['#9fd5b4','15 to 30%']].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+(past?`<span><i style="background:#ffffff;border:2px solid #141414"></i>Played AFL in ${+st.yr+1}</span>`:'');
 }
 function mv(e){const b=$('pw').getBoundingClientRect(),t=$('tip');let x=e.clientX-b.left+14,y=e.clientY-b.top+14;if(x+t.offsetWidth>b.width)x-=t.offsetWidth+28;t.style.left=x+'px';t.style.top=y+'px';}
 init();

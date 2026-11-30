@@ -7,7 +7,7 @@
   Lab.Views = Lab.Views || {};
   Lab.vs = Lab.vs || {};
   const esc = U.esc;
-  C.COL = { opp: '#137a40', their: '#7aa8d6', ours: '#2f2f2c', grid: '#e3e1db', muted: '#6f6e69' };
+  C.COL = { opp: '#137a40', their: '#7fa9e8', ours: '#2f2f2c', grid: '#e3e1db', muted: '#6f6e69' };
 
   C.empty = function (title, msg, need) {
     return `<div class="chart-empty"><svg viewBox="0 0 300 90" aria-hidden="true"><line x1="20" y1="75" x2="290" y2="75" stroke="#d2cfc6"/><line x1="20" y1="10" x2="20" y2="75" stroke="#d2cfc6"/>

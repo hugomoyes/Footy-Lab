@@ -1,58 +1,44 @@
-/* Club Lab: the Footy Lab print look.
-   Loaded after lab.css and team.css. Square, ruled and flat, with green kept for action and the active state. */
+/* Club Lab: the Footy Lab site look.
+   Loaded after lab.css and team.css. White cards on light grey, green for action and the active state. */
 
-/* square corners across the workspace (dots and step numbers stay round) */
-body.dam .wrap :is(*):not(.dot):not(.stepn):not(.wss i),body.dam .drawer,body.dam .drawer *:not(.dot):not(.stepn),body.dam #tip,body.dam .toast{border-radius:0!important}
-body.dam .wrap :is(.kpi,.tl-match,.fx,.pcard,.card,.secbox,.tf,.pl,.succ,.step,.tabs,.rv-nav,.filters .fsheet){box-shadow:none!important}
-body.dam .wrap :is(.kpi,.fx,.pcard,.card){background:var(--sheet);border-color:var(--rule-c)!important;border-top:2px solid var(--ink)!important}
-
-/* workspace header: an editorial headline on the paper */
-body.dam .ws{margin:28px 0 16px;padding:0 0 18px!important;border-bottom:1px solid var(--ink)}
-body.dam .ws h1{font-size:clamp(34px,4.8vw,64px)!important}
+/* workspace header: a headline under the ink rule */
+body.dam .ws{margin:30px 0 16px;padding:12px 0 18px!important}
+body.dam .ws h1{font-size:clamp(34px,4.6vw,60px)!important}
 body.dam .ws-meta{color:var(--soft)}
 body.dam .ws-cov{color:var(--ink-2);border-top-color:var(--rule-c)}
 body.dam .ws-cov b{color:var(--ink)}
 body.dam .ws-pick label{color:var(--soft)}
-body.dam .ws-pick select{background:var(--sheet);border:1px solid var(--ink)!important}
-body.dam .wss{border:1px solid var(--rule-c2);background:var(--sheet);color:var(--ink);font:700 13px/1 var(--f-cond);letter-spacing:.06em;text-transform:uppercase}
-body.dam .wss:hover{border-color:var(--ink);background:var(--sheet)}
-body.dam .wss i{border-color:var(--ink)}
+body.dam .ws-pick select{background:#fff;border:1px solid var(--rule-c2)!important}
+body.dam .wss{border:1px solid var(--rule-c2);background:#fff;color:var(--ink);font:600 13px/1 var(--f-body);border-radius:99px}
+body.dam .wss:hover{border-color:var(--ink);background:#fff}
+body.dam .wss i{border-color:var(--rule-c2)}
 body.dam .wss-progress i{background:var(--yellow);border-color:#b58a1d}
 body.dam .wss-complete i{background:var(--hot);border-color:var(--hot)}
 body.dam .wss-go{background:var(--hot)!important;border-color:var(--hot)!important;color:#fff!important}
 
-/* section tabs: underlined, on an ink rule */
-body.dam .tabs,body.dam .rv-nav{background:none;border:0;border-bottom:2px solid var(--ink);padding:0;gap:0}
-body.dam .tabs button,body.dam .rv-nav button{padding:13px 13px 11px;border-bottom:4px solid transparent;margin-bottom:-2px;font:700 14.5px/1 var(--f-cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-body.dam .tabs button:hover,body.dam .rv-nav button:hover{background:none;color:var(--ink);border-bottom-color:var(--rule-c2)}
+/* workspace picker: was white on green, now on the light page */
+body.dam .mode-seg{background:#e8ecea;border:0;padding:3px;border-radius:10px;gap:0}
+body.dam .mode-seg button{color:var(--ink-2);font:600 14px/1 var(--f-body);padding:10px 14px;border-radius:8px}
+body.dam .mode-seg button:hover{color:var(--ink)}
+body.dam .mode-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+body.dam .on-dark{background:#fff;border-color:var(--rule-c2);color:var(--ink)}
+body.dam .on-dark:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+
+/* section tabs: underlined in green */
+body.dam .tabs,body.dam .rv-nav{background:#fff;border:1px solid var(--rule-c);border-radius:12px;padding:0 8px;box-shadow:none}
+body.dam .tabs button,body.dam .rv-nav button{padding:14px 11px 11px;border-bottom:3px solid transparent;border-radius:0;font:600 14px/1 var(--f-body);color:var(--ink-2)}
+body.dam .tabs button:hover,body.dam .rv-nav button:hover{background:none;color:var(--ink)}
 body.dam .tabs button[aria-selected="true"],body.dam .rv-nav button.on{background:none;color:var(--hot-ink);border-bottom-color:var(--hot)}
-body.dam .tabs button[aria-selected="true"] .dot,body.dam .rv-nav button.on .dot{border-color:var(--hot)}
 body.dam .tabs .tgrp{color:var(--faint)}
 body.dam .tabs .count{background:var(--hot);color:#fff}
-body.dam .rv-nav .rv-rep{background:var(--hot);color:#fff;border-bottom-color:var(--hot)}
+body.dam .rv-nav .rv-rep{background:var(--hot);color:#fff;border-radius:8px;border-bottom-color:transparent}
 
-/* buttons */
-body.dam .btn{font:700 13.5px/1 var(--f-cond);letter-spacing:.07em;text-transform:uppercase;border-color:var(--ink);background:var(--sheet)}
-body.dam .btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-body.dam .btn.p{background:var(--ink);color:var(--paper)}
+/* cards and buttons */
+body.dam .wrap :is(.kpi,.fx,.pcard,.card,.secbox){box-shadow:none!important;border-color:var(--rule-c)!important;background:#fff}
+body.dam .btn{border-radius:8px}
 body.dam .btn.g{background:var(--hot);border-color:var(--hot)}
-body.dam .btn.g:hover{background:var(--ink);border-color:var(--ink)}
-body.dam .btn.ghost{background:transparent}
+body.dam .btn.g:hover{background:var(--hot-ink);border-color:var(--hot-ink)}
 
-/* tinted notes and chips: paper tints instead of white boxes */
-body.dam :is(.next,.shows,.fchip){background:var(--hot-tint);border-color:#a9d3b6}
-body.dam :is(.note-box,.drop,.chart-empty,.notes-list li){background:#f1f1ee}
-body.dam .filters .fsheet{background:rgba(252,252,250,.96);border-color:var(--ink)}
-body.dam .kpi b,body.dam .kpi strong{font-family:var(--f-cond)}
-
-/* workspace picker: was white-on-green, now ink on paper */
-body.dam .mode-seg{background:none;border:1px solid var(--ink);padding:0;gap:0}
-body.dam .mode-seg button{color:var(--ink);font:700 13.5px/1 var(--f-cond);letter-spacing:.07em;text-transform:uppercase;padding:10px}
-body.dam .mode-seg button:hover{background:#f1f1ee}
-body.dam .mode-seg button.on{background:var(--ink);color:var(--paper)}
-body.dam .on-dark{background:var(--sheet);border-color:var(--ink);color:var(--ink)}
-body.dam .on-dark:hover{background:var(--ink);color:var(--paper)}
-/* section heads inside the workspace read as headlines, not shouted caps */
-body.dam #main :is(h2,h3){text-transform:none!important;letter-spacing:-.015em}
-/* opposition in charts: The Athletic-style sky blue against Footy Lab green */
-:root body.dam,body.dam .wrap{--opp:#7aa8d6;--opp-soft:#dbe8f4;--team:var(--hot)}
+/* opposition in charts: sky blue against Footy Lab green */
+body.dam,body.dam .wrap{--opp:#7fa9e8;--opp-soft:#e3ecfa;--team:var(--hot);--team-soft:var(--hot-tint)}
+body.dam #main :is(h2,h3){text-transform:none!important;font-stretch:100%!important;letter-spacing:-.015em}

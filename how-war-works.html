@@ -6,7 +6,7 @@
 <title>How WAR Works | AFL WAR 2026 · Footy Lab</title>
 <meta name="description" content="How Footy Lab WAR works: the formula behind Wins Above Replacement for AFL players, step by step, with a worked example and the 2026 top 25 re-ranked.">
 <style>
-:root{--bg:#f1f0ec;--surface:#ffffff;--card:#ffffff;--border:#e3e1db;--accent:#1f8a4c;--accent2:#2f5f99;--text:#141414;--muted:#6f6e69;--green:#1f8a4c;--red:#2f5f99;--gold:#ca8a04;}
+:root{--bg:#f1f0ec;--surface:#ffffff;--card:#ffffff;--border:#e3e1db;--accent:#0f9a4f;--accent2:#2f63b8;--text:#141414;--muted:#6f6e69;--green:#0f9a4f;--red:#2f63b8;--gold:#ca8a04;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;line-height:1.5;}
 .page{max-width:1100px;margin:0 auto;padding:32px 20px 80px;}
@@ -27,16 +27,16 @@ h1 span{color:var(--accent);}
 .cat-block{margin-bottom:20px;}
 .cat-lbl{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;display:inline-block;margin-bottom:9px;}
 .cat-lbl.off{background:rgba(255,107,53,.1);color:#f2542d;border:1px solid rgba(255,107,53,.3);}
-.cat-lbl.trans{background:rgba(31,138,76,.07);color:#1f8a4c;border:1px solid rgba(31,138,76,.25);}
-.cat-lbl.def{background:rgba(61,220,132,.1);color:#1f8a4c;border:1px solid rgba(61,220,132,.3);}
+.cat-lbl.trans{background:rgba(15,154,79,.07);color:#0f9a4f;border:1px solid rgba(15,154,79,.25);}
+.cat-lbl.def{background:rgba(61,220,132,.1);color:#0f9a4f;border:1px solid rgba(61,220,132,.3);}
 .cat-lbl.con{background:rgba(136,136,255,.1);color:#8888ff;border:1px solid rgba(136,136,255,.3);}
-.cat-lbl.neg{background:rgba(255,71,87,.1);color:#2f5f99;border:1px solid rgba(255,71,87,.3);}
+.cat-lbl.neg{background:rgba(255,71,87,.1);color:#2f63b8;border:1px solid rgba(255,71,87,.3);}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;}
 .sr{background:var(--card);border:1px solid var(--border);padding:10px 13px;display:flex;align-items:flex-start;gap:11px;}
 .sn{flex:1;font-size:13px;}
 .sn small{display:block;font-family:"Archivo Condensed",sans-serif;font-size:9px;color:var(--muted);margin-top:1px;}
 .sw-val{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;white-space:nowrap;}
-.derived{font-family:"Archivo Condensed",sans-serif;font-size:7px;padding:1px 5px;border:1px solid rgba(31,138,76,.3);color:var(--accent);background:rgba(31,138,76,.05);margin-left:4px;vertical-align:middle;}
+.derived{font-family:"Archivo Condensed",sans-serif;font-size:7px;padding:1px 5px;border:1px solid rgba(15,154,79,.3);color:var(--accent);background:rgba(15,154,79,.05);margin-left:4px;vertical-align:middle;}
 .pipeline{background:var(--surface);border:1px solid var(--border);padding:14px 16px;margin-bottom:20px;}
 .pipe-ttl{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
 .steps{display:flex;flex-wrap:wrap;gap:0;align-items:center;}
@@ -49,19 +49,19 @@ h1 span{color:var(--accent);}
 .sw input:focus{border-color:var(--accent);}
 .si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;}
 .fbt{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:8px 11px;cursor:pointer;color:var(--muted);border:1px solid var(--border);background:var(--surface);transition:all .18s;white-space:nowrap;}
-.fbt.on{color:var(--accent);border-color:var(--accent);background:rgba(31,138,76,.04);}
+.fbt.on{color:var(--accent);border-color:var(--accent);background:rgba(15,154,79,.04);}
 .fbt:hover:not(.on){color:var(--text);}
 .ct{width:100%;border-collapse:collapse;font-size:13px;}
 .ct th{font-family:"Archivo Condensed",sans-serif;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
 .ct td{padding:8px 10px;border-bottom:1px solid rgba(30,30,46,.6);vertical-align:middle;}
-.ct tr:hover td{background:rgba(31,138,76,.02);}
+.ct tr:hover td{background:rgba(15,154,79,.02);}
 .nm{font-weight:500;}
 .tp{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 .wvv{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;line-height:1;}
 .rkb{font-family:"Archivo Condensed",sans-serif;font-size:10px;color:var(--muted);}
 .db{font-family:"Archivo Condensed",sans-serif;font-size:10px;padding:2px 6px;white-space:nowrap;}
-.dup{background:rgba(61,220,132,.1);color:#1f8a4c;border:1px solid rgba(61,220,132,.3);}
-.ddn{background:rgba(255,71,87,.1);color:#2f5f99;border:1px solid rgba(255,71,87,.3);}
+.dup{background:rgba(61,220,132,.1);color:#0f9a4f;border:1px solid rgba(61,220,132,.3);}
+.ddn{background:rgba(255,71,87,.1);color:#2f63b8;border:1px solid rgba(255,71,87,.3);}
 .deq{background:rgba(124,122,116,.1);color:var(--muted);border:1px solid rgba(124,122,116,.3);}
 .spkb{height:3px;background:var(--border);width:54px;margin-top:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:5px;}
 .spkf{height:100%;}
@@ -69,7 +69,7 @@ h1 span{color:var(--accent);}
 .t25grid{display:flex;flex-direction:column;gap:0;}
 .t25row{display:grid;grid-template-columns:44px 44px 48px 1fr 56px 52px 52px 52px 52px;align-items:center;gap:0;background:var(--card);border:1px solid var(--border);border-top:none;border-left:3px solid transparent;padding:8px 12px;transition:background .15s;}
 .t25row:first-child{border-top:1px solid var(--border);}
-.t25row:hover{background:rgba(31,138,76,.02);}
+.t25row:hover{background:rgba(15,154,79,.02);}
 .t25row.warhigh{border-left-color:var(--green);}
 .t25row.warlow{border-left-color:var(--red);}
 .t25row.agree{border-left-color:rgba(124,122,116,.3);}
@@ -113,7 +113,7 @@ h1 span{color:var(--accent);}
 .wx tr.tot td:last-child{font-family:"Archivo",sans-serif;font-size:26px}
 </style>
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f8a4c;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#0f9a4f;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -221,9 +221,9 @@ h1{font-size:clamp(40px,7vw,68px)}
     <p>Everything is measured per <strong>full game</strong>, not per game played. Full games are time on ground added up, so a player who plays 80% of every match for 20 matches has 16 full games. That stops sub-heavy and injury-shortened games counting the same as a full shift.</p>
     <p>Each player's raw value comes from three things:</p>
     <div class="stat-grid">
-      <div class="sr"><div class="sn">Champion Data equity<small>The change in scoring chance every time a player touches the ball. Covers kicking, handballing, marking, winning it at stoppages and creating shots. Already in points of margin.</small></div><div class="sw-val" style="color:#1f8a4c">&times;1</div></div>
-      <div class="sr"><div class="sn">Tackles<small>Equity misses defensive work done without the ball, so each tackle is worth a quarter of a point. Fitted against team defence numbers.</small></div><div class="sw-val" style="color:#1f8a4c">+0.25</div></div>
-      <div class="sr"><div class="sn">Defensive one-on-one losses<small>Losses above what's expected for how many contests a player stands in (0.274 losses per contest is the league norm). Losing more than that costs two points each.</small></div><div class="sw-val" style="color:#2f5f99">&minus;2.0</div></div>
+      <div class="sr"><div class="sn">Champion Data equity<small>The change in scoring chance every time a player touches the ball. Covers kicking, handballing, marking, winning it at stoppages and creating shots. Already in points of margin.</small></div><div class="sw-val" style="color:#0f9a4f">&times;1</div></div>
+      <div class="sr"><div class="sn">Tackles<small>Equity misses defensive work done without the ball, so each tackle is worth a quarter of a point. Fitted against team defence numbers.</small></div><div class="sw-val" style="color:#0f9a4f">+0.25</div></div>
+      <div class="sr"><div class="sn">Defensive one-on-one losses<small>Losses above what's expected for how many contests a player stands in (0.274 losses per contest is the league norm). Losing more than that costs two points each.</small></div><div class="sw-val" style="color:#2f63b8">&minus;2.0</div></div>
     </div>
     <p class="fm">Raw value = (equity + 0.25 &times; tackles &minus; 2.0 &times; extra one-on-one losses) &divide; full games</p>
   </div>
@@ -242,7 +242,7 @@ h1{font-size:clamp(40px,7vw,68px)}
     <h3><span>4</span>Minus replacement level</h3>
     <p>Replacement level is the player any club can call on for free: the fringe guys outside a club's top 25 for game time. They're the ones who come in when someone's hurt. Their average value, pooled across 2023 to 2026, is the baseline for each position. That's <strong>R</strong>.</p>
     <p>This is where position comes in. A replacement midfielder is still close to average, because there are plenty of decent mids who can't crack a best 22. A replacement key forward is a long way below average, because good ones are scarce. So the same raw number is worth more at a scarce position.</p>
-    <div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck</div><div class="sw-val" style="color:#1f8a4c">+0.15</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#1f8a4c"></i>Midfielder</div><div class="sw-val" style="color:#141414">-0.74</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward</div><div class="sw-val" style="color:#141414">-2.45</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2f5f99"></i>Key Defender</div><div class="sw-val" style="color:#141414">-2.67</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender</div><div class="sw-val" style="color:#141414">-2.95</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward</div><div class="sw-val" style="color:#141414">-3.39</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward</div><div class="sw-val" style="color:#141414">-4.00</div></div></div>
+    <div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck</div><div class="sw-val" style="color:#0f9a4f">+0.15</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder</div><div class="sw-val" style="color:#141414">-0.74</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward</div><div class="sw-val" style="color:#141414">-2.45</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender</div><div class="sw-val" style="color:#141414">-2.67</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender</div><div class="sw-val" style="color:#141414">-2.95</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward</div><div class="sw-val" style="color:#141414">-3.39</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward</div><div class="sw-val" style="color:#141414">-4.00</div></div></div>
     <p class="sm">Points per full game compared with an average player. Positions are labelled season by season, so a player who moves from half-back to the midfield is measured against midfielders that year.</p>
   </div>
 
@@ -276,9 +276,9 @@ h1{font-size:clamp(40px,7vw,68px)}
   <div class="hw">
     <h3>Does it work?</h3>
     <div class="stat-grid">
-      <div class="sr"><div class="sn">Club WAR vs wins<small>Correlation between a club's total WAR and its actual wins</small></div><div class="sw-val" style="color:#1f8a4c">0.97</div></div>
-      <div class="sr"><div class="sn">Predicting next season<small>Last year's WAR, applied to this year's lists, vs this year's results. Champion Data player ratings score 0.786, last year's ladder 0.683.</small></div><div class="sw-val" style="color:#1f8a4c">0.79</div></div>
-      <div class="sr"><div class="sn">Year-to-year stability<small>How well a player's WAR rate holds up from one season to the next, within his position</small></div><div class="sw-val" style="color:#1f8a4c">0.65</div></div>
+      <div class="sr"><div class="sn">Club WAR vs wins<small>Correlation between a club's total WAR and its actual wins</small></div><div class="sw-val" style="color:#0f9a4f">0.97</div></div>
+      <div class="sr"><div class="sn">Predicting next season<small>Last year's WAR, applied to this year's lists, vs this year's results. Champion Data player ratings score 0.786, last year's ladder 0.683.</small></div><div class="sw-val" style="color:#0f9a4f">0.79</div></div>
+      <div class="sr"><div class="sn">Year-to-year stability<small>How well a player's WAR rate holds up from one season to the next, within his position</small></div><div class="sw-val" style="color:#0f9a4f">0.65</div></div>
     </div>
   </div>
 
@@ -303,8 +303,8 @@ h1{font-size:clamp(40px,7vw,68px)}
 
 <script>
 const THE25=[{"afl_rank": 1, "name": "Nick Daicos", "team": "Collingwood", "pos": "Midfielder", "war": 1.43, "war_rank": 9, "rank_diff": -8, "whl": 18.018, "g": 22, "gl": 1.09, "di": 34.86, "ic": 2.77, "tk": 2.41, "si": 8.95}, {"afl_rank": 2, "name": "Marcus Bontempelli", "team": "Western Bulldogs", "pos": "Midfielder", "war": 2.0, "war_rank": 1, "rank_diff": 1, "whl": 18.568, "g": 22, "gl": 1.36, "di": 26.32, "ic": 2.59, "tk": 4.27, "si": 7.23}, {"afl_rank": 3, "name": "Luke Jackson", "team": "Fremantle", "pos": "Ruck", "war": 1.5, "war_rank": 7, "rank_diff": -4, "whl": 15.535, "g": 23, "gl": 1.04, "di": 18.3, "ic": 2.3, "tk": 5.35, "si": 7.7}, {"afl_rank": 4, "name": "Zak Butters", "team": "Port Adelaide", "pos": "Midfielder", "war": 1.3, "war_rank": 14, "rank_diff": -10, "whl": 17.971, "g": 17, "gl": 0.29, "di": 29.76, "ic": 4.06, "tk": 4.24, "si": 7.12}, {"afl_rank": 5, "name": "Nick Watson", "team": "Hawthorn", "pos": "Gen. Forward", "war": 1.89, "war_rank": 3, "rank_diff": 2, "whl": 15.243, "g": 21, "gl": 2.62, "di": 13.29, "ic": 1.57, "tk": 2.38, "si": 6.9}, {"afl_rank": 6, "name": "Will Ashcroft", "team": "Brisbane", "pos": "Midfielder", "war": 0.46, "war_rank": 178, "rank_diff": -172, "whl": 11.87, "g": 23, "gl": 0.7, "di": 28.74, "ic": 2.0, "tk": 3.39, "si": 7.57}, {"afl_rank": 7, "name": "Errol Gulden", "team": "Sydney", "pos": "Midfielder", "war": 0.34, "war_rank": 225, "rank_diff": -218, "whl": 13.691, "g": 11, "gl": 0.27, "di": 31.45, "ic": 2.82, "tk": 5.0, "si": 7.18}, {"afl_rank": 8, "name": "Jordan Dawson", "team": "Adelaide", "pos": "Midfielder", "war": 1.29, "war_rank": 15, "rank_diff": -7, "whl": 15.63, "g": 20, "gl": 1.1, "di": 26.3, "ic": 3.45, "tk": 5.65, "si": 6.35}, {"afl_rank": 9, "name": "Nasiah Wanganeen-Milera", "team": "St Kilda", "pos": "Midfielder", "war": 1.27, "war_rank": 18, "rank_diff": -9, "whl": 17.394, "g": 17, "gl": 1.12, "di": 29.12, "ic": 2.53, "tk": 2.59, "si": 7.59}, {"afl_rank": 10, "name": "Max Gawn", "team": "Melbourne", "pos": "Ruck", "war": 1.51, "war_rank": 6, "rank_diff": 4, "whl": 17.983, "g": 23, "gl": 0.52, "di": 21.7, "ic": 3.78, "tk": 1.91, "si": 6.7}, {"afl_rank": 11, "name": "Kysaiah Pickett", "team": "Melbourne", "pos": "Midfielder", "war": 1.43, "war_rank": 8, "rank_diff": 3, "whl": 15.296, "g": 23, "gl": 1.22, "di": 22.74, "ic": 2.3, "tk": 4.61, "si": 6.83}, {"afl_rank": 12, "name": "Harris Andrews", "team": "Brisbane", "pos": "Key Defender", "war": 1.16, "war_rank": 28, "rank_diff": -16, "whl": 12.005, "g": 20, "gl": 0.0, "di": 14.45, "ic": 7.15, "tk": 1.4, "si": 2.8}, {"afl_rank": 13, "name": "Isaac Heeney", "team": "Sydney", "pos": "Midfielder", "war": 1.92, "war_rank": 2, "rank_diff": 11, "whl": 18.73, "g": 20, "gl": 1.6, "di": 26.9, "ic": 3.25, "tk": 4.9, "si": 8.4}, {"afl_rank": 14, "name": "Bailey Smith", "team": "Geelong", "pos": "Midfielder", "war": 1.25, "war_rank": 19, "rank_diff": -5, "whl": 15.327, "g": 22, "gl": 0.5, "di": 32.64, "ic": 3.41, "tk": 4.73, "si": 7.18}, {"afl_rank": 15, "name": "Josh Treacy", "team": "Fremantle", "pos": "Key Forward", "war": 1.35, "war_rank": 12, "rank_diff": 3, "whl": 11.483, "g": 23, "gl": 2.35, "di": 12.91, "ic": 1.61, "tk": 2.3, "si": 6.87}, {"afl_rank": 16, "name": "Izak Rankine", "team": "Adelaide", "pos": "Midfielder", "war": 1.21, "war_rank": 22, "rank_diff": -6, "whl": 15.18, "g": 20, "gl": 1.15, "di": 23.95, "ic": 2.8, "tk": 4.15, "si": 6.1}, {"afl_rank": 17, "name": "Caleb Serong", "team": "Fremantle", "pos": "Midfielder", "war": 1.22, "war_rank": 21, "rank_diff": -4, "whl": 14.21, "g": 20, "gl": 0.5, "di": 24.65, "ic": 2.8, "tk": 4.95, "si": 6.5}, {"afl_rank": 18, "name": "Shai Bolton", "team": "Fremantle", "pos": "Midfielder", "war": 1.24, "war_rank": 20, "rank_diff": -2, "whl": 14.064, "g": 22, "gl": 0.95, "di": 22.73, "ic": 1.68, "tk": 3.41, "si": 7.41}, {"afl_rank": 19, "name": "Ed Richards", "team": "Western Bulldogs", "pos": "Midfielder", "war": 1.61, "war_rank": 5, "rank_diff": 14, "whl": 18.073, "g": 22, "gl": 0.86, "di": 26.0, "ic": 1.82, "tk": 4.41, "si": 7.0}, {"afl_rank": 20, "name": "Logan Morris", "team": "Brisbane", "pos": "Key Forward", "war": 0.92, "war_rank": 46, "rank_diff": -26, "whl": 9.964, "g": 22, "gl": 2.86, "di": 11.77, "ic": 0.64, "tk": 1.73, "si": 7.23}, {"afl_rank": 21, "name": "Charlie Curnow", "team": "Sydney", "pos": "Key Forward", "war": 0.93, "war_rank": 45, "rank_diff": -24, "whl": 10.686, "g": 22, "gl": 3.14, "di": 11.41, "ic": 0.91, "tk": 1.0, "si": 6.73}, {"afl_rank": 22, "name": "Sam Walsh", "team": "Carlton", "pos": "Midfielder", "war": 0.53, "war_rank": 147, "rank_diff": -125, "whl": 12.835, "g": 23, "gl": 0.35, "di": 28.65, "ic": 2.96, "tk": 4.09, "si": 7.0}, {"afl_rank": 23, "name": "Lachie Neale", "team": "Brisbane", "pos": "Midfielder", "war": 1.08, "war_rank": 31, "rank_diff": -8, "whl": 15.204, "g": 23, "gl": 0.22, "di": 30.0, "ic": 2.78, "tk": 2.57, "si": 6.91}, {"afl_rank": 24, "name": "Jai Newcombe", "team": "Hawthorn", "pos": "Midfielder", "war": 1.17, "war_rank": 25, "rank_diff": -1, "whl": 15.252, "g": 23, "gl": 0.35, "di": 25.96, "ic": 2.52, "tk": 3.78, "si": 6.43}, {"afl_rank": 25, "name": "Zac Bailey", "team": "Brisbane", "pos": "Mid-Forward", "war": 1.37, "war_rank": 11, "rank_diff": 14, "whl": 14.245, "g": 22, "gl": 1.41, "di": 21.73, "ic": 1.45, "tk": 2.77, "si": 7.27}];
-const PC={"Key Forward": "#f2542d", "Gen. Forward": "#ca8a04", "Mid-Forward": "#0891b2", "Midfielder": "#1f8a4c", "Key Defender": "#2f5f99", "Gen. Defender": "#7c3aed", "Ruck": "#6f6e69"};
-function wc(w){return w<0?'#2f5f99':w<0.25?'#9c9a94':w<0.6?'var(--text)':w<1.0?'#1f8a4c':'var(--accent)';}
+const PC={"Key Forward": "#f2542d", "Gen. Forward": "#ca8a04", "Mid-Forward": "#0891b2", "Midfielder": "#0f9a4f", "Key Defender": "#2f63b8", "Gen. Defender": "#7c3aed", "Ruck": "#6f6e69"};
+function wc(w){return w<0?'#2f63b8':w<0.25?'#9c9a94':w<0.6?'var(--text)':w<1.0?'#0f9a4f':'var(--accent)';}
 
 function showTab(id,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));

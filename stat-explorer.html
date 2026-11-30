@@ -6,7 +6,7 @@
 <title>AFL Stat Explorer · 2024 to 2026 · Footy Lab</title>
 <meta name="description" content="58 stats for every AFL player from 2024 to 2026, plus every VFL player in 2026. Filter, sort, compare players within their position and plot any two stats.">
 <style>
-:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#1f8a4c;--accent-light:#ecebe9;--text:#141414;--text-mid:#3d3d3a;--muted:#6f6e69;--muted-light:#9c9a94;}
+:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#0f9a4f;--accent-light:#ecebe9;--text:#141414;--text-mid:#3d3d3a;--muted:#6f6e69;--muted-light:#9c9a94;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;font-size:15px;line-height:1.7;}
 a{color:inherit;text-decoration:none;}
@@ -23,7 +23,7 @@ h2.sec{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase
 .ybtn,.chip,.tg{font-family:"Archivo Condensed",sans-serif;font-size:14px;font-weight:600;background:var(--surface);border:1px solid var(--border);color:var(--text-mid);padding:6px 12px;border-radius:4px;cursor:pointer;}
 .chip{font-size:13px;padding:4px 10px;font-weight:500;}
 .ybtn.on,.tg.on{background:var(--accent);border-color:var(--accent);color:#ffffff;}
-.chip.on{background:var(--accent-light);border-color:var(--accent);color:#0e4a2a;font-weight:600;}
+.chip.on{background:var(--accent-light);border-color:var(--accent);color:#0a5c30;font-weight:600;}
 select,input[type=text]{width:100%;font-family:"Inter",sans-serif;font-size:14px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text);}
 input[type=range]{width:100%;accent-color:var(--accent);}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
@@ -78,7 +78,7 @@ td.pv{font-family:"Archivo Condensed",sans-serif;font-weight:600;font-size:15px;
 .cdd small{color:var(--muted);font-family:"Archivo Condensed",sans-serif;margin-left:6px;}
 .tools .sep{width:1px;height:26px;background:var(--border);margin:0 4px;}
 .pin{font-family:"Archivo Condensed",sans-serif;font-size:12px;font-weight:700;border:1px solid var(--border);background:#ffffff;color:var(--muted);border-radius:4px;padding:0 6px;margin-right:6px;cursor:pointer;line-height:18px;}
-.pin.on{background:#2f5f99;border-color:#2f5f99;color:#ffffff;}
+.pin.on{background:#2f63b8;border-color:#2f63b8;color:#ffffff;}
 .rl{font-family:"Archivo Condensed",sans-serif;font-size:11px;color:var(--accent);margin-left:6px;font-weight:600;}
 .rl:hover{text-decoration:underline;}
 .tray{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:max-content;z-index:50;background:var(--text);color:#ffffff;border-radius:10px;padding:10px 12px;display:none;align-items:center;gap:10px;flex-wrap:wrap;max-width:94vw;font-size:14px;}
@@ -98,7 +98,7 @@ td.pv{font-family:"Archivo Condensed",sans-serif;font-weight:600;font-size:15px;
 .dual{display:flex;height:8px;gap:2px;}
 .dual i{display:block;height:100%;}
 .dual .l{display:flex;justify-content:flex-end;flex:1;background:#f1f0ec;border-radius:4px 0 0 4px;}.dual .r{flex:1;background:#f1f0ec;border-radius:0 4px 4px 0;}
-.dual .l i{background:#2f5f99;border-radius:4px 0 0 4px;}.dual .r i{background:#f2542d;border-radius:0 4px 4px 0;}
+.dual .l i{background:#2f63b8;border-radius:4px 0 0 4px;}.dual .r i{background:#f2542d;border-radius:0 4px 4px 0;}
 .cg{font-family:"Archivo Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px;}
 .hd{cursor:help;border-bottom:1px dotted #9c9a94;}
 .deftip{position:absolute;z-index:60;max-width:280px;background:#ffffff;border:1px solid var(--border);box-shadow:0 6px 20px rgba(20,20,20,.12);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.45;color:var(--text-mid);pointer-events:none;opacity:0;transition:opacity .1s;}
@@ -112,7 +112,7 @@ td.pv{font-family:"Archivo Condensed",sans-serif;font-weight:600;font-size:15px;
 @media(max-width:860px){.ctrls{grid-template-columns:1fr 1fr;}.leaders{grid-template-columns:repeat(2,1fr);}.pick-g{grid-template-columns:1fr;}.page{padding:32px 14px 72px;}.sc-ctrls{grid-template-columns:1fr;}}
 </style>
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f8a4c;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#0f9a4f;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -162,7 +162,7 @@ h1,h2,h3{text-wrap:balance}
   <div class="meta">Every AFL player · 58 stats · Per game or TOG-adjusted · Three seasons · Finals included</div></header>
   <p class="intro">Pick your season, filter it down, choose your stats from the Stats menu and sort. Cells are shaded by how a player ranks against others in his position, so the standouts jump off the page. Then plot any two stats against each other underneath.</p>
 
-  <p class="intro" id="vflNote" style="display:none;margin-top:-10px">VFL numbers are 2026 season averages. Fewer stats are published for the VFL than the AFL, and there's no time on ground, so the TOG-adjusted view is AFL only. Players who played for two clubs show combined numbers under the club they played most for. Footy Lab WAR for the VFL is the 2026 model: <a href="how-vfl-war-works.html" style="color:#1f8a4c;font-weight:600">how VFL WAR works</a>.</p>
+  <p class="intro" id="vflNote" style="display:none;margin-top:-10px">VFL numbers are 2026 season averages. Fewer stats are published for the VFL than the AFL, and there's no time on ground, so the TOG-adjusted view is AFL only. Players who played for two clubs show combined numbers under the club they played most for. Footy Lab WAR for the VFL is the 2026 model: <a href="how-vfl-war-works.html" style="color:#0f9a4f;font-weight:600">how VFL WAR works</a>.</p>
   <div class="ctrls">
     <div><div class="lbl">League · season</div><div class="years"><span class="years" id="lgs"></span><span class="years" id="years"></span></div></div>
     <div><div class="lbl">Position</div><select id="pos"><option value="">All positions</option></select></div>
@@ -210,7 +210,7 @@ h1,h2,h3{text-wrap:balance}
     <p>Shading shows where each number ranks. "vs position" compares a player only with others in his position who meet your filters, so a key defender's 4 marks is judged against key defenders, not midfielders. "vs all players" compares everyone with everyone. Green means above the middle, deeper green is closer to the top; pink means below the middle. For clangers, turnovers, frees against and one-on-one loss %, lower is better, so the colours flip. Turn it off for a plain table.</p>
     <p><b>TOG-adjusted</b> scales each counting stat up to a full game by dividing it by time on ground: a player with 20 disposals at 80% time on ground shows 20 ÷ 0.8 = 25. It's fairer to players who spend time on the bench or come on as the sub. Percentages, ratings and Footy Lab WAR aren't adjusted, and players under 50% time on ground are hidden in this view because their numbers would blow out.</p>
     <p>Every view can be shared. Copy link saves your season, filters, columns, sort and compared players into the address, so whoever opens it sees exactly what you see. Download CSV gives you the whole filtered table.</p>
-    <p>Footy Lab WAR is a season total built on home and away games only, so it can't be compared directly with the per-game stats beside it. It's the v37 model, shown for 2024, 2025 and 2026. 1.0 WAR is about one extra win. <a href="how-war-works.html" style="color:#1f8a4c;font-weight:600">How WAR works</a></p>
+    <p>Footy Lab WAR is a season total built on home and away games only, so it can't be compared directly with the per-game stats beside it. It's the v37 model, shown for 2024, 2025 and 2026. 1.0 WAR is about one extra win. <a href="how-war-works.html" style="color:#0f9a4f;font-weight:600">How WAR works</a></p>
   </div>
 </div>
 <script>
@@ -220,7 +220,7 @@ const DEF={"ScoreLaunches": "Starting a chain of play that ends in a score.", "T
 const LG=new URLSearchParams(location.hash.slice(1)).get('lg')==='vfl'?'vfl':'afl';const D=LG==='vfl'?DV:DA;
 const ST=D.stats,KI={};ST.forEach((s,i)=>KI[s[0]]=i);
 const LOW=new Set(['Clangers','Turnovers','FreesAgainst','ContestDefensiveLossPercentage']);
-const PC={'Key Forward':'#f2542d','Gen. Forward':'#f59e0b','Mid-Forward':'#1f8a4c','Midfielder':'#14663a','Key Defender':'#2f5f99','Gen. Defender':'#0891b2','Ruck':'#7c3aed'};
+const PC={'Key Forward':'#f2542d','Gen. Forward':'#f59e0b','Mid-Forward':'#0f9a4f','Midfielder':'#0b7a3e','Key Defender':'#2f63b8','Gen. Defender':'#0891b2','Ruck':'#7c3aed'};
 const YRS=Object.keys(D.seasons).sort().reverse();if(LG==='vfl')PC['No position']='#9c9a94';
 let st={tog:false,pins:[],yr:YRS[0],pos:'',club:'',mg:8,q:'',cols:['Disposals','Goals_Avg','TotalClearances','Tackles','Intercepts','MetresGained','war'],sort:'Disposals',dir:-1,shade:'pos',lim:50,sel:null,sx:'Disposals',sy:'MetresGained'};
 const $=id=>document.getElementById(id);
@@ -299,7 +299,7 @@ function posPct(r,y,k){const x=v(r,k);if(x==null)return null;const a=D.seasons[y
  let lo=0;while(lo<a.length&&a[lo]<x)lo++;let p=Math.round(lo/a.length*100);return LOW.has(k)?100-p:p;}
 function compare(){const el=$('cmp');if(st.pins.length<2){el.style.display='none';return;}el.style.display='block';
  const [A,B]=st.pins.map(id=>{const[n,t,y]=id.split('|');return{r:byId(id),y};});
- const head=x=>`<div class="cmpp" style="border-top:3px solid ${x===A?'#2f5f99':'#2f5f99'}"><div class="nm">${x.r[0]}</div><div class="pt" style="color:${PC[x.r[2]]}">${x.r[1]} · ${x.r[2]} · ${x.y} · ${x.r[3]} games${x.r[4]?` · ${Math.round(x.r[4])}% TOG`:''}</div></div>`;
+ const head=x=>`<div class="cmpp" style="border-top:3px solid ${x===A?'#2f63b8':'#2f63b8'}"><div class="nm">${x.r[0]}</div><div class="pt" style="color:${PC[x.r[2]]}">${x.r[1]} · ${x.r[2]} · ${x.y} · ${x.r[3]} games${x.r[4]?` · ${Math.round(x.r[4])}% TOG`:''}</div></div>`;
  let h=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="sec" style="margin:0">Head to head</h2><div style="display:flex;gap:6px"><a class="tg" href="${radar(A.r[0],A.y,B.r[0],B.y)}" target="_blank" rel="noopener">Open both on radar ↗</a><button class="tg" id="cmpX">Close</button></div></div>
  <div class="cmph">${head(A)}${head(B)}</div><div class="hint">${st.tog?'TOG-adjusted. ':''}Green marks the better number. Small figures are each player's percentile in his position that season.</div>`;
  const groups=[...new Set(ST.map(s=>s[2]))];let wa=0,wb=0;
@@ -307,11 +307,11 @@ function compare(){const el=$('cmp');if(st.pins.length<2){el.style.display='none
   ks.forEach(k=>{const a=v(A.r,k),b=v(B.r,k);let wA=false,wB=false;if(a!=null&&b!=null&&a!==b){const better=LOW.has(k)?a<b:a>b;wA=better;wB=!better;if(wA)wa++;else wb++;}
    const pa=posPct(A.r,A.y,k),pb=posPct(B.r,B.y,k);
    h+=`<div class="cr"><span ${DEF[k]?`class="hd" data-def="${k}"`:''}>${ST[KI[k]][1]}</span><span class="a ${wA?'w':''}"><span class="pc">${pa==null?'':pa}</span>${fmt(k,a)}</span><span class="dual"><span class="l"><i style="width:${pa||0}%"></i></span><span class="r"><i style="width:${pb||0}%"></i></span></span><span class="b ${wB?'w':''}">${fmt(k,b)}<span class="pc">${pb==null?'':pb}</span></span></div>`;});});
- h=h.replace('<div class="cmph">',`<div class="hint" style="margin:6px 0 0"><b style="color:#2f5f99">${A.r[0].split(' ').slice(1).join(' ')}</b> wins ${wa} stats, <b style="color:#f2542d">${B.r[0].split(' ').slice(1).join(' ')}</b> wins ${wb}.</div><div class="cmph">`);
+ h=h.replace('<div class="cmph">',`<div class="hint" style="margin:6px 0 0"><b style="color:#2f63b8">${A.r[0].split(' ').slice(1).join(' ')}</b> wins ${wa} stats, <b style="color:#f2542d">${B.r[0].split(' ').slice(1).join(' ')}</b> wins ${wb}.</div><div class="cmph">`);
  el.innerHTML=h;$('cmpX').onclick=()=>{st.pins=[];render();};}
 function pctMap(R){const M={};st.cols.forEach(k=>{const groups={};R.forEach(r=>{const x=v(r,k);if(x==null)return;const g=st.shade==='pos'?r[2]:'all';(groups[g]=groups[g]||[]).push(x);});
  Object.values(groups).forEach(a=>a.sort((p,q)=>p-q));M[k]=(r)=>{const x=v(r,k);if(x==null)return null;const a=groups[st.shade==='pos'?r[2]:'all'];let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<x)lo=m+1;else hi=m;}let h=lo;while(h<a.length&&a[h]===x)h++;let p=(lo+h)/2/a.length;return LOW.has(k)?1-p:p;};});return M;}
-function shade(p){if(p==null||st.shade==='off')return'';const a=Math.max(0,(p-.5)*2);return p>=.5?`background:rgba(31,138,76,${(a*.55).toFixed(3)})`:`background:rgba(47,95,153,${((.5-p)*2*.16).toFixed(3)})`;}
+function shade(p){if(p==null||st.shade==='off')return'';const a=Math.max(0,(p-.5)*2);return p>=.5?`background:rgba(15,154,79,${(a*.55).toFixed(3)})`:`background:rgba(47,99,184,${((.5-p)*2*.16).toFixed(3)})`;}
 function sorted(R){const k=st.sort;return R.slice().sort((a,b)=>{const x=v(a,k),y=v(b,k);if(x==null)return 1;if(y==null)return -1;return st.dir*(x-y);});}
 function render(){
  document.querySelectorAll('#years .ybtn').forEach(b=>b.classList.toggle('on',b.dataset.y===st.yr));

@@ -28,256 +28,235 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#fcfcfa">
-<link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/dam.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :where(h1,h2,h3,p,ul,ol,figure){margin:0}
 :where(ul,ol){padding:0;list-style:none}
-.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
-.k{font:500 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.kr{font:700 13px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--hot-ink)}
-.go{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)!important;text-decoration:none!important;padding:13px 16px;border:1.5px solid var(--ink);transition:background .15s,color .15s}
-.go:hover{background:var(--ink);color:var(--paper)!important}
-.go.solid{background:var(--hot);border-color:var(--hot);color:#fff!important}
-.go.solid:hover{background:var(--ink);border-color:var(--ink)}
-.tl{font:700 15px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink)!important;text-decoration:none!important}
-.tl:hover{text-decoration:underline!important;text-underline-offset:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.k{font:500 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.kg{font:700 11.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot)}
+.num{font-family:var(--f-disp);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:13px 18px;border-radius:10px;font:700 15px var(--f-body);text-decoration:none!important;color:var(--ink)!important;background:#fff;border:1px solid var(--rule-c2);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--hot);border-color:var(--hot);color:#fff!important}.btn.go:hover{background:var(--hot-ink);border-color:var(--hot-ink)}
 
-/* ---------- front page ---------- */
-.front{padding-top:30px}
-.dateline{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--rule-c)}
-.fp{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;padding:40px 0 44px;align-items:end;border-bottom:4px solid var(--ink)}
-.fp h1{font:700 clamp(58px,9.4vw,150px)/.86 var(--f-serif);letter-spacing:-.05em;font-variation-settings:"opsz" 60}
-.fp h1 em{display:block;font-style:italic;font-weight:500;color:var(--hot-ink)}
-.fp-side{padding-left:28px;border-left:1px solid var(--ink)}
-.fp-side p{font:400 21px/1.42 var(--f-serif);color:var(--ink-2)}
-.fp-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.figs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:2px solid var(--ink)}
-.figs li{padding:12px 10px 0 0}
-.figs li+li{padding-left:12px;border-left:1px solid var(--rule-c)}
-.figs b{display:block;font:800 46px/.9 var(--f-cond);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.figs li:first-child b{color:var(--hot)}
+/* hero: the ground behind the name */
+.hero{position:relative;background:#fff;overflow:hidden}
+.hero-ground{position:absolute;left:0;right:0;top:56px;bottom:40px;z-index:0}.hero-ground svg{width:100%;height:100%}
+.dateline{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;padding:14px 0 10px;border-bottom:1px solid var(--rule-c)}
+.hero-in{position:relative;z-index:2;min-height:600px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 0 70px}
+.hero h1{font:900 clamp(52px,7.8vw,116px)/.84 var(--f-disp);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 0 18px #fff,0 0 3px #fff}
+.hero .tag{margin-top:14px;font-size:clamp(34px,4.2vw,60px);line-height:1;color:var(--hot);text-shadow:0 0 14px #fff,0 0 3px #fff}
+.hero p.lede{margin:16px auto 0;max-width:40ch;font-size:17px;line-height:1.5;color:var(--ink-2);text-shadow:0 0 10px #fff,0 0 3px #fff}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.figs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--rule-c);border-top:3px solid var(--ink);margin:-30px 0 0;box-shadow:var(--lift-2)}
+.figs li{padding:18px 22px 16px}.figs li+li{border-left:1px solid var(--rule-c)}
+.figs b{display:block;font-size:clamp(34px,4vw,52px);line-height:.9}
+.figs li:first-child b{color:var(--hot)}.figs span{display:block;margin-top:9px}
+.hero-pad{background:linear-gradient(#fff 50%,var(--paper) 50%)}
 
-/* the hero graphic */
-.g{border-top:4px solid var(--ink);padding-top:14px}
-.g-sec .g-head h2{font-size:clamp(32px,4.2vw,56px);line-height:.98;letter-spacing:-.035em}
-.g-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:6px}
-.g-head h2{font:700 clamp(24px,2.6vw,34px)/1.05 var(--f-serif);letter-spacing:-.02em}
-.g-head p{max-width:52ch;color:var(--soft);font-size:14.5px;line-height:1.45;text-align:right}
-.g-key{display:flex;gap:18px;margin:10px 0 0}
-.g-key span{display:inline-flex;align-items:center;gap:7px}
-.g-key i{width:12px;height:12px;display:inline-block}
-#ladder{position:relative;margin-top:8px}
+/* sections */
+.sec{padding-top:90px}
+.sh{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,40ch);gap:18px;align-items:end;padding-top:12px;border-top:4px solid var(--ink);margin-bottom:22px}
+.sn{align-self:start;padding-top:4px;font:800 15px var(--f-disp);color:var(--hot)}
+.sh .kg{display:block;margin-bottom:10px}
+.sh h2{font:900 clamp(32px,4vw,54px)/.95 var(--f-disp);letter-spacing:-.035em}
+.sh p{color:var(--ink-2);line-height:1.5;padding-bottom:4px}
+.box{background:#fff;border:1px solid var(--rule-c);border-radius:14px}
+
+/* the WAR chart */
+.ladder-c{padding:18px 24px 14px}
+.lc-key{display:flex;justify-content:flex-end;gap:16px}.lc-key span{display:inline-flex;align-items:center;gap:7px}.lc-key i{width:12px;height:12px;display:inline-block;border-radius:2px}
 #ladder svg{display:block;width:100%;height:auto;overflow:visible}
-#ladder .ax{font:500 10.5px var(--f-mono);fill:var(--soft)}
-#ladder .an-n{font:700 17px var(--f-serif);fill:var(--ink)}
-#ladder .an-v{font:800 26px var(--f-cond);fill:var(--hot-ink)}
-#ladder .an-s{font:500 10.5px var(--f-mono);fill:var(--soft);letter-spacing:.06em;text-transform:uppercase}
-#ladder .an-b{font:700 14px var(--f-cond);fill:var(--ink);letter-spacing:.04em;text-transform:uppercase}
-.g-src{display:flex;justify-content:space-between;gap:16px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule-c)}
-.mlist{display:none}
-.mlist li{display:grid;grid-template-columns:28px minmax(0,1fr) 52px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule-c)}
-.mlist .r{font:800 18px var(--f-cond);color:var(--faint)}
-.mlist .n{font:600 15px/1.2 var(--f-body)}
-.mlist .n small{display:block;margin-top:2px;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.mlist .bar{grid-column:2/3;height:6px;background:var(--hot)}
-.mlist .v{grid-row:1/3;grid-column:3;text-align:right;font:800 24px var(--f-cond);color:var(--hot-ink)}
+#ladder .ax{font:500 10.5px var(--f-mono);fill:var(--faint)}
+#ladder .an-v{font:800 26px var(--f-disp);fill:var(--hot-ink)}
+#ladder .an-n{font:700 15px var(--f-body);fill:var(--ink)}
+#ladder .an-s{font:500 10.5px var(--f-mono);fill:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+#ladder .an-b{font:800 14px var(--f-disp);fill:var(--ink)}
+.callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.callouts b{display:block;font:800 20px var(--f-disp);color:var(--hot-ink)}
+.callouts span{display:block;font-weight:700;font-size:12.5px;line-height:1.2}
+.callouts small{display:block;margin-top:2px;font:500 9.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+.lc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule-c)}
+.lc-foot a{color:var(--hot-ink);font-weight:700;text-decoration:none;font-size:14px}
 
-/* ---------- sections ---------- */
-.sec{padding-top:92px}
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40ch);gap:32px;align-items:end;padding-top:12px;border-top:4px solid var(--ink);margin-bottom:28px}
-.sh .kr{display:block;margin-bottom:12px}
-.sh h2{font:700 clamp(36px,5vw,68px)/.95 var(--f-serif);letter-spacing:-.04em;font-variation-settings:"opsz" 60}
-.sh h2 em{font-style:italic;font-weight:500;color:var(--hot-ink)}
-.sh p{color:var(--ink-2);font:400 17px/1.45 var(--f-serif)}
+/* Club Lab */
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:32px;background:linear-gradient(120deg,#0c3a22,#0f5a33);color:#fff;border:0}
+.lab .kg{color:#7cf0ae}
+.lab h3{font:900 clamp(30px,3.4vw,46px)/.95 var(--f-disp);letter-spacing:-.03em;margin:10px 0 14px}
+.lab h3 .acc{color:#7cf0ae}
+.lab p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.5}
+.lab ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.lab li{padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.8)}
+.lab li b{display:block;color:#fff}
+.lab figure img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.lab figcaption{display:flex;gap:10px;margin-top:12px;color:rgba(255,255,255,.7);font-size:13.5px}
+.lab figcaption b{font:600 11px/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.lab .acts{justify-content:flex-start}
+.lab .btn{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.4)}.lab .btn:hover{border-color:#fff}
+.lab .btn.go{background:#fff;color:var(--ink)!important;border-color:#fff}
 
-/* ---------- Club Lab ---------- */
-.lab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:48px;align-items:start}
-.lab h3{font:700 clamp(30px,3.4vw,46px)/1 var(--f-serif);letter-spacing:-.03em;margin:0 0 18px}
-.lab h3 em{font-style:italic;font-weight:500;color:var(--hot-ink)}
-.lab p{font:400 19px/1.5 var(--f-serif);color:var(--ink-2);margin:0 0 22px;max-width:40ch}
-.modes{margin:0 0 26px;border-top:2px solid var(--ink)}
-.modes li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule-c);font-size:15px;color:var(--ink-2)}
-.modes b{font:700 14px/1.3 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.lab-acts{display:flex;gap:10px;flex-wrap:wrap}
-.lab figure img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
-.lab figcaption{display:flex;gap:12px;margin-top:10px;font:400 14px/1.45 var(--f-serif);font-style:italic;color:var(--soft)}
-.lab figcaption b{font:700 12px/1.6 var(--f-cond);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
-
-/* ---------- tools index ---------- */
-.ix{border-top:2px solid var(--ink)}
-.ix li{border-bottom:1px solid var(--rule-c)}
-.ix a{display:grid;grid-template-columns:70px minmax(0,1fr) 120px minmax(0,1.3fr) 40px;gap:20px;align-items:baseline;padding:20px 0;text-decoration:none!important;color:var(--ink)!important}
-.ix-n{font:800 44px/.8 var(--f-cond);color:var(--hot);font-variant-numeric:tabular-nums}
-.ix-t{font:700 clamp(24px,2.4vw,32px)/1 var(--f-serif);letter-spacing:-.02em}
-.ix-lg{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.ix-d{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
-.ix-go{justify-self:end;font:700 22px/1 var(--f-cond);transition:transform .2s var(--ease)}
-.ix a:hover .ix-t{color:var(--hot-ink)}
+/* tools index */
+.ix{border-top:2px solid var(--ink);background:#fff;border-radius:0 0 14px 14px;border-left:1px solid var(--rule-c);border-right:1px solid var(--rule-c);border-bottom:1px solid var(--rule-c)}
+.ix li+li{border-top:1px solid var(--rule-c)}
+.ix a{display:grid;grid-template-columns:64px minmax(0,1fr) 110px minmax(0,1.2fr) 150px 30px;gap:20px;align-items:center;padding:18px 20px;text-decoration:none;color:var(--ink);transition:background .15s}
+.ix a:hover{background:#f7fbf8}
+.ix-n{font:800 36px/.9 var(--f-disp);color:var(--hot);font-variant-numeric:tabular-nums}
+.ix-t{font:900 clamp(22px,2.2vw,28px)/1 var(--f-disp);letter-spacing:-.02em}
+.ix-lg{justify-self:start;padding:5px 8px;border-radius:99px;background:var(--hot-tint);color:var(--hot-ink);font:700 11px var(--f-body);letter-spacing:.04em}
+.ix-d{color:var(--ink-2);font-size:15px;line-height:1.45}
+.viz{height:46px;display:flex;align-items:flex-end;gap:2px;padding:6px;border-radius:8px;background:var(--paper)}
+.viz i{flex:1;background:var(--hot);border-radius:1px 1px 0 0;opacity:.85}
+.ix-go{font:700 20px var(--f-disp);transition:transform .2s}
 .ix a:hover .ix-go{transform:translateX(4px);color:var(--hot-ink)}
+.ix a:hover .ix-t{color:var(--hot-ink)}
 
-/* ---------- deep dives ---------- */
-.dd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-top:2px solid var(--ink)}
-.feat{display:flex;flex-direction:column;gap:14px;padding:24px 40px 30px 0;border-right:1px solid var(--rule-c);text-decoration:none!important;color:var(--ink)!important}
-.feat-k{display:flex;align-items:center;gap:10px}
-.new{padding:4px 7px;background:var(--hot);color:#fff;font:700 11px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase}
-.feat-t{font:700 clamp(36px,4.6vw,64px)/.95 var(--f-serif);letter-spacing:-.04em;font-variation-settings:"opsz" 60}
-.feat-t em{font-style:italic;font-weight:500;color:var(--hot-ink)}
-.feat-p{font:400 19px/1.5 var(--f-serif);color:var(--ink-2);max-width:46ch}
-.feat:hover .feat-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
-.dvs{counter-reset:dv}
+/* deep dives */
+.dd{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.feat{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:340px;padding:30px;text-decoration:none;color:var(--ink);border-top:3px solid var(--ink);border-radius:0 0 14px 14px}
+.new{align-self:flex-start;background:var(--hot);color:#fff;border-radius:6px;padding:4px 8px;font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.feat h3{font:900 clamp(32px,4vw,54px)/.95 var(--f-disp);letter-spacing:-.035em}
+.feat p{color:var(--ink-2);font-size:17px;line-height:1.5;max-width:46ch}
+.feat:hover{border-color:var(--hot)}
+.dvs{counter-reset:dv;border-top:3px solid var(--ink);border-radius:0 0 14px 14px;padding:0 22px}
 .dvs li+li{border-top:1px solid var(--rule-c)}
-.dv{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:6px;row-gap:6px;padding:22px 0 22px 32px;text-decoration:none!important;color:var(--ink)!important}
-.dv::before{counter-increment:dv;content:counter(dv);grid-row:1/4;font:800 40px/.8 var(--f-cond);color:var(--rule-c2)}
-.dv:hover::before{color:var(--hot)}
-.dv-k{font:500 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.dv-t{font:700 23px/1.1 var(--f-serif);letter-spacing:-.02em}
-.dv-p{color:var(--soft);font-size:14.5px;line-height:1.45}
-.dv:hover .dv-t{color:var(--hot-ink)}
+.dv{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;row-gap:5px;padding:20px 0;text-decoration:none;color:var(--ink)}
+.dv::before{counter-increment:dv;content:counter(dv,decimal-leading-zero);grid-row:1/4;font:800 22px/1 var(--f-disp);color:var(--rule-c2)}
+.dv:hover::before{color:var(--hot)}.dv:hover h3{color:var(--hot-ink)}
+.dv h3{font:800 21px/1.1 var(--f-disp);letter-spacing:-.01em}.dv p{color:var(--ink-2);font-size:14px;line-height:1.45}
 
-@media (max-width:1080px){
-  .ix a{grid-template-columns:56px minmax(0,1fr) 30px;grid-template-areas:"n t go" "n lg go" "n d d";row-gap:8px}
-  .ix-n{grid-area:n}.ix-t{grid-area:t}.ix-lg{grid-area:lg}.ix-d{grid-area:d}.ix-go{grid-area:go;align-self:start}
-}
-@media (max-width:900px){
-  .fp{grid-template-columns:1fr;gap:26px;padding-top:24px}
-  .fp-side{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--ink)}
-  .g-head{flex-direction:column;align-items:flex-start}.g-head p{text-align:left}
-  .sh{grid-template-columns:1fr;gap:14px}
-  .lab{grid-template-columns:1fr;gap:30px}
-  .dd{grid-template-columns:1fr}
-  .feat{padding:24px 0 28px;border-right:0;border-bottom:1px solid var(--rule-c)}
-  .dv{padding-left:0}
-}
-@media (max-width:720px){
-  #ladder{display:none}.mlist{display:block}
-  .g-key{display:none}
-}
-@media (max-width:600px){
-  .sec{padding-top:70px}
-  .fp-side p{font-size:18.5px}
-  .figs b{font-size:36px}
-  .ix a{grid-template-columns:44px minmax(0,1fr) 24px}
-  .ix-n{font-size:32px}
+@media (max-width:1080px){.ix a{grid-template-columns:52px minmax(0,1fr) 30px;grid-template-areas:"n t go" "n lg go" "n d d" "n v v";row-gap:8px}.ix-n{grid-area:n;align-self:start}.ix-t{grid-area:t}.ix-lg{grid-area:lg}.ix-d{grid-area:d}.viz{grid-area:v;max-width:260px}.ix-go{grid-area:go}}
+@media (max-width:1000px){.lab,.dd{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .dateline span:last-child{display:none}
+  .hero-ground{left:-70%;right:-70%;top:70px;bottom:auto;height:560px}.hero-in{min-height:540px}
+  .figs{grid-template-columns:1fr 1fr}.figs li:nth-child(3){border-left:0}.figs li:nth-child(n+3){border-top:1px solid var(--rule-c)}
+  .sh{grid-template-columns:40px minmax(0,1fr)}.sh p{grid-column:2}
+  .ladder-c{padding:14px 14px 12px}
+  .lab{padding:22px}.lab ul{grid-template-columns:1fr}
 }
 </style>
+</head>
 <body class="dam p-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab, home"><img class="mark" src="assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools" data-nav="tools">Tools</a><a href="players.html" data-nav="players">Players</a><a href="index.html#deep-dives" data-nav="deep-dives">Deep Dives</a><a href="about.html" data-nav="about">About</a><a href="lab/index.html" data-nav="lab">Club Lab</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
 <main id="main">
-
-<section class="front wrap" aria-labelledby="h-title">
-  <div class="dateline k"><span>Free AFL + VFL analytics</span><span>2026 season &middot; Footy Lab WAR v37</span></div>
-  <div class="fp">
-    <h1 id="h-title">Footy Lab. <em>Check the numbers.</em></h1>
-    <div class="fp-side">
-      <p>Free AFL and VFL analytics. One number for what a player is worth, and the tools to back it up.</p>
-      <div class="fp-acts"><a class="go solid" href="lab/index.html">Open Club Lab <span aria-hidden="true">&rarr;</span></a><a class="go" href="afl-war.html">WAR rankings</a><a class="go" href="players.html">Player profiles</a></div>
-      <ul class="figs"><li><b>668</b><span class="k">AFL players rated</span></li><li><b>727</b><span class="k">VFL players rated</span></li><li><b>2026</b><span class="k">Season</span></li></ul>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-ground" id="ground"></div>
+  <div class="wrap">
+    <div class="dateline k"><span>Free AFL + VFL analytics</span><span>2026 season &middot; Footy Lab WAR v37</span></div>
+    <div class="hero-in">
+      <h1 id="h1">Footy Lab.</h1>
+      <p class="tag acc">Check the numbers.</p>
+      <p class="lede">Free AFL and VFL analytics. One number for what a player is worth, and the tools to back it up.</p>
+      <div class="acts"><a class="btn go" href="lab/index.html">Open Club Lab &rarr;</a><a class="btn" href="afl-war.html">WAR rankings</a><a class="btn" href="players.html">Player profiles</a></div>
     </div>
   </div>
-
-
 </section>
-
-<section class="sec" id="labs" aria-labelledby="l-h"><div class="wrap">
-  <div class="sh"><div><span class="kr">Flagship &middot; Beta</span><h2 id="l-h">Club Lab</h2></div><p>Free match analysis for club analysts and coaches.</p></div>
-  <div class="lab">
-    <div><h3>Review your games. <em>Scout the next one.</em></h3><p>Your team and your next opponent in one place, with 2026 AFL and VFL data built in.</p>
-      <ul class="modes"><li><b>Our team</b><span>Review and code your own matches</span></li><li><b>Opponent</b><span>Scout their stats, then code their fixture</span></li></ul>
-      <div class="lab-acts"><a class="go solid" href="lab/index.html">Open Club Lab <span aria-hidden="true">&rarr;</span></a><a class="go" href="club-lab.html">How it works</a></div></div>
-    <figure><img src="assets/shots/lab-team-2026.jpg" width="1440" height="900" loading="lazy" alt="Club Lab team page for Box Hill, VFL 2026: a 15-6 record, 91.6 points per game, premiers, with points by game and by quarter charted against the opposition"><figcaption><b>Fig. 1</b><span>The team page in Club Lab. Box Hill, VFL 2026.</span></figcaption></figure>
-  </div>
-</div></section>
-
-
+<div class="hero-pad"><div class="wrap"><ul class="figs"><li><b class="num">668</b><span class="k">AFL players rated</span></li><li><b class="num">727</b><span class="k">VFL players rated</span></li><li><b class="num">218</b><span class="k">AFL matches</span></li><li><b class="num">2026</b><span class="k">Season</span></li></ul></div></div>
 
 <section class="sec" id="war-ladder" aria-labelledby="g-t"><div class="wrap">
-  <figure class="g g-sec" aria-labelledby="g-t">
-    <div class="g-head"><h2 id="g-t">Every AFL player in 2026, ranked by WAR</h2><p>Wins above replacement: how many extra wins a player added compared with a fringe player in his position. Zero is replacement level.</p></div>
-    <div class="g-key k" aria-hidden="true"><span><i style="background:var(--hot)"></i>Above replacement</span><span><i style="background:var(--cold)"></i>Below replacement</span></div>
-    <div id="ladder" role="img" aria-label="Bar chart of all 668 AFL players ranked by 2026 WAR."></div>
-    <ol class="mlist" id="mlist" aria-label="Top 10 AFL players by 2026 WAR"></ol>
-    <figcaption class="g-src k"><span>Source: Footy Lab WAR v37, 2026 AFL home and away season</span><a class="tl" href="afl-war.html">Full rankings &rarr;</a></figcaption>
+  <div class="sh"><span class="sn">01</span><div><span class="kg">Footy Lab WAR</span><h2 id="g-t">Every AFL player in 2026, <span class="acc">ranked</span></h2></div><p>Wins above replacement: how many extra wins a player added compared with a fringe player in his position. Zero is replacement level.</p></div>
+  <figure class="box ladder-c">
+    <div class="lc-key k" aria-hidden="true"><span><i style="background:#0f9a4f"></i>Above replacement</span><span><i style="background:#7fa9e8"></i>Below</span></div>
+    <div id="ladder" role="img" aria-label="Bar chart of all 668 AFL players ranked by 2026 WAR, from Marcus Bontempelli at plus 2.00 down to minus 0.48. 454 players are above replacement."></div>
+    <figcaption class="lc-foot k"><span>Source: Footy Lab WAR v37, 2026 AFL season</span><a href="afl-war.html">Full rankings &rarr;</a></figcaption>
   </figure>
 </div></section>
 
-<section class="sec" id="tools" aria-labelledby="m-h"><div class="wrap">
-  <div class="sh"><div><span class="kr">The tools</span><h2 id="m-h">Tools</h2></div><p>Interactive tools, updated for the 2026 home and away season.</p></div>
+<section class="sec" id="labs" aria-labelledby="l-h"><div class="wrap">
+  <div class="sh"><span class="sn">02</span><div><span class="kg">Flagship &middot; Beta</span><h2>Club Lab</h2></div><p>Free match analysis for club analysts and coaches.</p></div>
+  <div class="box lab"><div><span class="kg">Our team + opponent</span><h3 id="l-h">Review your games. <span class="acc">Scout the next one.</span></h3><p>Your team and your next opponent in one place, with 2026 AFL and VFL data built in.</p>
+    <ul><li><b>Our team</b>Review and code your own matches</li><li><b>Opponent</b>Scout their stats, then code their fixture</li></ul>
+    <div class="acts"><a class="btn go" href="lab/index.html">Open Club Lab &rarr;</a><a class="btn" href="club-lab.html">How it works</a></div></div>
+    <figure><img src="assets/shots/lab-team-2026.jpg" width="1440" height="900" loading="lazy" alt="Club Lab team page for Box Hill, VFL 2026: a 15-6 record, 91.6 points per game, premiers, with points by game and by quarter charted against the opposition"><figcaption><b>Fig. 1</b><span>The team page in Club Lab. Box Hill, VFL 2026.</span></figcaption></figure></div>
+</div></section>
+
+<section class="sec" id="tools" aria-labelledby="t-h"><div class="wrap">
+  <div class="sh"><span class="sn">03</span><div><span class="kg">The tools</span><h2 id="t-h">Dig into the <span class="acc">data</span></h2></div><p>Interactive tools, updated for the 2026 home and away season.</p></div>
   <ol class="ix">
-    <li><a href="afl-war.html"><span class="ix-n">01</span><span class="ix-t">AFL WAR</span><span class="ix-lg">AFL</span><span class="ix-d">Every player ranked, searchable by club and position.</span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="vfl-war.html"><span class="ix-n">02</span><span class="ix-t">VFL WAR</span><span class="ix-lg">VFL</span><span class="ix-d">Footy Lab WAR built for the VFL. Every player rated for 2026.</span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="stat-explorer.html"><span class="ix-n">03</span><span class="ix-t">Stat Explorer</span><span class="ix-lg">AFL + VFL</span><span class="ix-d">58 stats for every AFL player, 2024 to 2026, plus every VFL player in 2026. Filter, sort and plot.</span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="readiness-score.html"><span class="ix-n">04</span><span class="ix-t">AFL Readiness Score</span><span class="ix-lg">VFL</span><span class="ix-d">Which VFL players are closest to AFL level, tested on who actually made it.</span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="afl-war.html"><span class="ix-n">01</span><span class="ix-t">AFL WAR</span><span class="ix-lg">AFL</span><span class="ix-d">Every player ranked, searchable by club and position.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="vfl-war.html"><span class="ix-n">02</span><span class="ix-t">VFL WAR</span><span class="ix-lg">VFL</span><span class="ix-d">Footy Lab WAR built for the VFL. Every player rated for 2026.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="stat-explorer.html"><span class="ix-n">03</span><span class="ix-t">Stat Explorer</span><span class="ix-lg">AFL + VFL</span><span class="ix-d">58 stats for every AFL player, 2024 to 2026, plus every VFL player in 2026. Filter, sort and plot.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="readiness-score.html"><span class="ix-n">04</span><span class="ix-t">Readiness Score</span><span class="ix-lg">VFL</span><span class="ix-d">Which VFL players are closest to AFL level, tested on who actually made it.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
   </ol>
 </div></section>
 
 <section class="sec" id="deep-dives" aria-labelledby="d-h"><div class="wrap">
-  <div class="sh"><div><span class="kr">Deep Dives</span><h2 id="d-h">Arguments, <em>settled with data.</em></h2></div><p>Long reads on the numbers, and how the models work.</p></div>
-  <div class="dd">
-    <a class="feat" href="centre-ball-ups-2026.html"><span class="feat-k"><span class="new">New</span><span class="k">Centre ball-ups 2026</span></span><span class="feat-t">Open play is chaos. <em>Set plays aren't.</em></span><span class="feat-p">How the 2026 rules turned the centre ball-up into the AFL's set piece, and who's using it best.</span><span class="tl">Read &rarr;</span></a>
-    <ul class="dvs"><li><a class="dv" href="how-war-works.html"><span class="dv-k">Method</span><span class="dv-t">How WAR works</span><span class="dv-p">The formula, step by step, with a worked example.</span></a></li><li><a class="dv" href="how-vfl-war-works.html"><span class="dv-k">Method</span><span class="dv-t">How VFL WAR works</span><span class="dv-p">Same formula as AFL WAR, with equity estimated from VFL stats.</span></a></li><li><a class="dv" href="all-australian-2026.html"><span class="dv-k">All-Australian 2026</span><span class="dv-t">WAR All-Australian</span><span class="dv-p">The model's best 22, picked position by position.</span></a></li></ul>
-  </div>
+  <div class="sh"><span class="sn">04</span><div><span class="kg">Deep Dives</span><h2 id="d-h">Arguments, <span class="acc">settled with data.</span></h2></div><p>Long reads on the numbers, and how the models work.</p></div>
+  <div class="dd"><a class="box feat" href="centre-ball-ups-2026.html"><span class="new">New</span><span class="k">Centre ball-ups 2026</span><h3>Open play is chaos. <span class="acc">Set plays aren't.</span></h3><p>How the 2026 rules turned the centre ball-up into the AFL's set piece, and who's using it best.</p></a>
+  <ul class="box dvs"><li><a class="dv" href="how-war-works.html"><span class="k">Method</span><h3>How WAR works</h3><p>The formula, step by step, with a worked example.</p></a></li><li><a class="dv" href="how-vfl-war-works.html"><span class="k">Method</span><h3>How VFL WAR works</h3><p>Same formula as AFL WAR, with equity estimated from VFL stats.</p></a></li><li><a class="dv" href="all-australian-2026.html"><span class="k">All-Australian 2026</span><h3>WAR All-Australian</h3><p>The model's best 22, picked position by position.</p></a></li></ul></div>
 </div></section>
 </main>
 
-<footer class="site-footer"><div class="sf-sheet"><div class="sf-top"><div class="sf-brand"><a class="brand" href="index.html" aria-label="Footy Lab, home"><img class="mark" src="assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><p class="sf-tag">Free footy analytics. Check the numbers.</p><p class="sf-note">Independent analytics. Not affiliated with the AFL or VFL.</p></div><div class="sf-col"><h2>Explore</h2><a href="index.html#tools">Tools</a><a href="players.html">Player profiles</a><a href="afl-war.html">WAR rankings</a><a href="lab/index.html">Club Lab</a><a href="index.html#deep-dives">Deep Dives</a></div><div class="sf-col"><h2>Contact</h2><a href="about.html">About</a><a href="mailto:footylabafl@gmail.com">footylabafl@gmail.com</a><a href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">X @HugoMoyesAFL</a><a href="https://au.linkedin.com/in/hugo-moyes" target="_blank" rel="noopener">LinkedIn</a></div><img class="sf-badge" src="assets/brand/fl-badge.svg" width="128" height="128" alt=""></div><div class="sf-word" aria-hidden="true">Footy Lab</div><div class="sf-base"><span>&copy; 2026 Footy Lab</span><span>Free AFL and VFL analytics</span></div></div></footer>
+<footer class="site-footer"><div class="sf-sheet"><div class="sf-top"><div class="sf-brand"><a class="brand" href="index.html" aria-label="Footy Lab, home"><img class="mark" src="assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><p class="sf-tag">Free footy analytics. <span class="acc">Check the numbers.</span></p><p class="sf-note">Independent analytics. Not affiliated with the AFL or VFL.</p></div><div class="sf-col"><h2>Explore</h2><a href="index.html#tools">Tools</a><a href="players.html">Player profiles</a><a href="afl-war.html">WAR rankings</a><a href="lab/index.html">Club Lab</a><a href="index.html#deep-dives">Deep Dives</a></div><div class="sf-col"><h2>Contact</h2><a href="about.html">About</a><a href="mailto:footylabafl@gmail.com">footylabafl@gmail.com</a><a href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">X @HugoMoyesAFL</a><a href="https://au.linkedin.com/in/hugo-moyes" target="_blank" rel="noopener">LinkedIn</a></div><img class="sf-badge" src="assets/brand/fl-badge.svg" width="128" height="128" alt=""></div><div class="sf-word" aria-hidden="true">Footy Lab</div><div class="sf-base"><span>&copy; 2026 Footy Lab</span><span>Free AFL and VFL analytics</span></div></div></footer>
 <script src="assets/dam.js" defer></script>
 <script src="lab/data/war-2026.js"></script>
+<script src="assets/fl-charts.js"></script>
 <script>
 (function(){
-var d=document,$=function(x){return d.getElementById(x)},NS='http://www.w3.org/2000/svg';
-var W=window.LAB_WAR&&window.LAB_WAR.AFL;
-var rows=W?Object.keys(W.p).map(function(k){var v=W.p[k],s=k.split('|');return{n:s[0],c:s[1],w:v[0],g:v[1],r:v[2]};}).sort(function(a,b){return a.r-b.r;}):[];
-function f2(x){return (x>0?'+':'')+x.toFixed(2);}
-function el(tag,at,txt){var e=d.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e;}
+var d=document,$=function(x){return d.getElementById(x)},el=FL.el,f2=FL.f2,rows=FL.warRows();
+var G='#0f9a4f',B='#7fa9e8',INK='#0e1612',GRID='#eef1ef';
+$('ground').appendChild(FL.oval({stroke:'#9fc3ad',sw:4,stripes:['#e6f3eb','#f4faf6'],fill:'#f4faf6',id:'home'}));
+if(!rows.length)return;
+var mx=rows[0].w,mn=rows[rows.length-1].w,above=rows.filter(function(r){return r.w>0}).length;
 
-/* ---- hero graphic: every player as one bar ---- */
-function ladder(){
-  var box=$('ladder');if(!box||!rows.length)return;box.innerHTML='';
-  var Wd=Math.max(720,box.clientWidth),H=430,top=150,bot=36,left=34;
-  var mx=Math.max.apply(null,rows.map(function(r){return r.w})),mn=Math.min.apply(null,rows.map(function(r){return r.w}));
-  var plotH=H-top-bot,y=function(v){return top+(mx-v)/(mx-mn)*plotH},bw=(Wd-left)/rows.length;
-  var s=el('svg',{viewBox:'0 0 '+Wd+' '+H,width:Wd,height:H,'aria-hidden':'true'});
-  [0.5,1,1.5,2].forEach(function(t){s.appendChild(el('line',{x1:left,x2:Wd,y1:y(t),y2:y(t),stroke:'var(--rule-c)'}));s.appendChild(el('text',{x:0,y:y(t)+4,class:'ax'},t.toFixed(1)));});
-  var g=el('g');rows.forEach(function(r,i){var x=left+i*bw,y0=y(0),yv=y(r.w);g.appendChild(el('rect',{x:x.toFixed(2),y:Math.min(y0,yv).toFixed(2),width:Math.max(bw-.35,.6).toFixed(2),height:Math.max(Math.abs(yv-y0),.8).toFixed(2),fill:r.w>=0?'var(--hot)':'var(--cold)'}));});s.appendChild(g);
-  s.appendChild(el('line',{x1:left,x2:Wd,y1:y(0),y2:y(0),stroke:'var(--ink)','stroke-width':1.5}));
-  s.appendChild(el('text',{x:0,y:y(0)+4,class:'ax'},'0'));
-  /* where replacement level is crossed */
-  var above=rows.filter(function(r){return r.w>0}).length,xc=left+above*bw;
-  s.appendChild(el('line',{x1:xc,x2:xc,y1:y(0)-110,y2:y(mn)+6,stroke:'var(--ink)','stroke-dasharray':'3 4'}));
-  var tb=el('text',{x:xc+10,y:y(0)-96,class:'an-b'},above+' players above replacement');s.appendChild(tb);
-  s.appendChild(el('text',{x:xc+10,y:y(0)-78,class:'an-s'},(rows.length-above)+' at or below it'));
-  /* the top three, called out with leader lines */
-  var spots=[left+40,left+250,left+460];
-  var x0=left+bw*1.5,yTop=y(rows[0].w)-8,ly=22,lineY=ly+88;
-  s.appendChild(el('line',{x1:x0,x2:x0,y1:yTop,y2:lineY,stroke:'var(--ink)'}));
-  s.appendChild(el('line',{x1:x0,x2:spots[2]+170,y1:lineY,y2:lineY,stroke:'var(--ink)'}));
-  s.appendChild(el('circle',{cx:x0,cy:yTop,r:2.5,fill:'var(--ink)'}));
+/* desktop: every player as one bar, top three called out above */
+function wide(box){
+  var W=box.clientWidth,H=430,top=130,bot=30,left=34,ph=H-top-bot,bw=(W-left)/rows.length;
+  var y=function(v){return top+(mx-v)/(mx-mn)*ph};
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+  [0.5,1,1.5,2].forEach(function(t){s.appendChild(el('line',{x1:left,x2:W,y1:y(t),y2:y(t),stroke:GRID}));s.appendChild(el('text',{x:0,y:y(t)+4,class:'ax'},t.toFixed(1)));});
+  var g=el('g');rows.forEach(function(r,i){var yv=y(r.w),y0=y(0);g.appendChild(el('rect',{x:(left+i*bw).toFixed(2),y:Math.min(yv,y0).toFixed(2),width:Math.max(bw-.35,.6).toFixed(2),height:Math.max(Math.abs(yv-y0),.8).toFixed(2),fill:r.w>0?G:B}));});s.appendChild(g);
+  s.appendChild(el('line',{x1:left,x2:W,y1:y(0),y2:y(0),stroke:INK,'stroke-width':1.5}));s.appendChild(el('text',{x:0,y:y(0)+4,class:'ax'},'0'));
+  var xc=left+above*bw;
+  s.appendChild(el('line',{x1:xc,x2:xc,y1:y(0)-100,y2:y(mn)+6,stroke:INK,'stroke-dasharray':'3 4'}));
+  s.appendChild(el('text',{x:xc+10,y:y(0)-86,class:'an-b'},above+' players above replacement'));
+  s.appendChild(el('text',{x:xc+10,y:y(0)-68,class:'an-s'},(rows.length-above)+' at or below it'));
+  var spots=[left+40,left+250,left+460],ly=4,lineY=ly+88,x0=left+bw*1.5,yTop=y(mx)-8;
+  s.appendChild(el('line',{x1:x0,x2:x0,y1:yTop,y2:lineY,stroke:INK}));
+  s.appendChild(el('line',{x1:x0,x2:spots[2]+170,y1:lineY,y2:lineY,stroke:INK}));
+  s.appendChild(el('circle',{cx:x0,cy:yTop,r:2.5,fill:INK}));
   rows.slice(0,3).forEach(function(r,i){var lx=spots[i];
     s.appendChild(el('text',{x:lx,y:ly+26,class:'an-v'},f2(r.w)));
     s.appendChild(el('text',{x:lx,y:ly+52,class:'an-n'},(i+1)+'. '+r.n));
-    s.appendChild(el('text',{x:lx,y:ly+70,class:'an-s'},r.c+' \u00b7 '+r.g+' games'));
-  });
-  /* the bottom of the list */
-  var last=rows[rows.length-1];
-  s.appendChild(el('text',{x:Wd-10,y:y(mn)+4,class:'an-s','text-anchor':'end'},'Lowest '+f2(last.w)+' \u2192'));
+    s.appendChild(el('text',{x:lx,y:ly+70,class:'an-s'},r.c+' · '+r.g+' games'));});
+  s.appendChild(el('text',{x:W-10,y:y(mn)+4,class:'an-s','text-anchor':'end'},'Lowest '+f2(mn)+' →'));
   s.appendChild(el('text',{x:left,y:H-2,class:'an-s'},'Rank 1'));
-  s.appendChild(el('text',{x:Wd,y:H-2,class:'an-s','text-anchor':'end'},'Rank '+rows.length));
+  s.appendChild(el('text',{x:W,y:H-2,class:'an-s','text-anchor':'end'},'Rank '+rows.length));
   box.appendChild(s);
 }
-/* small screens: the top 10 as a list */
-function mlist(){
-  var ol=$('mlist');if(!ol||!rows.length)return;var mx=rows[0].w;
-  ol.innerHTML=rows.slice(0,10).map(function(r){return '<li><span class="r">'+r.r+'</span><span class="n">'+r.n+'<small>'+r.c+'</small></span><span class="v">'+r.w.toFixed(2)+'</span><span class="bar" style="width:'+(r.w/mx*100).toFixed(1)+'%"></span></li>';}).join('');
+/* phones: the same season as one solid shape, top three in a row above */
+function narrow(box){
+  var c=d.createElement('div');c.className='callouts';
+  c.innerHTML=rows.slice(0,3).map(function(r,i){return '<div><b>'+f2(r.w)+'</b><span>'+(i+1)+'. '+r.n.split(' ').slice(1).join(' ')+'</span><small>'+r.c+'</small></div>'}).join('');
+  box.appendChild(c);
+  var W=Math.max(280,box.clientWidth),H=230,top=24,bot=22,left=22,ph=H-top-bot,bw=(W-left)/rows.length;
+  var y=function(v){return top+(mx-v)/(mx-mn)*ph};
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+  [0.5,1,1.5,2].forEach(function(t){s.appendChild(el('line',{x1:left,x2:W,y1:y(t),y2:y(t),stroke:GRID}));s.appendChild(el('text',{x:0,y:y(t)+3,class:'ax'},t.toFixed(1)));});
+  var up='M'+left+','+y(0),dn='M'+(left+above*bw)+','+y(0);
+  rows.forEach(function(r,i){var a=(left+i*bw).toFixed(2),b=(left+(i+1)*bw).toFixed(2),v=y(r.w).toFixed(2);if(r.w>0)up+=' L'+a+','+v+' L'+b+','+v;else dn+=' L'+a+','+v+' L'+b+','+v;});
+  s.appendChild(el('path',{d:up+' L'+(left+above*bw)+','+y(0)+'Z',fill:G}));
+  s.appendChild(el('path',{d:dn+' L'+W+','+y(0)+'Z',fill:B}));
+  s.appendChild(el('line',{x1:left,x2:W,y1:y(0),y2:y(0),stroke:INK,'stroke-width':1.2}));s.appendChild(el('text',{x:0,y:y(0)+3,class:'ax'},'0'));
+  var xc=left+above*bw;s.appendChild(el('line',{x1:xc,x2:xc,y1:y(0)-60,y2:y(mn)+4,stroke:INK,'stroke-dasharray':'3 3'}));
+  s.appendChild(el('text',{x:xc-6,y:y(0)-50,class:'an-n','text-anchor':'end',style:'font-size:11.5px'},above+' above replacement'));
+  s.appendChild(el('circle',{cx:left+1,cy:y(mx),r:3.5,fill:INK}));
+  s.appendChild(el('text',{x:left,y:H-3,class:'ax'},'Rank 1'));s.appendChild(el('text',{x:W,y:H-3,class:'ax','text-anchor':'end'},'Rank '+rows.length));
+  box.appendChild(s);
 }
+function draw(){var box=$('ladder');box.innerHTML='';(box.clientWidth<640?narrow:wide)(box);}
+draw();var to;addEventListener('resize',function(){clearTimeout(to);to=setTimeout(draw,150)});
 
-
-ladder();mlist();
-var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(ladder,150)});
+/* small previews on the tools */
+var V=window.LAB_WAR.VFL?Object.keys(window.LAB_WAR.VFL.p).map(function(k){return window.LAB_WAR.VFL.p[k][0]}).sort(function(a,b){return b-a}):[];
+function hb(arr){var b=[];for(var i=0;i<16;i++)b.push(0);arr.forEach(function(w){b[Math.min(15,Math.max(0,Math.floor((w+0.6)/0.17)))]++});return b;}
+var seqs=[rows.slice(0,30).map(function(r){return r.w}),V.slice(0,30),hb(rows.map(function(r){return r.w})),hb(V)];
+d.querySelectorAll('.viz').forEach(function(v,k){var seq=seqs[k];if(!seq||!seq.length)return;var m2=Math.max.apply(null,seq);v.innerHTML=seq.map(function(x){return '<i style="height:'+Math.max(3,x/m2*100)+'%"></i>'}).join('');});
 })();
 </script>
 </body>

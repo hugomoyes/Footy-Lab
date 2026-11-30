@@ -17,7 +17,7 @@ h1{font-size:17px;font-weight:600}
 .ctrl-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
 .sw{position:relative;flex:1;min-width:170px;max-width:300px}
 .sw input{width:100%;padding:6px 10px 6px 27px;font-size:12px;background:#ffffff;border:1px solid #e3e1db;border-radius:6px;color:#141414;outline:none}
-.sw input:focus{border-color:#2f5f99}
+.sw input:focus{border-color:#2f63b8}
 .sw input::placeholder{color:#6f6e69}
 .si{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#6f6e69;font-size:13px;pointer-events:none}
 .dd{position:absolute;top:calc(100% + 3px);left:0;right:0;background:#ffffff;border:1px solid #e3e1db;border-radius:7px;max-height:190px;overflow-y:auto;z-index:300;display:none}
@@ -29,7 +29,7 @@ h1{font-size:17px;font-weight:600}
 .btnrow button{padding:6px 10px;background:none;border:none;cursor:pointer;color:#6f6e69;font-size:12px;white-space:nowrap}
 .btnrow button.on{background:#f1f0ec;color:#141414;font-weight:500}
 .ibtn{padding:6px 10px;font-size:12px;border:1px solid #e3e1db;border-radius:6px;background:none;cursor:pointer;color:#6f6e69;white-space:nowrap}
-.ibtn.on{border-color:#2f5f99;color:#2f5f99}
+.ibtn.on{border-color:#2f63b8;color:#2f63b8}
 .ibtn:hover{border-color:#9c9a94;color:#3d3d3a}
 #cs2{display:none;margin-bottom:7px}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
@@ -68,11 +68,11 @@ h1{font-size:17px;font-weight:600}
 .inv-note{font-size:8.5px;color:#6f6e69;margin-top:4px}
 .sim-card{display:flex;align-items:center;padding:4px 0;gap:6px;border-bottom:1px solid #f1f0ec;cursor:pointer}
 .sim-card:last-child{border-bottom:none}
-.sim-card:hover .sim-name{color:#2f5f99}
+.sim-card:hover .sim-name{color:#2f63b8}
 .sim-name{font-size:11px;font-weight:600;color:#3d3d3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sim-meta{font-size:9px;color:#6f6e69}
 .sim-bar{flex:1;height:2.5px;background:#f1f0ec;border-radius:2px;margin:0 4px;min-width:20px}
-.sim-fill{height:100%;border-radius:2px;background:#2f5f99}
+.sim-fill{height:100%;border-radius:2px;background:#2f63b8}
 .sim-pct{font-size:9px;color:#6f6e69;min-width:24px;text-align:right}
 .empty{padding:36px 0;text-align:center;color:#6f6e69;font-size:13px}
 .warn{font-size:11px;color:#9c9a94;background:#ffffff;border:1px solid #e3e1db;border-radius:5px;padding:5px 9px;margin-bottom:7px}
@@ -90,7 +90,7 @@ h1{font-size:17px;font-weight:600}
 .ginv{font-size:8.5px;color:#6f6e69}
 </style>
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f8a4c;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#0f9a4f;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -104,7 +104,7 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:560px){.dm-wrap{height:auto;flex-wrap:wrap;padding-block:8px;row-gap:6px}.dm-links{width:100%;gap:13px;font-size:14px;white-space:nowrap;flex-wrap:wrap;row-gap:6px}.dm-links .dm-cta{margin-left:auto}}
 </style>
 <style id="dam-radar-skin">
-:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#1f8a4c;--accent2:#2f5f99;--text:#141414;--muted:#6f6e69;--cond:"Archivo Condensed","Arial Narrow",sans-serif;--disp:"Archivo",Impact,sans-serif}
+:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#0f9a4f;--accent2:#2f63b8;--text:#141414;--muted:#6f6e69;--cond:"Archivo Condensed","Arial Narrow",sans-serif;--disp:"Archivo",Impact,sans-serif}
 body{padding:0!important}
 .container{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
 header.rhdr{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:24px}
@@ -121,10 +121,10 @@ header.rhdr .sub{font-family:var(--cond);font-size:11px;letter-spacing:.06em;col
 .ddi:hover{background:#eeede8}
 .btnrow{border-radius:0;border-color:var(--border);background:var(--surface)}
 .btnrow button,.ibtn{font-family:var(--cond);font-size:10px;letter-spacing:.09em;text-transform:uppercase;padding:9px 12px;font-weight:600}
-.btnrow button.on{background:rgba(31,138,76,.08);color:var(--accent);font-weight:600}
+.btnrow button.on{background:rgba(15,154,79,.08);color:var(--accent);font-weight:600}
 .ibtn{border-radius:0;border-color:var(--border);background:var(--surface);color:var(--muted)}
 .ibtn:hover{border-color:var(--text);color:var(--text)}
-.ibtn.on{border-color:var(--accent);color:var(--accent);background:rgba(31,138,76,.04)}
+.ibtn.on{border-color:var(--accent);color:var(--accent);background:rgba(15,154,79,.04)}
 .chip{border-radius:0;border-left:3px solid var(--accent);padding:6px 10px}
 .chip.c2{border-left-color:var(--accent2)}
 .chip .pn{font-family:var(--cond);font-size:14px;font-weight:700}
@@ -198,9 +198,9 @@ header.rhdr .sub{font-family:var(--cond);font-size:11px;letter-spacing:.06em;col
 <style>
 .dam-topnav{position:sticky;top:0;z-index:9999;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #e3e1db;padding:0 28px;height:50px;display:flex;align-items:center;justify-content:space-between;}
 .dam-topnav-back{font-family:"Archivo Condensed",sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f6e69;text-decoration:none;display:flex;align-items:center;gap:6px;}
-.dam-topnav-back:hover{color:#1f8a4c;}
+.dam-topnav-back:hover{color:#0f9a4f;}
 .dam-topnav-brand{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.06em;color:#141414;text-decoration:none;}
-.dam-topnav-brand span{color:#1f8a4c;}
+.dam-topnav-brand span{color:#0f9a4f;}
 </style>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab, home"><img class="mark" src="assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools" data-nav="tools">Tools</a><a href="players.html" data-nav="players">Players</a><a href="index.html#deep-dives" data-nav="deep-dives">Deep Dives</a><a href="about.html" data-nav="about">About</a><a href="lab/index.html" data-nav="lab">Club Lab</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
@@ -236,11 +236,11 @@ const RAW=JSON.parse(document.getElementById('afl').textContent);
 const DB=RAW.players,PS=RAW.posStats;
 let norm='pg',p1=null,p2=null,cmp=false,ss=false,selYr='2026';
 const YEARS=['2024','2025','2026'];
-const C1='#1f8a4c',C2='#f2542d';
-const YC={'2024':'#141414','2025':'#f2542d','2026':'#1f8a4c'};
+const C1='#0f9a4f',C2='#f2542d';
+const YC={'2024':'#141414','2025':'#f2542d','2026':'#0f9a4f'};
 const YD={'2024':'1.5,3','2025':'6,3','2026':'10,3'};
-const YF={'2024':'rgba(20,20,20,0.04)','2025':'rgba(242,84,45,0.07)','2026':'rgba(31,138,76,0.08)'};
-const GB=['#2f5f99','#7c3aed','#ca8a04','#0891b2'];
+const YF={'2024':'rgba(20,20,20,0.04)','2025':'rgba(242,84,45,0.07)','2026':'rgba(15,154,79,0.08)'};
+const GB=['#2f63b8','#7c3aed','#ca8a04','#0891b2'];
 const GC=['rgba(37,99,235,0.07)','rgba(124,58,237,0.07)','rgba(202,138,4,0.08)','rgba(8,145,178,0.07)'];
 
 function srch(inpId,ddId,onSel){
@@ -353,7 +353,7 @@ function buildRadar(groups,pl1,pl2,ssNm,ssYrs){
     });
   } else {
     if(pl2){const p2c=stats.map(s=>getPct(pl2,s.key));svg+=`<path d="${sp(p2c)}" fill="rgba(242,84,45,0.14)" stroke="${C2}" stroke-width="2" stroke-linejoin="round"/>`;p2c.forEach((v,i)=>{const[px,py]=pt(v,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.8" fill="${C2}" stroke="#ffffff" stroke-width="1"/>`;});}
-    if(pl1){const p1c=stats.map(s=>getPct(pl1,s.key));svg+=`<path d="${sp(p1c)}" fill="rgba(31,138,76,0.20)" stroke="${C1}" stroke-width="2.4" stroke-linejoin="round"/>`;p1c.forEach((v,i)=>{const[px,py]=pt(v,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${C1}" stroke="#ffffff" stroke-width="1"/>`;});}
+    if(pl1){const p1c=stats.map(s=>getPct(pl1,s.key));svg+=`<path d="${sp(p1c)}" fill="rgba(15,154,79,0.20)" stroke="${C1}" stroke-width="2.4" stroke-linejoin="round"/>`;p1c.forEach((v,i)=>{const[px,py]=pt(v,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${C1}" stroke="#ffffff" stroke-width="1"/>`;});}
     if(!pl1)svg+=`<text x="${cx}" y="${cy+5}" font-size="12" font-family="'Archivo Condensed','Arial Narrow',sans-serif" letter-spacing="1" fill="#6f6e69" text-anchor="middle">NO DATA for ${selYr}</text>`;
   }
 
@@ -364,7 +364,7 @@ function buildRadar(groups,pl1,pl2,ssNm,ssYrs){
   });
   const[rx50,ry50]=pt(50,0);
   svg+=`<text x="${(rx50+4).toFixed(1)}" y="${(ry50-3).toFixed(1)}" font-size="8" font-weight="600" font-family="'Archivo Condensed','Arial Narrow',sans-serif" fill="#6f6e69">50TH</text>`;
-  svg+=`<text x="${W-8}" y="${H-8}" font-size="10" font-weight="800" letter-spacing="1" font-family="'Archivo',Impact,sans-serif" fill="#141414" text-anchor="end" opacity="0.55">FOOTY <tspan fill="#1f8a4c">LAB</tspan></text>`;
+  svg+=`<text x="${W-8}" y="${H-8}" font-size="10" font-weight="800" letter-spacing="1" font-family="'Archivo',Impact,sans-serif" fill="#141414" text-anchor="end" opacity="0.55">FOOTY <tspan fill="#0f9a4f">LAB</tspan></text>`;
   svg+=`</svg>`;
   return`<div class="radar-col">${svg}</div>`;
 }
