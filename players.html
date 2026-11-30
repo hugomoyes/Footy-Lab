@@ -6,7 +6,7 @@
 <title>AFL Player Profiles · Footy Lab</title>
 <meta name="description" content="Every AFL player in one place: radar, WAR and every stat from 2024 to 2026, measured against his position.">
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f9d55;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f8a4c;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -20,7 +20,7 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:560px){.dm-wrap{height:auto;flex-wrap:wrap;padding-block:8px;row-gap:6px}.dm-links{width:100%;gap:13px;font-size:14px;white-space:nowrap;flex-wrap:wrap;row-gap:6px}.dm-links .dm-cta{margin-left:auto}}
 </style>
 <style>
-:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#1f9d55;--text:#141414;--muted:#6f6e69;--cond:"Archivo Condensed","Arial Narrow",sans-serif;--disp:"Archivo",Impact,sans-serif}
+:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#1f8a4c;--text:#141414;--muted:#6f6e69;--cond:"Archivo Condensed","Arial Narrow",sans-serif;--disp:"Archivo",Impact,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{color:var(--text)}
 .container{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
@@ -136,7 +136,7 @@ const DATA={"stats":[["Disposals","Disposals","Possession",1],["Kicks","Kicks","
 const ST=DATA.stats,KI={};ST.forEach((s,i)=>KI[s[0]]=i);
 const PS=DATA.posStats,YRS=['2024','2025','2026'];
 const LOW=new Set(['Clangers','Turnovers','FreesAgainst','ContestDefensiveLossPercentage']);
-const GB=['#2563eb','#7c3aed','#ca8a04','#0891b2'];
+const GB=['#2f5f99','#7c3aed','#ca8a04','#0891b2'];
 const GC=['rgba(37,99,235,0.07)','rgba(124,58,237,0.07)','rgba(202,138,4,0.08)','rgba(8,145,178,0.07)'];
 const KEY=['Disposals','ContestedPossessions','Marks','DisposalEfficiency','MetresGained','Inside50s','Rebound50s','Goals_Avg','ScoreInvolvements','TotalClearances','Tackles','PressureActs','Intercepts','ContestedMarks','OnePercenters','RatingPoints_Avg'];
 const RUCK=['Hitouts','HitoutsToAdvantage'];
@@ -160,7 +160,7 @@ function pct(y,pos,k,x){
   let lo=0;while(lo<a.length&&a[lo]<x)lo++;const p=Math.round(lo/a.length*100);
   return LOW.has(k)?100-p:p;
 }
-const pcol=p=>p==null?'#d2d0c9':p>=75?'#1f9d55':p>=50?'#7cc79c':p>=25?'#d2d0c9':'#e7a69d';
+const pcol=p=>p==null?'#d2d0c9':p>=75?'#1f8a4c':p>=50?'#7cc79c':p>=25?'#d2d0c9':'#e7a69d';
 function fmt(k,x){if(x==null)return'–';if(k==='war')return(x>=0?'+':'')+x.toFixed(2);if(k==='warpg')return(x>=0?'+':'')+x.toFixed(3);return x.toFixed(ST[KI[k]][3]);}
 
 function buildRadar(pos,pcs){
@@ -187,13 +187,13 @@ function buildRadar(pos,pcs){
   [25,50,75,90].forEach(v=>{const is50=v===50;svg+=`<path d="${path(stats.map(()=>v))}" fill="none" stroke="rgba(20,20,20,${is50?'0.30':'0.10'})" stroke-width="${is50?0.9:0.6}"${is50?' stroke-dasharray="3,2.5"':''}/>`;});
   for(let i=0;i<N;i++){const a=st+i*as;svg+=`<line x1="${cx}" y1="${cy}" x2="${(cx+arcIn*Math.cos(a)).toFixed(1)}" y2="${(cy+arcIn*Math.sin(a)).toFixed(1)}" stroke="rgba(20,20,20,0.08)" stroke-width="0.6"/>`;}
   const v=pcs.map(x=>x??50);
-  svg+=`<path d="${path(v)}" fill="rgba(31,157,85,0.20)" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>`;
-  v.forEach((x,i)=>{const[px,py]=pt(x,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#1f9d55" stroke="#ffffff" stroke-width="1"/>`;});
+  svg+=`<path d="${path(v)}" fill="rgba(31,138,76,0.20)" stroke="#1f8a4c" stroke-width="2.4" stroke-linejoin="round"/>`;
+  v.forEach((x,i)=>{const[px,py]=pt(x,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#1f8a4c" stroke="#ffffff" stroke-width="1"/>`;});
   stats.forEach((s,i)=>{const a=st+i*as,lx=cx+lblR*Math.cos(a),ly=cy+lblR*Math.sin(a);const anch=Math.abs(Math.cos(a))<0.2?'middle':Math.cos(a)>0?'start':'end';
     svg+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" font-size="10.5" font-weight="600" font-family="'Archivo Condensed','Arial Narrow',sans-serif" fill="#141414" text-anchor="${anch}">${esc(s.label)}${s.inv?' ↓':''}</text>`;});
   const[rx,ry]=pt(50,0);
   svg+=`<text x="${(rx+4).toFixed(1)}" y="${(ry-3).toFixed(1)}" font-size="8" font-weight="600" font-family="'Archivo Condensed','Arial Narrow',sans-serif" fill="#6f6e69">50TH</text>`;
-  svg+=`<text x="${W-8}" y="${H-8}" font-size="10" font-weight="800" letter-spacing="1" font-family="'Archivo',Impact,sans-serif" fill="#141414" text-anchor="end" opacity="0.55">FOOTY <tspan fill="#1f9d55">LAB</tspan></text>`;
+  svg+=`<text x="${W-8}" y="${H-8}" font-size="10" font-weight="800" letter-spacing="1" font-family="'Archivo',Impact,sans-serif" fill="#141414" text-anchor="end" opacity="0.55">FOOTY <tspan fill="#1f8a4c">LAB</tspan></text>`;
   return svg+'</svg>';
 }
 
@@ -221,9 +221,9 @@ function render(){
     <div class="right-col">
       <div class="panel">
         <div class="pnl-hdr"><span class="pnl-title">Key stats · ${yr}</span><span class="pnl-sub">vs ${esc(r[2].toLowerCase())}s · pct.</span></div>
-        <div class="grp-hdr" style="color:#1f9d55;border-bottom-color:#1f9d5540">Value</div>
+        <div class="grp-hdr" style="color:#1f8a4c;border-bottom-color:#1f8a4c40">Value</div>
         ${row(yr,r,'war',true)}${row(yr,r,'warpg',true)}
-        <div class="grp-hdr" style="color:#2563eb;border-bottom-color:#2563eb40">Per game</div>
+        <div class="grp-hdr" style="color:#2f5f99;border-bottom-color:#2f5f9940">Per game</div>
         ${keys.map(k=>row(yr,r,k)).join('')}
         <div class="note">WAR counts home and away games only. Other stats are per game, including finals. Percentiles are against ${esc(r[2].toLowerCase())}s with 5+ games. ↓ lower is better. <a href="how-war-works.html">How WAR works</a> · <a href="#${rq}&tab=radar">Compare on the radar</a></div>
       </div>

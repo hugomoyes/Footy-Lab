@@ -6,7 +6,7 @@
 <title>How VFL WAR Works | VFL WAR 2026 · Footy Lab</title>
 <meta name="description" content="How VFL WAR works: the same formula as AFL WAR, with equity estimated from VFL stats. What changes from the AFL version, step by step.">
 <style>
-:root{--bg:#f1f0ec;--surface:#ffffff;--card:#ffffff;--border:#e3e1db;--accent:#1f9d55;--accent2:#ea580c;--text:#141414;--muted:#6f6e69;--green:#3fae6e;--red:#d23a2a;--gold:#ca8a04;}
+:root{--bg:#f1f0ec;--surface:#ffffff;--card:#ffffff;--border:#e3e1db;--accent:#1f8a4c;--accent2:#2f5f99;--text:#141414;--muted:#6f6e69;--green:#1f8a4c;--red:#2f5f99;--gold:#ca8a04;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;line-height:1.5;}
 .page{max-width:1100px;margin:0 auto;padding:32px 20px 80px;}
@@ -27,16 +27,16 @@ h1 span{color:var(--accent);}
 .cat-block{margin-bottom:20px;}
 .cat-lbl{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;display:inline-block;margin-bottom:9px;}
 .cat-lbl.off{background:rgba(255,107,53,.1);color:#f2542d;border:1px solid rgba(255,107,53,.3);}
-.cat-lbl.trans{background:rgba(31,157,85,.07);color:#1f9d55;border:1px solid rgba(31,157,85,.25);}
-.cat-lbl.def{background:rgba(61,220,132,.1);color:#3fae6e;border:1px solid rgba(61,220,132,.3);}
+.cat-lbl.trans{background:rgba(31,138,76,.07);color:#1f8a4c;border:1px solid rgba(31,138,76,.25);}
+.cat-lbl.def{background:rgba(61,220,132,.1);color:#1f8a4c;border:1px solid rgba(61,220,132,.3);}
 .cat-lbl.con{background:rgba(136,136,255,.1);color:#8888ff;border:1px solid rgba(136,136,255,.3);}
-.cat-lbl.neg{background:rgba(255,71,87,.1);color:#d23a2a;border:1px solid rgba(255,71,87,.3);}
+.cat-lbl.neg{background:rgba(255,71,87,.1);color:#2f5f99;border:1px solid rgba(255,71,87,.3);}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;}
 .sr{background:var(--card);border:1px solid var(--border);padding:10px 13px;display:flex;align-items:flex-start;gap:11px;}
 .sn{flex:1;font-size:13px;}
 .sn small{display:block;font-family:"Archivo Condensed",sans-serif;font-size:9px;color:var(--muted);margin-top:1px;}
 .sw-val{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;white-space:nowrap;}
-.derived{font-family:"Archivo Condensed",sans-serif;font-size:7px;padding:1px 5px;border:1px solid rgba(31,157,85,.3);color:var(--accent);background:rgba(31,157,85,.05);margin-left:4px;vertical-align:middle;}
+.derived{font-family:"Archivo Condensed",sans-serif;font-size:7px;padding:1px 5px;border:1px solid rgba(31,138,76,.3);color:var(--accent);background:rgba(31,138,76,.05);margin-left:4px;vertical-align:middle;}
 .pipeline{background:var(--surface);border:1px solid var(--border);padding:14px 16px;margin-bottom:20px;}
 .pipe-ttl{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
 .steps{display:flex;flex-wrap:wrap;gap:0;align-items:center;}
@@ -49,19 +49,19 @@ h1 span{color:var(--accent);}
 .sw input:focus{border-color:var(--accent);}
 .si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;}
 .fbt{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:8px 11px;cursor:pointer;color:var(--muted);border:1px solid var(--border);background:var(--surface);transition:all .18s;white-space:nowrap;}
-.fbt.on{color:var(--accent);border-color:var(--accent);background:rgba(31,157,85,.04);}
+.fbt.on{color:var(--accent);border-color:var(--accent);background:rgba(31,138,76,.04);}
 .fbt:hover:not(.on){color:var(--text);}
 .ct{width:100%;border-collapse:collapse;font-size:13px;}
 .ct th{font-family:"Archivo Condensed",sans-serif;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
 .ct td{padding:8px 10px;border-bottom:1px solid rgba(30,30,46,.6);vertical-align:middle;}
-.ct tr:hover td{background:rgba(31,157,85,.02);}
+.ct tr:hover td{background:rgba(31,138,76,.02);}
 .nm{font-weight:500;}
 .tp{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 .wvv{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;line-height:1;}
 .rkb{font-family:"Archivo Condensed",sans-serif;font-size:10px;color:var(--muted);}
 .db{font-family:"Archivo Condensed",sans-serif;font-size:10px;padding:2px 6px;white-space:nowrap;}
-.dup{background:rgba(61,220,132,.1);color:#3fae6e;border:1px solid rgba(61,220,132,.3);}
-.ddn{background:rgba(255,71,87,.1);color:#d23a2a;border:1px solid rgba(255,71,87,.3);}
+.dup{background:rgba(61,220,132,.1);color:#1f8a4c;border:1px solid rgba(61,220,132,.3);}
+.ddn{background:rgba(255,71,87,.1);color:#2f5f99;border:1px solid rgba(255,71,87,.3);}
 .deq{background:rgba(124,122,116,.1);color:var(--muted);border:1px solid rgba(124,122,116,.3);}
 .spkb{height:3px;background:var(--border);width:54px;margin-top:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:5px;}
 .spkf{height:100%;}
@@ -69,7 +69,7 @@ h1 span{color:var(--accent);}
 .t25grid{display:flex;flex-direction:column;gap:0;}
 .t25row{display:grid;grid-template-columns:44px 44px 48px 1fr 56px 52px 52px 52px 52px;align-items:center;gap:0;background:var(--card);border:1px solid var(--border);border-top:none;border-left:3px solid transparent;padding:8px 12px;transition:background .15s;}
 .t25row:first-child{border-top:1px solid var(--border);}
-.t25row:hover{background:rgba(31,157,85,.02);}
+.t25row:hover{background:rgba(31,138,76,.02);}
 .t25row.warhigh{border-left-color:var(--green);}
 .t25row.warlow{border-left-color:var(--red);}
 .t25row.agree{border-left-color:rgba(124,122,116,.3);}
@@ -113,7 +113,7 @@ h1 span{color:var(--accent);}
 .wx tr.tot td:last-child{font-family:"Archivo",sans-serif;font-size:26px}
 </style>
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f9d55;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#1f8a4c;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -215,7 +215,7 @@ h1{font-size:clamp(40px,7vw,68px)}
     <p>In the AFL, a player's value starts with Champion Data equity: how much his touches change his team's chance of scoring. The VFL doesn't publish it, so it's estimated.</p>
     <p>The estimate comes from a model trained on four AFL seasons (2023 to 2026, 2,250 player seasons). It predicts each player's equity per game using only the stats the VFL also publishes. Tested on players it hadn't seen, it tracks real equity closely (correlation 0.93). Running the whole WAR formula on AFL players with the estimate in place of real equity gives numbers that match real AFL WAR at 0.90, and between 0.87 and 0.94 at every position.</p>
     <p>What each stat is worth in the estimate, in points of equity per game:</p>
-    <div class="stat-grid"><div class="sr"><div class="sn">Goals</div><div class="sw-val" style="color:#1f9d55">+2.12</div></div><div class="sr"><div class="sn">Intercepts</div><div class="sw-val" style="color:#1f9d55">+0.97</div></div><div class="sr"><div class="sn">Disposal efficiency (per disposal above 72%)</div><div class="sw-val" style="color:#1f9d55">+0.70</div></div><div class="sr"><div class="sn">Contested marks</div><div class="sw-val" style="color:#1f9d55">+0.68</div></div><div class="sr"><div class="sn">Inside 50s</div><div class="sw-val" style="color:#1f9d55">+0.61</div></div><div class="sr"><div class="sn">Clearances</div><div class="sw-val" style="color:#1f9d55">+0.59</div></div><div class="sr"><div class="sn">Score involvements</div><div class="sw-val" style="color:#1f9d55">+0.54</div></div><div class="sr"><div class="sn">Tackles inside 50</div><div class="sw-val" style="color:#1f9d55">+0.44</div></div><div class="sr"><div class="sn">Contested possessions</div><div class="sw-val" style="color:#1f9d55">+0.31</div></div><div class="sr"><div class="sn">Frees against</div><div class="sw-val" style="color:#d23a2a">&minus;0.67</div></div><div class="sr"><div class="sn">Behinds</div><div class="sw-val" style="color:#d23a2a">&minus;1.13</div></div></div>
+    <div class="stat-grid"><div class="sr"><div class="sn">Goals</div><div class="sw-val" style="color:#1f8a4c">+2.12</div></div><div class="sr"><div class="sn">Intercepts</div><div class="sw-val" style="color:#1f8a4c">+0.97</div></div><div class="sr"><div class="sn">Disposal efficiency (per disposal above 72%)</div><div class="sw-val" style="color:#1f8a4c">+0.70</div></div><div class="sr"><div class="sn">Contested marks</div><div class="sw-val" style="color:#1f8a4c">+0.68</div></div><div class="sr"><div class="sn">Inside 50s</div><div class="sw-val" style="color:#1f8a4c">+0.61</div></div><div class="sr"><div class="sn">Clearances</div><div class="sw-val" style="color:#1f8a4c">+0.59</div></div><div class="sr"><div class="sn">Score involvements</div><div class="sw-val" style="color:#1f8a4c">+0.54</div></div><div class="sr"><div class="sn">Tackles inside 50</div><div class="sw-val" style="color:#1f8a4c">+0.44</div></div><div class="sr"><div class="sn">Contested possessions</div><div class="sw-val" style="color:#1f8a4c">+0.31</div></div><div class="sr"><div class="sn">Frees against</div><div class="sw-val" style="color:#2f5f99">&minus;0.67</div></div><div class="sr"><div class="sn">Behinds</div><div class="sw-val" style="color:#2f5f99">&minus;1.13</div></div></div>
     <p class="sm">Each weight is what that stat adds once all the others are already counted. Kicks, handballs, marks and uncontested possessions sit close to zero for that reason: volume on its own doesn't add much, but what a player does with the ball does. Frees for is left out. A free kick is already counted as a contested possession and a disposal, so on top of those it only pulled the estimate slightly negative, which is hard to justify and made no difference to accuracy.</p>
     <p>Tackles are added on top at a quarter of a point each, the same as AFL WAR.</p>
     <p class="fm">Value per game = estimated equity + 0.25 &times; tackles</p>
@@ -236,7 +236,7 @@ h1{font-size:clamp(40px,7vw,68px)}
     <h3><span>4</span>Minus VFL replacement level</h3>
     <p>Replacement level is the player any VFL club can call on: VFL-listed players outside their club's top 20 for games played, pooled across 2024 to 2026. Players on AFL lists are left out of this group. They usually play fewer VFL games but are better players, and counting them would set the bar too high.</p>
     <p>The cut-off is top 20, not the AFL's top 25, so that both models measure from the same standard. With top 20, a team of replacement players would win about 1.6 of 18 VFL games. In the AFL model, a replacement team wins 2.2 of 23. Those are the same rate.</p>
-    <div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>AFL: +0.15</small></div><div class="sw-val" style="color:#141414">-0.47</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#1f9d55"></i>Midfielder<small>AFL: -0.74</small></div><div class="sw-val" style="color:#141414">-1.15</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2563eb"></i>Key Defender<small>AFL: -2.67</small></div><div class="sw-val" style="color:#141414">-1.39</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward<small>AFL: -2.45</small></div><div class="sw-val" style="color:#141414">-1.72</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>AFL: -2.95</small></div><div class="sw-val" style="color:#141414">-1.84</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>AFL: -4.00</small></div><div class="sw-val" style="color:#141414">-2.13</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>AFL: -3.39</small></div><div class="sw-val" style="color:#141414">-2.72</div></div></div>
+    <div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>AFL: +0.15</small></div><div class="sw-val" style="color:#141414">-0.47</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#1f8a4c"></i>Midfielder<small>AFL: -0.74</small></div><div class="sw-val" style="color:#141414">-1.15</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2f5f99"></i>Key Defender<small>AFL: -2.67</small></div><div class="sw-val" style="color:#141414">-1.39</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward<small>AFL: -2.45</small></div><div class="sw-val" style="color:#141414">-1.72</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>AFL: -2.95</small></div><div class="sw-val" style="color:#141414">-1.84</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>AFL: -4.00</small></div><div class="sw-val" style="color:#141414">-2.13</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>AFL: -3.39</small></div><div class="sw-val" style="color:#141414">-2.72</div></div></div>
     <p class="sm">Points per game compared with an average VFL player. The VFL gaps between positions are narrower than the AFL's: a decent VFL-listed key forward is easier to find than an AFL one. There are no official VFL positions, so each player's position is estimated from his stats each season, using a model trained on AFL players' labelled positions (right 83% of the time on AFL players).</p>
   </div>
 
@@ -269,9 +269,9 @@ h1{font-size:clamp(40px,7vw,68px)}
   <div class="hw">
     <h3>Does it work?</h3>
     <div class="stat-grid">
-      <div class="sr"><div class="sn">Club WAR vs wins<small>Correlation between a club's total VFL WAR and its actual wins, 2024 to 2026. AFL WAR: 0.97.</small></div><div class="sw-val" style="color:#1f9d55">0.93</div></div>
-      <div class="sr"><div class="sn">Year-to-year stability<small>How well a player's WAR rate holds up from one season to the next (8+ games both years). AFL WAR: 0.65.</small></div><div class="sw-val" style="color:#1f9d55">0.62</div></div>
-      <div class="sr"><div class="sn">Estimated vs real equity<small>Tested on AFL players the model hadn't seen</small></div><div class="sw-val" style="color:#1f9d55">0.93</div></div>
+      <div class="sr"><div class="sn">Club WAR vs wins<small>Correlation between a club's total VFL WAR and its actual wins, 2024 to 2026. AFL WAR: 0.97.</small></div><div class="sw-val" style="color:#1f8a4c">0.93</div></div>
+      <div class="sr"><div class="sn">Year-to-year stability<small>How well a player's WAR rate holds up from one season to the next (8+ games both years). AFL WAR: 0.65.</small></div><div class="sw-val" style="color:#1f8a4c">0.62</div></div>
+      <div class="sr"><div class="sn">Estimated vs real equity<small>Tested on AFL players the model hadn't seen</small></div><div class="sw-val" style="color:#1f8a4c">0.93</div></div>
     </div>
   </div>
 
