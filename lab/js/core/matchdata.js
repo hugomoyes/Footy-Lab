@@ -14,9 +14,33 @@
   const who = () => ((chartKind ? chartKind === 'opp' : Lab.isOpp && Lab.isOpp()) ? 'their' : 'our');
   MD.packMatch = function (m) {
     const P = X(); if (!P || !m || String(m.season) !== P.raw.season) return null;
-    if (m.packId) { const hit = P.matches.find(x => x.id === m.packId); if (hit) return hit; }
     const h = P.resolve(m.home), a = P.resolve(m.away), rd = String(m.round || '').toUpperCase();
-    return P.matches.find(x => String(x.rd).toUpperCase() === rd && ((x.home === h && x.away === a) || (x.home === a && x.away === h))) || null;
+    const same = x => (x.home === h && x.away === a) || (x.home === a && x.away === h);
+    if (m.packId) { const hit = P.matches.find(x => x.id === m.packId && same(x)); if (hit) return hit; }
+    return P.matches.find(x => String(x.rd).toUpperCase() === rd && same(x)) || null;
+  };
+  /* Saved matches that came from a built-in season are kept in line with it: corrected home and away,
+     scores, venue and match ID. Runs once per load; only matches that match a built-in game change. */
+  MD.syncSavedMatches = function () {
+    let n = 0;
+    Object.values(Lab.Packs || {}).forEach(P => {
+      if (!P || !P.ok) return;
+      const sc = q => { const [g, b] = String(q[3]).split('.').map(Number); return `${g}.${b} (${6 * g + b})`; };
+      M.state.matches.forEach(m => {
+        if (String(m.season) !== P.raw.season || (m.competition && m.competition !== P.raw.competition)) return;
+        const h = P.resolve(m.home), a = P.resolve(m.away), rd = String(m.round || '').toUpperCase();
+        if (!h || !a) return;
+        const pm = P.matches.find(x => String(x.rd).toUpperCase() === rd && ((x.home === h && x.away === a) || (x.home === a && x.away === h)));
+        if (!pm) return;
+        const want = { home: pm.home, away: pm.away, homeScore: sc(pm.hq), awayScore: sc(pm.aq), venue: pm.venue || m.venue, packId: pm.id };
+        if (Object.keys(want).some(k => m[k] !== want[k])) {
+          if (m.home !== pm.home && m.lineups) { /* lineups are keyed by team name, so they survive a swap */ }
+          Object.assign(m, want); n++;
+        }
+      });
+    });
+    if (n) M.save();
+    return n;
   };
   const gb = s => { const [g, b] = String(s).split('.').map(Number); return isNaN(g) || isNaN(b) ? null : { g, b, pts: 6 * g + b }; };
   const perQ = cum => cum.map((c, i) => c && (i === 0 || cum[i - 1]) ? c.pts - (i ? cum[i - 1].pts : 0) : null);

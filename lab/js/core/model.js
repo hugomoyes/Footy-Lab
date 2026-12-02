@@ -17,7 +17,7 @@
 
   const blank = () => ({
     version: 3, seeded: false,
-    settings: { quarterMins: 20, clockMode: 'countdown' },
+    settings: { quarterMins: 20, clockMode: 'elapsed' },
     workspaces: [], workspaceId: '',
     players: [],      // {id, team, name, number, position, note}
     matches: [],      // {id, season, round, competition, date, venue, home, away, homeScore, awayScore, quarterMins, note, lineups:{team:[playerId]}}
@@ -105,11 +105,14 @@
 
   /* Matches in scope: games the focus club played, minus any the analyst left out. */
   function involves(m, team) { return m.home === team || m.away === team; }
-  function wsMatches(w) {
+  /* A team season only holds that season's games (and that competition's, when both are known). */
+  const inSeason = (m, w) => (!w.season || !m.season || String(m.season) === String(w.season)) && (!w.competition || !m.competition || m.competition === w.competition);
+  function wsAllMatches(w) {
     w = w || ws();
     if (!w || !w.focus) return [];
-    return sortMatches(state.matches.filter(m => involves(m, w.focus) && !(w.excluded || []).includes(m.id)));
+    return sortMatches(state.matches.filter(m => involves(m, w.focus) && inSeason(m, w)));
   }
+  function wsMatches(w) { w = w || ws(); return wsAllMatches(w).filter(m => !(w.excluded || []).includes(m.id)); }
   /* Opponent mode: our own games (not against the opponent), for comparison. */
   function ourMatches(w) {
     w = w || ws();
@@ -420,7 +423,7 @@
   Lab.Model = {
     KEY, TKEY, FSTATUS, EVIDENCE, FOLLOW, OSTATUS, CONF, mode, setMode, workspaces, findWs,
     load, save, on, emit, bytes, get state() { return state; }, get tl() { return tl; }, get persistOk() { return persistOk; }, libraryInfo,
-    ws, addWorkspace, updateWorkspace, removeWorkspace, selectWorkspace, wsMatches, ourMatches, involves, sortMatches, roundOrder,
+    ws, addWorkspace, updateWorkspace, removeWorkspace, selectWorkspace, wsMatches, wsAllMatches, ourMatches, involves, sortMatches, roundOrder,
     teams, roster, addPlayer, updatePlayer, removePlayer, player, playerName, findPlayer,
     match, addMatch, updateMatch, removeMatch, matchUsage, opponentIn, matchLabel, parseScore, result, quarterSecs,
     metric, saveMetric, removeMetric, setTeamStat, setPlayerStat, teamValue, playerValue, hasTeamStats, tsKey, psKey,

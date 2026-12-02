@@ -7,13 +7,13 @@
   const U = Lab.U, M = Lab.Model, A = Lab.Analysis, C = Lab.Charts;
   const vs = Lab.vs;
   const MD = () => Lab.MD;
-  const SECS = [['coverage', 'Data coverage'], ['overview', 'Overview'], ['team', 'Team stats'], ['players', 'Player stats'], ['events', 'Events & video'], ['findings', 'Findings']];
+  const SECS = [['overview', 'Overview'], ['team', 'Team stats'], ['players', 'Player stats'], ['events', 'Events & video'], ['findings', 'Findings'], ['coverage', 'Data sources']];
   const plus = (attr, label) => `<button class="btn sm ico" ${attr} data-tip="Add to a finding" aria-label="Add ${U.esc(label)} to a finding">+</button>`;
   const sg = (v, unit) => v == null || isNaN(v) ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + (unit === 'm' ? Math.round(Math.abs(v)).toLocaleString('en-AU') : MD().fmt('count', Math.abs(v)).replace(/\.0$/, ''));
 
   Lab.openReview = function (matchId, sec) {
-    vs.rvMatch = matchId;
-    vs.rvSec = sec || (M.reviewFor(matchId) ? 'overview' : 'coverage');
+    const w = M.ws(); if (w) Lab.setCurMatch(w, matchId);
+    vs.rvSec = sec || 'overview';
     Lab.go('review');
   };
   function ensureReview(m) { return M.reviewFor(m.id) || M.addReview({ matchId: m.id }); }
@@ -27,8 +27,7 @@
     if (act === 'lineups') { Lab.syncTeams([m.home, m.away]); return Lab.openLineup(m.id); }
     if (act.startsWith('import:')) { vs.iKind = act.slice(7); vs.iMatch = m.id; Lab.go('data'); setTimeout(() => { const d = document.getElementById('importCard'); if (d) d.scrollIntoView({ behavior: 'smooth' }); }, 40); return; }
     if (act === 'tpl:team' || act === 'tpl:player') { Lab.syncTeams([m.home, m.away]); const k = act.slice(4); U.download(`${k}-stats-${U.norm(m.round)}-${U.norm(m.home)}-${U.norm(m.away)}.csv`, MD().templateCSV(m, team, k), 'text/csv;charset=utf-8'); U.toast('Template downloaded. Fill it in, then import it on the Data tab.'); return; }
-    if (act === 'code') { vs.code = vs.code || {}; vs.code.matchId = m.id; vs.code.team = team; vs.code.recent = []; Lab.go('code'); return; }
-    if (act === 'video') { vs.videoMatch = m.id; Lab.go('video'); return; }
+    if (act === 'code' || act === 'video') { vs.code = vs.code || {}; vs.code.team = team; Lab.openVideo(m.id); return; }
   };
 
   function quartersForm(m) {
@@ -230,7 +229,7 @@
         ${evs.length ? `<div class="tl-match">${C.timeline(evs, M.quarterSecs(m), col, tip, e => (e.video && e.video.time != null) || M.state.clips.some(c => c.eventId === e.id) ? '▶' : '', vs.selEvent)}</div><div class="legend"><span><i style="background:${C.COL.opp}"></i>${U.esc(team)}</span><span><i style="background:${C.COL.their}"></i>${U.esc(opp)}</span><span>▶ has a video time or clip</span></div><p class="sub">Click a dot to open the event. Events and clips can be linked to findings.</p>` : '<p class="muted">You can review this match from stats alone. Code with the starter templates (centre bounces, stoppages, kick-ins, entries, turnovers and more) or your own.</p>'}
       </div>
       <div class="card"><div class="card-h"><div><h2>Video</h2><p>${U.esc(v.text)}</p></div><div class="ctl"><button class="btn sm g" data-act="video">${v.any ? 'Open video' : 'Add video'}</button></div></div>
-        ${clips.length ? `<div class="tw" style="max-height:320px;overflow:auto"><table class="compact"><thead><tr><th class="l">Clip</th><th>In–out</th><th class="l"></th></tr></thead><tbody>${clips.map(c => `<tr><td class="l wrap">${U.esc(c.title)}</td><td class="mono">${U.fmtVideoTime(c.start)}–${U.fmtVideoTime(c.end)}</td><td class="l"><button class="btn sm" data-cfd="${c.id}">+ Finding</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No clips for this match. Clips are in and out points on the match video; make them on the Video tab.</p>'}
+        ${clips.length ? `<div class="tw" style="max-height:320px;overflow:auto"><table class="compact"><thead><tr><th class="l">Clip</th><th>In–out</th><th class="l"></th></tr></thead><tbody>${clips.map(c => `<tr><td class="l wrap">${U.esc(c.title)}</td><td class="mono">${U.fmtVideoTime(c.start)}–${U.fmtVideoTime(c.end)}</td><td class="l"><button class="btn sm" data-cfd="${c.id}">+ Finding</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No clips for this match. Clips are in and out points on the match video; make them on the Video &amp; code tab.</p>'}
       </div>
     </section>${breakdown}`;
   };
@@ -257,37 +256,37 @@
 
   Lab.Views.review = {
     render(el, { ws }) {
-      const team = ws.focus, ms = M.sortMatches(M.state.matches.filter(m => M.involves(m, team)));
-      if (!ms.length) { el.innerHTML = `<div class="empty"><h3>No matches to review yet</h3><p>${Lab.isOpp() ? `Add ${U.esc(team)} games from the season results first, then pick one to analyse.` : `Add a completed ${U.esc(team)} game first. Match review is for games that have been played; to prepare for an upcoming opponent, use Opponent mode.`}</p><div class="ctl"><button class="btn g" id="rvAdd">+ Add a match</button></div></div>`; U.$('#rvAdd', el).onclick = () => Lab.openPackPicker(); return; }
-      const played = ms.filter(m => MD().result(m, team, M.reviewFor(m.id)));
-      if (!vs.rvMatch || !ms.some(m => m.id === vs.rvMatch)) { const withRv = ms.filter(m => M.reviewFor(m.id)); vs.rvMatch = (withRv[withRv.length - 1] || played[played.length - 1] || ms[ms.length - 1]).id; }
-      const m = M.match(vs.rvMatch), rv = M.reviewFor(m.id), opp = M.opponentIn(m, team), r = MD().result(m, team, rv);
+      const team = ws.focus, ms = M.wsAllMatches(ws);
+      if (!ms.length) { el.innerHTML = `<div class="empty"><h3>No matches to review yet</h3><p>${Lab.isOpp() ? `Add ${U.esc(team)} games from the season results first, then pick one to analyse.` : `Add a completed ${U.esc(team)} game first.`}</p><div class="ctl" style="justify-content:center"><button class="btn g" id="rvAdd">+ Add a match</button></div></div>`; U.$('#rvAdd', el).onclick = () => Lab.openPackPicker(); return; }
+      const m = Lab.curMatch(ws); let rv = M.reviewFor(m.id);
+      const opp = M.opponentIn(m, team), r = MD().result(m, team, rv);
       const future = !r && m.date && m.date > U.today();
+      /* A played game opens straight on its review: no separate start step. */
+      if (!rv && r) { rv = M.addReview({ matchId: m.id }); return; }
       Lab.syncTeams([m.home, m.away]);
       const cur = rv ? (SECS.some(s => s[0] === vs.rvSec) ? vs.rvSec : 'overview') : 'coverage';
-      const picker = `<div class="f"><label for="rvM">Match</label><select id="rvM">${ms.slice().reverse().map(x => { const rr = MD().result(x, team, M.reviewFor(x.id)); return `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${U.esc(M.matchLabel(x, team))}${rr ? ` · ${rr.res[0]} ${U.signed(rr.margin)}` : ''}${M.reviewFor(x.id) ? ' · reviewed' : ''}</option>`; }).join('')}</select></div>`;
+      const picker = `<div class="f"><label for="rvM">Match</label><select id="rvM">${ms.slice().reverse().map(x => { const rr = MD().result(x, team, M.reviewFor(x.id)); return `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${U.esc(M.matchLabel(x, team))}${rr ? ` · ${rr.res[0]} ${U.signed(rr.margin)}` : ''}</option>`; }).join('')}</select></div>`;
       const headline = `${U.esc(team)} ${r ? `${r.us} ${r.res === 'Win' ? 'd' : r.res === 'Loss' ? 'lost to' : 'drew with'} ${U.esc(opp)} ${r.them}` : `v ${U.esc(opp)}`}`;
       let body;
       if (!rv) {
-        body = `<section class="card"><div class="card-h"><div><span class="k">${Lab.isOpp() ? 'Opposition match analysis · completed match' : 'Post-match review · completed match'}</span><h2>${headline}</h2><p>${U.esc([m.round, m.season, m.date, m.venue].filter(Boolean).join(' · '))}</p></div></div>
-          ${future ? `<p class="warnline">This match is dated ${U.esc(m.date)} and has no score, so it looks like it hasn't been played. ${Lab.isOpp() ? 'Only completed games can be analysed.' : 'Match review is for completed games. To prepare for an upcoming opponent, use Opponent mode.'}</p>` : ''}
-          <div class="form" style="max-width:720px;margin-top:8px"><label class="full">Review focus (optional, comma separated)<input id="rvF0" placeholder="e.g. Stoppages, Forward entries, Defensive transition"></label></div>
-          <div class="ctl" style="margin-top:10px"><button class="btn g" id="rvStart" ${future ? 'disabled' : ''}>${Lab.isOpp() ? 'Analyse this game' : 'Start review'}</button>${!r ? '<button class="btn" data-act="editMatch">Enter the score</button>' : ''}</div></section>
+        body = `<section class="card">${future ? `<p class="warnline" style="margin-top:0">This game is dated ${U.esc(m.date)} and has no score yet, so it hasn't been played. ${Lab.isOpp() ? 'Only completed games can be analysed.' : 'To prepare for an upcoming opponent, use Scout the opponent.'}</p>` : `<p class="warnline" style="margin-top:0">No score entered for this game. Enter it to open the review.</p>`}
+          <div class="ctl"><button class="btn g" data-act="editMatch">Enter the score</button><button class="btn" id="rvStart">${Lab.isOpp() ? 'Analyse it anyway' : 'Review it anyway'}</button></div></section>
           <div class="sec">${sec.coverage(m, team, null)}</div>`;
       } else {
-        body = `<div class="rv-nav" role="tablist" aria-label="Review sections">${SECS.map(([id, l]) => `<button role="tab" aria-selected="${id === cur}" data-sec="${id}" class="${id === cur ? 'on' : ''}"><i class="dot dot-${secState(id, m, team, rv)}"></i>${l}</button>`).join('')}<button class="rv-rep" id="rvRep2">${'Report →'}</button></div>
+        body = `<div class="rv-nav" role="tablist" aria-label="Review sections">${SECS.map(([id, l]) => `<button role="tab" aria-selected="${id === cur}" data-sec="${id}" class="${id === cur ? 'on' : ''}">${id === 'coverage' ? '' : `<i class="dot dot-${secState(id, m, team, rv)}"></i>`}${l}</button>`).join('')}<button class="rv-rep" id="rvRep2">Report →</button></div>
           <div class="sec">${sec[cur](m, team, rv)}</div>`;
       }
-      el.innerHTML = `<section class="card rv-head"><div class="card-h" style="margin:0"><div><span class="k">${Lab.isOpp() ? `Match analysis · ${U.esc(team)}` : 'Match review'}</span><h2>${headline}</h2><p>${U.esc([m.round, m.season, m.date, m.venue].filter(Boolean).join(' · '))}${rv ? ` · ${Lab.isOpp() ? 'analysis' : 'review'} started ${U.esc(rv.createdAt.slice(0, 10))}` : ''}</p></div>
-        <div class="ctl">${picker}${rv ? `<button class="btn sm danger" id="rvDel">${Lab.isOpp() ? 'Delete analysis' : 'Delete review'}</button>` : ''}</div></div></section>
+      el.innerHTML = `<section class="card rv-head"><div class="card-h" style="margin:0"><div><span class="k">${Lab.isOpp() ? `Game analysis · ${U.esc(team)}` : 'Match review'}</span><h2>${headline}</h2><p>${U.esc([m.round, m.season, m.date, m.venue].filter(Boolean).join(' · '))}</p></div>
+        <div class="ctl">${picker}<button class="btn sm" id="rvVid">Video &amp; code</button>${rv ? `<button class="btn sm danger" id="rvDel">${Lab.isOpp() ? 'Clear analysis' : 'Clear review'}</button>` : ''}</div></div></section>
         <div class="sec">${body}</div>`;
 
       // wiring
-      U.$('#rvM', el).onchange = e => { vs.rvMatch = e.target.value; vs.rvSec = M.reviewFor(e.target.value) ? 'overview' : 'coverage'; Lab.render(); };
+      U.$('#rvM', el).onchange = e => { Lab.setCurMatch(ws, e.target.value); Lab.render(); };
+      U.$('#rvVid', el).onclick = () => Lab.openVideo(m.id);
       U.$$('[data-sec]', el).forEach(b => b.onclick = () => { vs.rvSec = b.dataset.sec; Lab.render(); window.scrollTo({ top: 0 }); });
       U.$$('[data-act]', el).forEach(b => b.onclick = () => Lab.reviewAct(b.dataset.act, m));
-      const st = U.$('#rvStart', el); if (st) st.onclick = () => { const focus = U.$('#rvF0', el).value.split(',').map(x => x.trim()).filter(Boolean); M.addReview({ matchId: m.id, focus }); vs.rvSec = 'coverage'; U.toast(Lab.isOpp() ? 'Analysis started' : 'Review started'); };
-      const del = U.$('#rvDel', el); if (del) del.onclick = () => { const n = Lab.isOpp() ? 0 : M.wsFindings(rv.id).length; if (confirm(`Delete this ${Lab.isOpp() ? 'match analysis (its findings stay in Findings)' : 'match review'}${n ? ` and its ${n} finding${n === 1 ? '' : 's'}` : ''}? The match, its stats, coded events and clips stay in the shared library.`)) M.removeReview(rv.id); };
+      const st = U.$('#rvStart', el); if (st) st.onclick = () => { vs.rvSec = 'overview'; M.addReview({ matchId: m.id }); };
+      const del = U.$('#rvDel', el); if (del) del.onclick = () => { const n = Lab.isOpp() ? 0 : M.wsFindings(rv.id).length; if (confirm(`Clear this ${Lab.isOpp() ? 'game analysis' : 'match review'}? Its quarter scores, key stat choices${n ? ` and ${n} finding${n === 1 ? '' : 's'}` : ''} are removed and it starts fresh. The match, its stats, coded events and clips stay.`)) M.removeReview(rv.id); };
       U.$$('[data-rvdone]', el).forEach(c => c.onchange = () => M.updateReview(rv.id, { done: Object.assign({}, rv.done, { [c.dataset.rvdone]: c.checked }) }));
       const toRep = () => { if (Lab.isOpp()) { vs.repHz = 'opp'; vs.repOpp = M.ws().id; } else { vs.repScope = rv.id; vs.repHz = 'week'; } vs.reportPreview = false; Lab.go('report'); };
       ['#rvRep', '#rvRep2'].forEach(id => { const b = U.$(id, el); if (b) b.onclick = toRep; });

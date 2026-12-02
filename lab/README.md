@@ -28,6 +28,7 @@ index.html
 css/lab.css, css/team.css
 data/                 built-in season packs and WAR
 js/core/*.js          util, library, model (two modes, two stores), analysis, importer, season, pack, matchdata
-js/views/*.js         Home, Team, Players, Matches, Match review, Code, Video, Explore, Findings, Report/Brief, Data
-js/app.js             shell, mode switch, tabs, routing
+js/views/*.js         Home, Season, Players, Matches, Match review, Video & code, clips and reels, Explore, Findings, Report, Data
+js/app.js             shell, three jobs, tabs, routing, backup reminder, current match
+js/core/player.js     the one video player, kept playing across redraws
 ```

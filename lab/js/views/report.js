@@ -46,7 +46,7 @@
     const total = M.wsMatches(ws).length;
     if (f.n != null && f.n < U.SMALL_N) out.push(`Small sample (n=${f.n}).`);
     if (f.matchIds && f.matchIds.length && total && f.matchIds.length < total) out.push(`Covers ${f.matchIds.length} of ${total} included matches.`);
-    if (f.chart && f.chart.kind && !['stat', 'player', 'packTeam', 'packPlayer'].includes(f.chart.kind) && !/^m[A-Z]/.test(f.chart.kind)) out.push('Hand-coded events; definitions on the Code tab.');
+    if (f.chart && f.chart.kind && !['stat', 'player', 'packTeam', 'packPlayer'].includes(f.chart.kind) && !/^m[A-Z]/.test(f.chart.kind)) out.push('Hand-coded events; definitions are in the coding template.');
     return out.join(' ');
   }
 
@@ -90,10 +90,20 @@
       partial.reviewId = rv ? rv.id : '';
       if (!rv && partial.week == null && ids.length === 1 && M.wsMatches(w).some(m => m.id === ids[0])) partial.week = ids[0];
     }
-    const f = M.addFinding(partial);
-    if (!f.limitations) M.updateFinding(f.id, { limitations: autoLimits(f) });
+    const f = M.addFinding(Object.assign({}, partial, { draftNew: true }));
+    if (!f.limitations) f.limitations = autoLimits(f);
+    /* A new finding is a draft until it's saved: closing the form without saving throws it away,
+       so looking around with + doesn't leave half-made findings behind. */
     Lab.openFinding(f.id);
-    U.toast(M.isOppFinding(f) ? `${w.opponent} finding added` : f.reviewId ? 'Finding added to this match review' : f.week ? 'Weekly finding added' : 'Season finding added');
+    const d = document.getElementById('drawer'), btn = d && d.querySelector('#fSaveF');
+    if (btn) {
+      btn.textContent = 'Save finding';
+      const orig = btn.onclick;
+      btn.onclick = () => { delete f.draftNew; Lab.onDrawerClose = null; orig(); U.toast(M.isOppFinding(f) ? `${w.opponent} finding saved` : f.reviewId ? 'Finding saved to this match review' : M.finding(f.id) && M.finding(f.id).week ? 'Weekly finding saved' : 'Season finding saved'); };
+      const del = d.querySelector('#fDelF'); if (del) { del.textContent = 'Discard'; del.onclick = () => Lab.closeDrawer(); }
+      const k = d.querySelector('.drawer-h .k'); if (k) k.textContent = 'New finding · ' + k.textContent;
+    }
+    Lab.onDrawerClose = () => { if (M.finding(f.id) && f.draftNew) M.removeFinding(f.id); };
   };
 
   /* One line describing a coded event: when, what, the coded values and notes. */
@@ -163,35 +173,33 @@
     const belongs = rv ? '' : `<label class="full">Report it in<select data-ff="week"><option value="">Season report (long-term)</option>${M.wsMatches(ws).slice().reverse().map(m => `<option value="${m.id}" ${m.id === f.week ? 'selected' : ''}>Weekly report: ${U.esc(M.matchLabel(m, ws.focus))}</option>`).join('')}</select></label>`;
     Lab.openDrawer(`<div class="drawer-h"><div><span class="k">${kind}</span><h2 id="drawerTitle">${U.esc(f.title || 'Untitled')}</h2></div><button class="btn sm" data-close>Close</button></div>
       <div class="drawer-b">
-        <div class="form"><label class="full">Title<input data-ff="title" value="${U.esc(f.title)}"></label>${belongs}</div>
-        <fieldset class="fband fb-obs"><legend><span class="lbl-obs">What the data shows</span></legend><div class="form">
-          <label class="full">Observation<textarea data-ff="observation" placeholder="One plain sentence of what happened, e.g. We had fewer inside 50s than usual in the second half.">${U.esc(f.observation)}</textarea></label>
-          <label class="full">Evidence: statistic, count and match<textarea data-ff="stat">${U.esc(f.stat)}</textarea></label>
+        <div class="form">
+          <label class="full">Title<input data-ff="title" value="${U.esc(f.title)}"></label>
+          <label class="full"><span class="lbl-obs">What happened</span><textarea data-ff="observation" placeholder="One plain sentence a coach can read in five seconds, e.g. We had fewer inside 50s than usual in the second half.">${U.esc(f.observation)}</textarea></label>
+          <label class="full"><span class="lbl-obs">The numbers behind it</span><textarea data-ff="stat" rows="2">${U.esc(f.stat)}</textarea></label>
+          <label class="full"><span class="lbl-int">What you think it means</span><textarea data-ff="interpretation" rows="2" placeholder="Your read, kept apart from the numbers.">${U.esc(f.interpretation)}</textarea></label>
+          <label class="full"><span class="lbl-act">For coaches</span><textarea data-ff="followUp" rows="2" placeholder="What to look at or work on, e.g. Review our wing positions at centre bounces.">${U.esc(f.followUp)}</textarea></label>
+          ${belongs}
+          <label>Status<select data-ff="status">${M.FSTATUS.map(s => `<option ${s === f.status ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+          <label class="cb" style="align-self:end"><input type="checkbox" data-ff="inReport" ${f.inReport ? 'checked' : ''}> Include in report</label>
+        </div>
+        ${f.chart ? `<div class="mini-chart" style="margin-top:10px">${chartFor(Object.assign({}, f, { hideChart: false })) || '<p class="muted">The data behind this chart is no longer available.</p>'}</div>` : ''}
+        <details class="more-d" ${vs.fdMore ? 'open' : ''}><summary>More: clips (${(f.clipIds || []).length}), coded events (${linkedEv.size}), review question, follow-up owner, source and limits</summary>
+        <div class="form">
+          <label class="full"><span class="lbl-q">Review question</span><textarea data-ff="question" rows="2" placeholder="What to check in footage or discuss.">${U.esc(f.question)}</textarea></label>
+          <label>Follow-up: who<input data-ff="followOwner" value="${U.esc(f.followOwner)}" placeholder="e.g. Midfield coach"></label>
+          <label>Follow-up: when<input data-ff="followWhen" value="${U.esc(f.followWhen)}" placeholder="e.g. Tuesday review"></label>
+          <label>Follow-up status<select data-ff="followStatus">${M.FOLLOW.map(s => `<option ${s === f.followStatus ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+          <label>Evidence<select data-ff="evidenceStatus">${M.EVIDENCE.map(([v, l]) => `<option value="${v}" ${v === f.evidenceStatus ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
           <label>Sample (n)<input data-ff="n" value="${f.n == null ? '' : f.n}" inputmode="numeric"></label>
           <label>Source<input data-ff="source" value="${U.esc(f.source)}"></label>
-        </div></fieldset>
-        <fieldset class="fband fb-int"><legend><span class="lbl-int">Analyst view (opinion)</span></legend><div class="form">
-          <label class="full">Analyst interpretation<textarea data-ff="interpretation" placeholder="What you think it may mean. Keep it separate from the observation.">${U.esc(f.interpretation)}</textarea></label>
-          <label class="full">Review question<textarea data-ff="question" placeholder="What to check in footage or discuss, e.g. Were our wings dropping back at centre bounces after quarter time?">${U.esc(f.question)}</textarea></label>
-        </div></fieldset>
-        <fieldset class="fband fb-act"><legend><span class="lbl-act">Follow-up</span></legend><div class="form">
-          <label class="full">Follow-up focus<textarea data-ff="followUp" placeholder="What staff may want to revisit in training or a later match. A discussion point, not a prescription.">${U.esc(f.followUp)}</textarea></label>
-          <label>Who<input data-ff="followOwner" value="${U.esc(f.followOwner)}" placeholder="e.g. Midfield coach"></label>
-          <label>When<input data-ff="followWhen" value="${U.esc(f.followWhen)}" placeholder="e.g. Tuesday review, next match"></label>
-          <label>Follow-up status<select data-ff="followStatus">${M.FOLLOW.map(s => `<option ${s === f.followStatus ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-        </div></fieldset>
-        <div class="form" style="margin-top:10px">
-          <label class="full">Limitations<textarea data-ff="limitations">${U.esc(f.limitations)}</textarea></label>
-          <label>Evidence status<select data-ff="evidenceStatus">${M.EVIDENCE.map(([v, l]) => `<option value="${v}" ${v === f.evidenceStatus ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-          <label>Finding status<select data-ff="status">${M.FSTATUS.map(s => `<option ${s === f.status ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
           ${focusOpts.length ? `<label>Review focus<select data-ff="focus"><option value="">None</option>${focusOpts.map(x => `<option ${x === f.focus ? 'selected' : ''}>${U.esc(x)}</option>`).join('')}</select></label>` : ''}
-          <label class="cb" style="align-self:end"><input type="checkbox" data-ff="inReport" ${f.inReport ? 'checked' : ''}> Include in report</label>
+          <label class="full">Limitations (shown in the report appendix)<textarea data-ff="limitations" rows="2">${U.esc(f.limitations)}</textarea></label>
           ${f.chart ? `<label class="cb full"><input type="checkbox" data-ff="hideChart" ${f.hideChart ? 'checked' : ''}> Leave the chart out of the report</label>` : ''}
         </div>
-        <ul class="defs">${M.EVIDENCE.filter(x => x[0]).map(([, l, d]) => `<li><b>${U.esc(l)}</b> ${U.esc(d)}</li>`).join('')}</ul>
-        <h3 style="margin-top:12px">Linked clips</h3>${clips.length ? `<div class="chk-grid">${clips.map(c => `<label><input type="checkbox" data-fc value="${c.id}" ${(f.clipIds || []).includes(c.id) ? 'checked' : ''}> ${U.esc(c.title)} <span class="muted small">${U.fmtVideoTime(c.start)}</span></label>`).join('')}</div>` : '<p class="muted">No clips for these matches yet.</p>'}
-        <h3 style="margin-top:12px">Linked coded events <span class="muted">(${linkedEv.size})</span></h3>${evRows.length ? `<div class="chk-list scroll-box">${evRows.map(e => `<label><input type="checkbox" data-fe value="${e.id}" ${linkedEv.has(e.id) ? 'checked' : ''}> ${U.esc(evLab(e))}</label>`).join('')}</div>${evs.length > 300 ? '<p class="sub">First 300 events shown.</p>' : ''}` : '<p class="muted">No coded events for these matches.</p>'}
-        ${f.chart ? `<h3 style="margin-top:12px">Chart (redrawn from current data)</h3><div class="mini-chart">${chartFor(Object.assign({}, f, { hideChart: false })) || '<p class="muted">The data behind this chart is no longer available.</p>'}</div>` : ''}
+        <h3 style="margin-top:12px">Clips</h3>${clips.length ? `<div class="chk-grid">${clips.map(c => `<label><input type="checkbox" data-fc value="${c.id}" ${(f.clipIds || []).includes(c.id) ? 'checked' : ''}> ${U.esc(c.title)} <span class="muted small">${U.fmtVideoTime(c.start)}</span></label>`).join('')}</div>` : '<p class="muted">No clips for these matches yet.</p>'}
+        <h3 style="margin-top:12px">Coded events <span class="muted">(${linkedEv.size} linked)</span></h3>${evRows.length ? `<div class="chk-list scroll-box">${evRows.map(e => `<label><input type="checkbox" data-fe value="${e.id}" ${linkedEv.has(e.id) ? 'checked' : ''}> ${U.esc(evLab(e))}</label>`).join('')}</div>${evs.length > 300 ? '<p class="sub">First 300 events shown.</p>' : ''}` : '<p class="muted">No coded events for these matches.</p>'}
+        </details>
         <div class="ctl" style="margin-top:12px"><button class="btn g" id="fSaveF">Save</button><button class="btn danger sm" id="fDelF">Delete finding</button></div></div>`, d => {
       U.$('#fSaveF', d).onclick = () => {
         const p = {};
@@ -274,7 +282,7 @@
       L.push('');
     });
   }
-  const oppSlides = (o, items) => items.map((f, i) => `<div class="slide"><span class="k">${U.esc(o.opponent)} · finding ${i + 1} of ${items.length}</span><h2>${U.esc(f.title)}</h2>${f.observation ? `<p class="lead">${U.esc(f.observation)}</p>` : ''}<div class="slide-grid"><div>${chartFor(f) || ''}</div><div>${f.stat ? `<p><span class="lbl-obs">Evidence</span> ${U.esc(f.stat)}</p>` : ''}${f.interpretation ? `<p><span class="lbl-int">Analyst read</span> ${U.esc(f.interpretation)}</p>` : ''}${f.coaching ? `<p><span class="lbl-act">For coaches</span> ${U.esc(f.coaching)}</p>` : ''}</div></div></div>`);
+  const oppSlides = (o, items) => items.map((f, i) => `<div class="slide"><span class="k">${U.esc(o.opponent)} · finding ${i + 1} of ${items.length}</span><h2>${U.esc(f.title)}</h2>${f.observation ? `<p class="lead">${U.esc(f.observation)}</p>` : ''}<div class="slide-grid"><div>${chartFor(f) || ''}</div><div>${f.stat ? `<p><span class="lbl-obs">Evidence</span> ${U.esc(f.stat)}</p>` : ''}${f.interpretation ? `<p><span class="lbl-int">Analyst read</span> ${U.esc(f.interpretation)}</p>` : ''}${f.coaching ? `<p><span class="lbl-act">For coaches</span> ${U.esc(f.coaching)}</p>` : ''}<div class="ctl">${reelBtn(f)}</div></div></div></div>`);
   /* An opponent section inside a weekly or season report. */
   function oppSection(o) {
     const items = M.findingsOf(o).filter(f => f.inReport);
@@ -313,13 +321,20 @@
   function showSlides(slides) {
     let i = 0;
     const ov = document.createElement('div'); ov.className = 'present'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Presentation');
-    const draw = () => { ov.innerHTML = `${slides[i]}<div class="present-bar"><span>${i + 1} / ${slides.length}</span><span>← → to move · Esc to exit</span><button class="btn sm" data-x>Exit</button></div>`; ov.querySelector('[data-x]').onclick = close; ov.querySelector('[data-x]').focus(); };
-    const key = e => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); i = Math.min(slides.length - 1, i + 1); draw(); } else if (e.key === 'ArrowLeft') { i = Math.max(0, i - 1); draw(); } else if (e.key === 'Escape') close(); };
+    const draw = () => {
+      ov.innerHTML = `${slides[i]}<div class="present-bar"><span>${i + 1} / ${slides.length}</span><span class="pb-dots">${slides.map((_, j) => `<i class="${j === i ? 'on' : ''}" data-goto="${j}"></i>`).join('')}</span><span>← → to move · Esc to exit</span><button class="btn sm" data-x>Exit</button></div>`;
+      ov.querySelector('[data-x]').onclick = close; ov.querySelector('[data-x]').focus();
+      ov.querySelectorAll('[data-goto]').forEach(d => d.onclick = () => { i = +d.dataset.goto; draw(); });
+      ov.querySelectorAll('[data-reel]').forEach(b => b.onclick = () => Lab.playReel(b.dataset.reel.split(','), b.dataset.reelt));
+    };
+    const key = e => { if (document.querySelector('.reel')) return; if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); i = Math.min(slides.length - 1, i + 1); draw(); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { i = Math.max(0, i - 1); draw(); } else if (e.key === 'Escape') close(); };
     function close() { document.removeEventListener('keydown', key); ov.remove(); }
     document.addEventListener('keydown', key); document.body.appendChild(ov); draw();
+    try { if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {}); } catch (e) { /* fine */ }
   }
   /* Finding cards, shared by Match review and Findings. */
   Lab.findingCards = function (list) {
+    list = list.filter(f => !f.draftNew);
     return `<div class="fgrid">${list.map((f, i) => `<div class="fcard ${f.inReport ? '' : 'out'}">
       <div class="fcard-h"><span class="k">${i + 1} · ${U.esc(f.status)}</span><div class="ctl"><button class="btn sm" data-up="${f.id}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-dn="${f.id}" ${i < list.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button></div></div>
       <h3>${U.esc(f.title || 'Untitled')} ${evBadge(f.evidenceStatus)}</h3>
@@ -328,10 +343,11 @@
       ${f.question ? `<p class="small"><span class="lbl-q">Review question</span> ${U.esc(f.question)}</p>` : ''}${f.coaching ? `<p class="small"><span class="lbl-act">For coaches</span> ${U.esc(f.coaching)}</p>` : ''}${f.confidence ? `<p class="small muted">${U.esc(f.confidence)} confidence</p>` : ''}
       ${f.followUp ? `<p class="small"><span class="lbl-act">Follow-up</span> ${U.esc(f.followUp)} <span class="muted">(${U.esc(f.followStatus)})</span></p>` : ''}
       <p class="small muted">${f.interpretation ? 'Interpretation written' : 'No interpretation'} · ${(f.clipIds || []).length} clips · ${(f.eventIds || []).length} events${f.chart ? ' · chart' : ''}</p>
-      <div class="ctl"><label class="cb"><input type="checkbox" data-inrep="${f.id}" ${f.inReport ? 'checked' : ''}> ${'In report'}</label><button class="btn sm g" data-fedit="${f.id}">Open</button></div></div>`).join('')}</div>`;
+      <div class="ctl"><label class="cb"><input type="checkbox" data-inrep="${f.id}" ${f.inReport ? 'checked' : ''}> ${'In report'}</label>${(f.clipIds || []).length ? `<button class="btn sm" data-reel="${U.esc(f.clipIds.join(','))}" data-reelt="${U.esc(f.title)}">▶ Clips</button>` : ''}<button class="btn sm g" data-fedit="${f.id}">Open</button></div></div>`).join('')}</div>`;
   };
   Lab.wireFindingCards = function (el) {
     U.$$('[data-fedit]', el).forEach(b => b.onclick = () => Lab.openFinding(b.dataset.fedit));
+    U.$$('[data-reel]', el).forEach(b => b.onclick = () => Lab.playReel(b.dataset.reel.split(','), b.dataset.reelt));
     U.$$('[data-up]', el).forEach(b => b.onclick = () => M.moveFinding(b.dataset.up, -1));
     U.$$('[data-dn]', el).forEach(b => b.onclick = () => M.moveFinding(b.dataset.dn, 1));
     U.$$('[data-inrep]', el).forEach(c => c.onchange = () => M.updateFinding(c.dataset.inrep, { inReport: c.checked }));
@@ -373,7 +389,7 @@
           return `<section class="sec card"><div class="card-h"><div><span class="k">Our team · weekly</span><h2>Week: ${U.esc(M.matchLabel(m, T.focus))}</h2><p>${U.esc(wkRes(m))} · ${n} finding${n === 1 ? '' : 's'}${rv ? ', including the match review' : ''}</p></div>
             <div class="ctl"><button class="btn sm g" data-wkadd="${m.id}">+ Add to this week</button>${rv ? `<button class="btn sm" data-openrv="${m.id}">Open review</button>` : ''}<button class="btn sm" data-wkrep="${m.id}">Weekly report →</button></div></div>
             ${list.length ? Lab.findingCards(list) : '<p class="muted">None match the filter.</p>'}</section>`; }).join('')
-        : `<section class="sec card"><div class="empty"><h3>No weekly findings yet</h3><p>${ms.length ? `Start a match review for a ${U.esc(T.focus)} game, or add a weekly finding.` : `Add ${U.esc(T.focus)} games in Matches first. Each game is a week.`}</p></div></section>`;
+        : `<section class="sec card"><div class="empty"><h3>No weekly findings yet</h3><p>${ms.length ? `Open a ${U.esc(T.focus)} game in Match review and press + next to a stat, or add a weekly finding.` : `Add ${U.esc(T.focus)} games in Matches first. Each game is a week.`}</p></div></section>`;
       const seasonHTML = !T ? '' : `<section class="sec card"><div class="card-h"><div><span class="k">Our team · season</span><h2>Season findings</h2><p>Longer-term findings for ${U.esc(T.focus)}: season stats and patterns across games.</p></div><div class="ctl"><button class="btn sm g" data-szadd>+ Season finding</button><button class="btn sm" data-sznrep>Season report →</button></div></div>
         ${season.filter(keep).length ? Lab.findingCards(season.filter(keep)) : '<p class="muted">None yet. Add season stats from the Team and Players tabs, findings from Explore, or write one.</p>'}</section>`;
       const oppHTML = O.length ? O.map(o => { const fl = M.findingsOf(o), list = fl.filter(keep);
@@ -430,23 +446,30 @@
       save: patch => M.updateWorkspace(ws.id, { weekReports: Object.assign({}, ws.weekReports || {}, { [m.id]: Object.assign({}, meta, patch) }) }) };
   }
   const opt = (meta, k) => !meta.hide || !meta.hide[k];
+  /* In the report a finding reads for a coach: what happened, the chart, our read, what to do, the clips.
+     Samples, sources, evidence status and limits go to the appendix. */
   function findingHTML(f, i) {
     const clips = (f.clipIds || []).map(id => M.state.clips.find(c => c.id === id)).filter(Boolean), ch = chartFor(f);
     return `<div class="item">
-      <h3>${i + 1}. ${U.esc(f.title || 'Untitled')} ${evBadge(f.evidenceStatus)}${f.status !== 'Ready for report' ? ' <span class="st st-progress">Draft</span>' : ''}</h3>
-      ${f.observation ? `<p class="obs"><span class="lbl-obs">Observation</span> ${U.esc(f.observation)}</p>` : ''}
-      ${f.stat ? `<p><span class="lbl-obs">Evidence</span> ${U.esc(f.stat)}${f.n != null ? ` <span class="muted">(n=${f.n}${f.n < U.SMALL_N && f.n > 1 ? ', small sample' : ''})</span>` : ''}${f.source ? ` <span class="muted">Source: ${U.esc(f.source)}.</span>` : ''}</p>` : ''}
+      <h3><span class="item-n">${i + 1}</span>${U.esc(f.title || 'Untitled')}</h3>
+      ${f.observation ? `<p class="obs">${U.esc(f.observation)}</p>` : ''}
       ${ch ? `<div class="rep-chart">${ch}</div>` : ''}
-      ${f.interpretation ? `<p><span class="lbl-int">Analyst interpretation</span> ${U.esc(f.interpretation)}</p>` : ''}
-      ${f.question ? `<p><span class="lbl-q">Review question</span> ${U.esc(f.question)}</p>` : ''}
-      ${f.followUp ? `<p><span class="lbl-act">Follow-up focus</span> ${U.esc(f.followUp)}${f.followOwner || f.followWhen ? ` <span class="muted">(${U.esc([f.followOwner, f.followWhen].filter(Boolean).join(', '))})</span>` : ''}</p>` : ''}
-      ${clips.length ? `<p class="small"><b>Clips:</b> ${clips.map(c => U.esc(clipLine(c))).join('; ')}</p>` : ''}${evHTML(f)}
-      ${f.limitations ? `<p class="small muted">Limitations: ${U.esc(f.limitations)}</p>` : ''}</div>`;
+      ${f.stat ? `<p class="small"><span class="lbl-obs">Numbers</span> ${U.esc(f.stat)}</p>` : ''}
+      ${f.interpretation ? `<p><span class="lbl-int">Our read</span> ${U.esc(f.interpretation)}</p>` : ''}
+      ${f.followUp ? `<p><span class="lbl-act">For coaches</span> ${U.esc(f.followUp)}${f.followOwner || f.followWhen ? ` <span class="muted">(${U.esc([f.followOwner, f.followWhen].filter(Boolean).join(', '))})</span>` : ''}</p>` : ''}
+      ${f.question ? `<p><span class="lbl-q">To check on video</span> ${U.esc(f.question)}</p>` : ''}
+      ${clips.length ? `<p class="small"><b>Clips (${clips.length}):</b> ${clips.map(c => U.esc(c.title)).join(' · ')}</p>` : ''}</div>`;
+  }
+  /* Appendix line per finding: where the numbers come from and how far to trust them. */
+  function findingAppendix(f, i) {
+    const bits = [f.source ? `Source: ${f.source}.` : '', f.n != null ? `Sample n=${f.n}${f.n < U.SMALL_N && f.n > 1 ? ' (small)' : ''}.` : '', f.evidenceStatus ? `Evidence: ${EVL(f.evidenceStatus)[1]}.` : '', f.status !== 'Ready for report' ? 'Still a draft.' : '', f.limitations || ''].filter(Boolean).join(' ');
+    return bits || evLines(f).length ? `<li><b>${i + 1}. ${U.esc(f.title || 'Untitled')}.</b> ${U.esc(bits)}${evHTML(f)}</li>` : '';
   }
   function resultBlock(ws, S) {
     const r = Lab.MD.result(S.m, ws.focus, S.rv); if (!r) return '<p class="muted">No result entered.</p>';
-    return `<p class="lead"><b>${U.esc(ws.focus)} ${r.us}</b> ${r.res === 'Win' ? 'defeated' : r.res === 'Loss' ? 'lost to' : 'drew with'} <b>${U.esc(S.opp)} ${r.them}</b> (${r.res} ${U.signed(r.margin)}).</p>
-      ${r.quarters ? `<table class="compact"><thead><tr><th class="l">Team</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Final</th></tr></thead><tbody><tr><td class="l">${U.esc(ws.focus)}</td>${r.cumUs.map(c => `<td>${Lab.MD.fmtGB(c)}</td>`).join('')}</tr><tr><td class="l">${U.esc(S.opp)}</td>${r.cumThem.map(c => `<td>${Lab.MD.fmtGB(c)}</td>`).join('')}</tr></tbody></table>` : ''}<p class="small muted">Source: ${U.esc(r.src)}.</p>`;
+    return `<div class="rep-score res-${r.res}"><span class="rs-t">${U.esc(ws.focus)}</span><b>${r.us}</b><span class="rs-v">${r.res === 'Win' ? 'defeated' : r.res === 'Loss' ? 'lost to' : 'drew with'}</span><b>${r.them}</b><span class="rs-t">${U.esc(S.opp)}</span><span class="res res-${r.res}">${r.res} ${U.signed(r.margin)}</span></div>
+      ${r.quarters ? `<div class="rep-chart">${Lab.MD.chart({ kind: 'mQuarters', matchId: S.m.id })}</div>` : ''}
+      ${r.quarters ? `<table class="compact"><thead><tr><th class="l">Team</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Final</th></tr></thead><tbody><tr><td class="l">${U.esc(ws.focus)}</td>${r.cumUs.map(c => `<td>${Lab.MD.fmtGB(c)}</td>`).join('')}</tr><tr><td class="l">${U.esc(S.opp)}</td>${r.cumThem.map(c => `<td>${Lab.MD.fmtGB(c)}</td>`).join('')}</tr></tbody></table>` : ''}`;
   }
   function coverageBlock(ws, S) {
     const items = Lab.MD.coverage(S.m, ws.focus, S.rv);
@@ -463,74 +486,90 @@
     const items = S.items.filter(f => f.inReport), meta = S.meta;
     const m = S.m;
     const allClips = [...new Set(items.flatMap(f => f.clipIds || []))].map(id => M.state.clips.find(c => c.id === id)).filter(Boolean);
+    const apx = items.map(findingAppendix).filter(Boolean);
+    const r = S.weekly ? Lab.MD.result(m, ws.focus, S.rv) : null;
     return `<article class="brief" id="briefDoc">
       <h1>${U.esc(meta.title || S.defTitle)}</h1>
-      <div class="bmeta">${S.weekly ? 'Internal weekly report' : 'Internal season report'} · prepared ${U.esc(U.today())} · ${U.esc([ws.competition, m ? m.round : ws.season, m ? m.date : '', m ? m.venue : ''].filter(Boolean).join(' · '))}</div>
-      ${meta.intro ? `<p class="lead">${U.esc(meta.intro)}</p>` : ''}
-      ${S.weekly && opt(meta, 'result') ? `<h2>Result</h2>${resultBlock(ws, S)}` : ''}
-      ${S.weekly && opt(meta, 'coverage') ? `<h2>Data used</h2>${coverageBlock(ws, S)}` : ''}
-      ${!S.weekly ? `<h2>Matches reviewed</h2>${seasonBlock(ws)}` : ''}
-      <h2>Findings</h2>${items.length ? items.map(findingHTML).join('') : '<p class="muted">No findings selected for the report yet.</p>'}
+      <div class="bmeta">${S.weekly ? 'Weekly report' : 'Season report'} · ${U.esc([ws.competition, m ? m.round : ws.season, m ? m.date : '', m ? m.venue : ''].filter(Boolean).join(' · '))} · ${U.esc(U.today())}</div>
+      ${S.weekly && opt(meta, 'result') ? resultBlock(ws, S) : ''}
+      ${meta.intro ? `<p class="lead summary">${U.esc(meta.intro)}</p>` : ''}
+      ${!S.weekly ? `<h2>Games reviewed</h2>${seasonBlock(ws)}` : ''}
+      <h2>${items.length ? `${items.length === 1 ? 'One thing' : items.length + ' things'} from ${S.weekly ? `the ${U.esc(S.opp)} game` : 'the season'}` : 'Findings'}</h2>${items.length ? items.map(findingHTML).join('') : '<p class="muted">No findings selected for the report yet.</p>'}
       ${oo ? oppSection(oo) : ''}
-      ${opt(meta, 'followups') && followRows(items) ? `<h2>Follow-up list</h2>${followRows(items)}` : ''}
-      ${opt(meta, 'clips') && allClips.length ? `<h2>Clips referenced</h2><ol class="small">${allClips.map(c => `<li>${U.esc(clipLine(c))}</li>`).join('')}</ol><p class="small muted">Clips are in and out points on the club's own match video. Club Lab doesn't host or edit video.</p>` : ''}
-      <p class="caveat">${CAVEAT}</p></article>`;
+      ${opt(meta, 'followups') && followRows(items) ? `<h2>Actions</h2>${followRows(items)}` : ''}
+      <section class="appendix"><h2>Appendix: data and method</h2>
+        ${S.weekly && r ? `<p class="small">Result source: ${U.esc(r.src)}.</p>` : ''}
+        ${S.weekly && opt(meta, 'coverage') ? `<h3>Data used for this game</h3>${coverageBlock(ws, S)}` : ''}
+        ${apx.length ? `<h3>Behind each finding</h3><ol class="small apx">${apx.join('')}</ol>` : ''}
+        ${opt(meta, 'clips') && allClips.length ? `<h3>Clips</h3><ol class="small">${allClips.map(c => `<li>${U.esc(clipLine(c))}</li>`).join('')}</ol><p class="small muted">Clips are in and out points on the club's own match video.</p>` : ''}
+        <p class="caveat">${CAVEAT}</p>
+      </section></article>`;
   }
   function markdown(ws, S, oo) {
     const items = S.items.filter(f => f.inReport), meta = S.meta, L = [`# ${meta.title || S.defTitle}`, `${S.weekly ? 'Internal weekly report' : 'Internal season report'}, prepared ${U.today()}. ${[ws.competition, S.m ? S.m.round : ws.season, S.m ? S.m.date : '', S.m ? S.m.venue : ''].filter(Boolean).join(' · ')}`, ''];
     if (meta.intro) L.push(meta.intro, '');
     if (S.weekly && opt(meta, 'result')) { const r = Lab.MD.result(S.m, ws.focus, S.rv); if (r) L.push('## Result', `${ws.focus} ${r.us}, ${S.opp} ${r.them} (${r.res} ${U.signed(r.margin)}).${r.quarters ? ' By quarter: ' + [0, 1, 2, 3].map(i => `Q${i + 1} ${r.qUs[i]}-${r.qThem[i]}`).join(', ') + '.' : ''} Source: ${r.src}.`, ''); }
-    if (S.weekly && opt(meta, 'coverage')) L.push('## Data used', ...Lab.MD.coverage(S.m, ws.focus, S.rv).map(c => `- ${c.label}: ${Lab.MD.STATE_LABEL[c.state]}. ${c.text}`), '');
     L.push('## Findings');
     items.forEach((f, i) => {
       L.push(`### ${i + 1}. ${f.title}${f.evidenceStatus ? ` (${EVL(f.evidenceStatus)[1]})` : ''}${f.status !== 'Ready for report' ? ' [draft]' : ''}`);
       if (f.observation) L.push(`**Observation:** ${f.observation}`);
-      if (f.stat) L.push(`**Evidence:** ${f.stat}${f.n != null ? ` (n=${f.n})` : ''}${f.source ? ` Source: ${f.source}.` : ''}`);
-      if (f.interpretation) L.push(`**Analyst interpretation:** ${f.interpretation}`);
-      if (f.question) L.push(`**Review question:** ${f.question}`);
-      if (f.followUp) L.push(`**Follow-up focus:** ${f.followUp}${f.followOwner || f.followWhen ? ` (${[f.followOwner, f.followWhen].filter(Boolean).join(', ')})` : ''}`);
+      if (f.stat) L.push(`**Numbers:** ${f.stat}`);
+      if (f.interpretation) L.push(`**Our read:** ${f.interpretation}`);
+      if (f.followUp) L.push(`**For coaches:** ${f.followUp}${f.followOwner || f.followWhen ? ` (${[f.followOwner, f.followWhen].filter(Boolean).join(', ')})` : ''}`);
+      if (f.question) L.push(`**To check on video:** ${f.question}`);
       const clips = (f.clipIds || []).map(id => M.state.clips.find(c => c.id === id)).filter(Boolean);
       if (clips.length) L.push(`Clips: ${clips.map(clipLine).join('; ')}`);
-      evMD(f, L);
-      if (f.limitations) L.push(`_Limitations: ${f.limitations}_`);
       L.push('');
     });
     if (oo) { const oi = M.findingsOf(oo).filter(f => f.inReport); L.push(`## Opponent: ${oo.opponent}`); oppItemsMD(oi, L); }
     const fu = items.filter(f => f.followUp);
-    if (opt(meta, 'followups') && fu.length) L.push('## Follow-up list', ...fu.map(f => `- ${f.followUp} (from "${f.title}"; ${[f.followOwner, f.followWhen, f.followStatus].filter(Boolean).join(', ')})`), '');
-    L.push(`_${CAVEAT}_`);
+    if (opt(meta, 'followups') && fu.length) L.push('## Actions', ...fu.map(f => `- ${f.followUp} (from "${f.title}"; ${[f.followOwner, f.followWhen, f.followStatus].filter(Boolean).join(', ')})`), '');
+    L.push('## Appendix: data and method');
+    if (S.weekly && opt(meta, 'coverage')) L.push('Data used for this game:', ...Lab.MD.coverage(S.m, ws.focus, S.rv).map(c => `- ${c.label}: ${Lab.MD.STATE_LABEL[c.state]}. ${c.text}`), '');
+    items.forEach((f, i) => { const b = [f.source ? `Source: ${f.source}.` : '', f.n != null ? `n=${f.n}.` : '', f.limitations || ''].filter(Boolean).join(' '); if (b) L.push(`- ${i + 1}. ${f.title}: ${b}`); evMD(f, L); });
+    L.push('', `_${CAVEAT}_`);
     return L.join('\n');
   }
+  /* Present: the result, the points in one list, a slide per finding with its chart and clips, then actions. */
+  const reelBtn = f => (f.clipIds || []).length ? `<button class="btn g" data-reel="${U.esc(f.clipIds.join(','))}" data-reelt="${U.esc(f.title)}">▶ Play ${f.clipIds.length} clip${f.clipIds.length === 1 ? '' : 's'}</button>` : '';
+  Lab.reelBtn = reelBtn;
   function present(ws, S, oo) {
     const items = S.items.filter(f => f.inReport), meta = S.meta;
     const r = S.weekly ? Lab.MD.result(S.m, ws.focus, S.rv) : null;
-    const slides = [`<div class="slide title"><span class="dam-pin">${S.weekly ? 'Weekly report' : 'Season report'}</span><h1>${S.weekly ? `${U.esc(ws.focus)} v <em>${U.esc(S.opp)}</em>` : `${U.esc(ws.focus)} <em>${U.esc(ws.season)}</em>`}</h1><p>${U.esc([ws.competition, S.m ? S.m.round : ws.season, S.m ? S.m.date : '', S.m ? S.m.venue : ''].filter(Boolean).join(' · '))}${r ? ` · ${r.res} ${U.signed(r.margin)}, ${r.us}-${r.them}` : ''}</p>${meta.intro ? `<p class="lead">${U.esc(meta.intro)}</p>` : ''}</div>`]
-      .concat(S.weekly && opt(meta, 'result') && r && r.quarters ? [`<div class="slide"><h2>By quarter</h2>${Lab.MD.chart({ kind: 'mQuarters', matchId: S.m.id })}</div>`] : [])
-      .concat(items.map((f, i) => `<div class="slide"><span class="k">Finding ${i + 1} of ${items.length}</span><h2>${U.esc(f.title)}</h2>${f.observation ? `<p class="lead">${U.esc(f.observation)}</p>` : ''}<div class="slide-grid"><div>${chartFor(f) || ''}</div><div>${f.stat ? `<p><span class="lbl-obs">Evidence</span><br>${U.esc(f.stat)}</p>` : ''}${f.interpretation ? `<p><span class="lbl-int">Analyst interpretation</span><br>${U.esc(f.interpretation)}</p>` : ''}${f.question ? `<p><span class="lbl-q">Review question</span><br>${U.esc(f.question)}</p>` : ''}${f.followUp ? `<p><span class="lbl-act">Follow-up focus</span><br>${U.esc(f.followUp)}</p>` : ''}${(f.clipIds || []).length ? `<p class="small">Clips: ${(f.clipIds || []).map(id => M.state.clips.find(c => c.id === id)).filter(Boolean).map(c => U.esc(c.title)).join('; ')}</p>` : ''}</div></div></div>`))
-      .concat(oo ? [`<div class="slide title"><span class="dam-pin">Opponent</span><h1><em>${U.esc(oo.opponent)}</em></h1></div>`].concat(oppSlides(oo, M.findingsOf(oo).filter(f => f.inReport))) : []);
-    let i = 0;
-    const ov = document.createElement('div'); ov.className = 'present'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Presentation');
-    const draw = () => { ov.innerHTML = `${slides[i]}<div class="present-bar"><span>${i + 1} / ${slides.length}</span><span>← → to move · Esc to exit</span><button class="btn sm" data-x>Exit</button></div>`; ov.querySelector('[data-x]').onclick = close; ov.querySelector('[data-x]').focus(); };
-    const key = e => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); i = Math.min(slides.length - 1, i + 1); draw(); } else if (e.key === 'ArrowLeft') { i = Math.max(0, i - 1); draw(); } else if (e.key === 'Escape') close(); };
-    function close() { document.removeEventListener('keydown', key); ov.remove(); }
-    document.addEventListener('keydown', key); document.body.appendChild(ov); draw();
+    const where = U.esc([ws.competition, S.m ? S.m.round : ws.season, S.m ? S.m.date : '', S.m ? S.m.venue : ''].filter(Boolean).join(' · '));
+    const rec = !S.weekly ? (() => { const rs = M.wsMatches(ws).map(m => M.result(m, ws.focus)).filter(Boolean); const w = rs.filter(x => x.res === 'Win').length, l = rs.filter(x => x.res === 'Loss').length; return rs.length ? `${w} won, ${l} lost${rs.length - w - l ? `, ${rs.length - w - l} drawn` : ''} from ${rs.length} games` : ''; })() : '';
+    const first = S.weekly && r
+      ? `<div class="slide slide-res"><span class="k">${where}</span><div class="slide-score res-${r.res}"><span>${U.esc(ws.focus)}</span><b>${r.us}</b><i>${r.res === 'Win' ? 'defeated' : r.res === 'Loss' ? 'lost to' : 'drew with'}</i><b>${r.them}</b><span>${U.esc(S.opp)}</span></div>
+          <div class="slide-grid"><div>${r.quarters && opt(meta, 'result') ? Lab.MD.chart({ kind: 'mQuarters', matchId: S.m.id }) : ''}</div><div>${meta.intro ? `<p class="lead">${U.esc(meta.intro)}</p>` : ''}<p class="res-tag res res-${r.res}">${r.res} by ${Math.abs(r.margin)}</p></div></div></div>`
+      : `<div class="slide title"><span class="dam-pin">${S.weekly ? 'Weekly report' : 'Season report'}</span><h1>${S.weekly ? `${U.esc(ws.focus)} v <em>${U.esc(S.opp)}</em>` : `${U.esc(ws.focus)} <em>${U.esc(ws.season)}</em>`}</h1><p>${where}${rec ? ' · ' + U.esc(rec) : ''}</p>${meta.intro ? `<p class="lead">${U.esc(meta.intro)}</p>` : ''}</div>`;
+    const list = items.length ? [`<div class="slide"><span class="k">${S.weekly ? `${U.esc(ws.focus)} v ${U.esc(S.opp)}` : `${U.esc(ws.focus)} ${U.esc(ws.season)}`}</span><h2>${items.length === 1 ? 'One thing' : items.length + ' things'} to take out of it</h2><ol class="slide-list">${items.map(f => `<li><b>${U.esc(f.title)}</b>${f.observation ? `<span>${U.esc(f.observation)}</span>` : ''}</li>`).join('')}</ol></div>`] : [];
+    const per = items.map((f, i) => { const ch = chartFor(f); return `<div class="slide"><span class="k">${i + 1} of ${items.length}</span><h2>${U.esc(f.title)}</h2>${f.observation ? `<p class="lead">${U.esc(f.observation)}</p>` : ''}
+      <div class="${ch ? 'slide-grid' : ''}">${ch ? `<div>${ch}</div>` : ''}<div>${f.interpretation ? `<p><span class="lbl-int">Our read</span><br>${U.esc(f.interpretation)}</p>` : ''}${f.followUp ? `<p><span class="lbl-act">For coaches</span><br>${U.esc(f.followUp)}</p>` : ''}${f.question ? `<p><span class="lbl-q">To check on video</span><br>${U.esc(f.question)}</p>` : ''}${!ch && f.stat ? `<p class="small">${U.esc(f.stat)}</p>` : ''}<div class="ctl">${reelBtn(f)}</div></div></div></div>`; });
+    const fu = items.filter(f => f.followUp);
+    const acts = fu.length ? [`<div class="slide"><span class="k">Actions</span><h2>What we'll work on</h2><ol class="slide-list">${fu.map(f => `<li><b>${U.esc(f.followUp)}</b><span>${U.esc([f.followOwner, f.followWhen].filter(Boolean).join(' · ') || f.title)}</span></li>`).join('')}</ol></div>`] : [];
+    const opp = oo ? [`<div class="slide title"><span class="dam-pin">Next up</span><h1><em>${U.esc(oo.opponent)}</em></h1></div>`].concat(oppSlides(oo, M.findingsOf(oo).filter(f => f.inReport))) : [];
+    showSlides([first].concat(list, per, opp, acts));
   }
 
   /* Quick picker: any of our season stats straight into a season finding. */
   function addPanel(ws) {
     const X = Lab.Pack; if (!X || !X.ok) return '';
     const team = X.resolve(ws.focus); if (!team) return '';
-    const S = Lab.Season, groups = [...new Set(S.COLUMNS.map(c => c.group))];
+    /* Only list stats this competition actually has: VFL data is thinner than AFL, so empty stats are left out. */
+    const S = Lab.Season, sea = Lab.currentSeason && Lab.currentSeason();
+    const cols = S.COLUMNS.filter(c => sea && sea.teams && sea.teams[team] && S.value(sea, team, 'for', c.id) != null);
+    const groups = [...new Set(cols.map(c => c.group))];
     const ros = X.roster(team).filter(p => p.games);
+    const pstats = X.PSTATS.filter(x => x[0] !== 'Matches' && ros.some(p => p.s && p.s[x[0]] != null));
     return `<section class="sec card"><div class="card-h"><div><h2>Add a season stat</h2><p>${U.esc(X.raw.competition + ' ' + X.raw.season)} season data for ${U.esc(team)}. Each one becomes ${ws.kind === 'opp' ? `a ${U.esc(ws.opponent)} finding` : 'a season finding'} you can edit.</p></div></div>
       <div class="grid g2">
-        <div><h3>Team</h3><div class="form">
+        ${cols.length ? `<div><h3>Team</h3><div class="form">
           <label>For or against<select id="aSide"><option value="for">${Lab.isOpp() ? 'Their own' : 'Ours'}</option><option value="against">Conceded</option></select></label>
-          <label class="full">Stat<select id="aStat">${groups.map(g => `<optgroup label="${U.esc(g)}">${S.COLUMNS.filter(c => c.group === g).map(c => `<option value="${c.id}">${U.esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-        </div><div class="ctl" style="margin-top:8px"><button class="btn g sm" id="aTGo">+ Add team stat</button></div></div>
+          <label class="full">Stat<select id="aStat">${groups.map(g => `<optgroup label="${U.esc(g)}">${cols.filter(c => c.group === g).map(c => `<option value="${c.id}">${U.esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        </div><div class="ctl" style="margin-top:8px"><button class="btn g sm" id="aTGo">+ Add team stat</button></div></div>` : '<div><h3>Team</h3><p class="muted">No team season stats for this competition yet.</p></div>'}
         <div><h3>Player</h3><div class="form">
           <label class="full">Player<select id="aP">${ros.map(p => `<option value="${U.esc(p.key)}">${U.esc((p.number ? '#' + p.number + ' ' : '') + p.name)}</option>`).join('')}</select></label>
-          <label class="full">Stat<select id="aPS">${X.PSTATS.filter(x => x[0] !== 'Matches').map(x => `<option value="${x[0]}">${U.esc(x[1])}</option>`).join('')}</select></label>
+          <label class="full">Stat<select id="aPS">${pstats.map(x => `<option value="${x[0]}">${U.esc(x[1])}</option>`).join('')}</select></label>
         </div><div class="ctl" style="margin-top:8px"><button class="btn g sm" id="aPGo">+ Add player stat</button></div></div>
       </div></section>`;
   }
@@ -576,7 +615,7 @@
       }
       const inRep = teamItems.concat(oppItems).filter(f => f.inReport), drafts = teamItems.filter(f => f.inReport && f.status !== 'Ready for report').length;
       const hide = meta.hide || {};
-      const teamSec = isOppRep ? '' : `<section class="sec card"><div class="card-h"><div><span class="k">Our team · ${S.weekly ? 'weekly' : 'season'}</span><h2>${S.weekly ? `Findings this week (${teamItems.length})` : `Season findings (${teamItems.length})`}</h2><p>${S.weekly ? (S.rv ? 'From the match review and notes for this week.' : 'Notes for this week. Start a match review to add findings straight from the stats.') : 'Add from the Team and Players tabs with +, from Explore with + Finding, or below.'}</p></div><div class="ctl">${S.weekly ? `<button class="btn" id="rToRv">${S.rv ? 'Open match review' : 'Start match review'}</button>` : ''}<button class="btn" id="fBlank">+ ${S.weekly ? 'Weekly' : 'Season'} finding</button></div></div>
+      const teamSec = isOppRep ? '' : `<section class="sec card"><div class="card-h"><div><span class="k">Our team · ${S.weekly ? 'weekly' : 'season'}</span><h2>${S.weekly ? `Findings this week (${teamItems.length})` : `Season findings (${teamItems.length})`}</h2><p>${S.weekly ? (S.rv ? 'From the match review and notes for this week.' : 'Notes for this week. Open the match review to add findings straight from the stats.') : 'Add from the Team and Players tabs with +, from Explore with + Finding, or below.'}</p></div><div class="ctl">${S.weekly ? `<button class="btn" id="rToRv">Open match review</button>` : ''}<button class="btn" id="fBlank">+ ${S.weekly ? 'Weekly' : 'Season'} finding</button></div></div>
         ${teamItems.length ? Lab.findingCards(teamItems) : `<div class="empty"><h3>No findings here yet</h3><p>${S.weekly ? 'Use + next to stats in the match review, or write one from scratch.' : 'Add season stats from the Team and Players tabs, or findings from Explore.'}</p></div>`}</section>`;
       const ob = isOppRep ? o : withOpp;
       const oppSec = !ob ? '' : `<section class="sec card"><div class="card-h"><div><span class="k">Opponent</span><h2>${U.esc(ob.opponent)} (${oppItems.length})</h2><p>Findings from scouting ${U.esc(ob.opponent)}: their stats, analysed games and coding.</p></div><div class="ctl"><button class="btn" id="oBlank">+ Opponent finding</button></div></div>
@@ -587,7 +626,7 @@
         <div class="ctl"><button class="btn g" id="rOpen" ${inRep.length ? '' : 'disabled'}>Preview report</button><button class="btn" id="rPres2" ${inRep.length ? '' : 'disabled'}>Present</button></div></div>
         <div class="f-row" style="margin-bottom:10px">${seg}${weekSel}${oppSel}</div>
         <div class="form"><label>Report title<input id="rTitle" value="${U.esc(meta.title || '')}" placeholder="${U.esc(defTitle)}"></label><label>Summary for coaches (2–3 lines)<input id="rIntro" value="${U.esc(meta.intro || '')}" placeholder="What matters most"></label></div>
-        ${isOppRep ? '' : `<div class="ctl" style="margin-top:10px">${(S.weekly ? [['result', 'Result and quarters'], ['coverage', 'Data used']] : []).concat([['followups', 'Follow-up list'], ['clips', 'Clips referenced']]).map(([k, l]) => `<label class="cb"><input type="checkbox" data-show="${k}" ${hide[k] ? '' : 'checked'}> ${l}</label>`).join('')}</div>`}
+        ${isOppRep ? '' : `<div class="ctl" style="margin-top:10px">${(S.weekly ? [['result', 'Result and quarters'], ['coverage', 'Data used (appendix)']] : []).concat([['followups', 'Actions list'], ['clips', 'Clip list (appendix)']]).map(([k, l]) => `<label class="cb"><input type="checkbox" data-show="${k}" ${hide[k] ? '' : 'checked'}> ${l}</label>`).join('')}</div>`}
         ${drafts ? `<p class="warnline">${drafts} finding${drafts === 1 ? ' is' : 's are'} still marked Draft and will show as Draft in the report.</p>` : ''}
       </section>
       ${teamSec}${oppSec}

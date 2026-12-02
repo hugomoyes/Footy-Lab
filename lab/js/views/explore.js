@@ -142,7 +142,7 @@
           <label class="full">Tags (comma separated)<input data-eb="tags" list="evTags" value="${U.esc((e.tags || []).join(', '))}"></label><datalist id="evTags">${tags.map(t => `<option value="${U.esc(t)}">`).join('')}</datalist>
           <label class="full">Notes (analyst description)<textarea data-eb="notes">${U.esc(e.notes || '')}</textarea></label>
         </div>
-        <div class="ctl" style="margin-top:10px"><button class="btn g" id="evSave">Save</button><button class="btn" id="evClip" ${e.video && e.video.time != null ? '' : 'disabled title="Add a video time first"'}>Make clip</button><button class="btn" id="evVid">Open in Video</button><button class="btn" id="evFd">+ Finding</button><button class="btn danger sm" id="evDel">Delete event</button></div>
+        <div class="ctl" style="margin-top:10px"><button class="btn g" id="evSave">Save</button><button class="btn" id="evClip" ${e.video && e.video.time != null ? '' : 'disabled title="Add a video time first"'}>Make clip</button><button class="btn" id="evVid">Watch it</button><button class="btn" id="evFd">+ Finding</button><button class="btn danger sm" id="evDel">Delete event</button></div>
         ${clips.length ? `<h3 style="margin-top:12px">Clips</h3><ul class="notes-list">${clips.map(c => `<li><b>${U.fmtVideoTime(c.start)}–${U.fmtVideoTime(c.end)}</b>${U.esc(c.title)}</li>`).join('')}</ul>` : ''}
         <p class="sub" style="margin-top:10px">Blank fields are stored as not coded.</p>
       </div>`, d => {
@@ -156,7 +156,7 @@
       };
       U.$('#evSave', d).onclick = () => { const p = read(); if (p) { M.updateEvent(id, p); U.toast('Saved'); openEvent(id); } };
       U.$('#evClip', d).onclick = () => { const p = read(); if (!p) return; M.updateEvent(id, p); const x = M.event(id); Lab.openClip({ matchId: x.matchId, start: Math.max(0, x.video.time - 4), end: x.video.time + 12, eventId: id, tags: (x.tags || []).slice(), playerIds: tpl.fields.filter(f => f.type === 'player' && M.player(x.v[f.key])).map(f => x.v[f.key]), title: `${m.round} Q${x.period} ${x.clock} · ${tpl.name}` }); };
-      U.$('#evVid', d).onclick = () => { vs.videoMatch = e.matchId; vs.videoEvent = id; Lab.closeDrawer(); Lab.go('video'); };
+      U.$('#evVid', d).onclick = () => { Lab.closeDrawer(); Lab.openVideo(e.matchId, id); };
       U.$('#evFd', d).onclick = () => Lab.eventToFinding(id);
       U.$('#evDel', d).onclick = () => { if (confirm('Delete this event?')) { M.removeEvent(id); Lab.closeDrawer(); } };
     });

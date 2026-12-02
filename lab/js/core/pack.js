@@ -49,7 +49,9 @@
   S.getSeason = function (comp, season) { return sGet(comp, season) || ((comp || 'AFL') + '|' + season === X.season.key ? X.season : null); };
 
   /* ---------- matches ---------- */
-  const M = P.matches.map((m, i) => ({ i, id: m[0], rd: m[1], final: m[2], date: m[3], venue: m[4], home: m[5], away: m[6], hq: m[7], aq: m[8], hs: m[9], as: m[10] }));
+  /* Match IDs must be unique: two finals on the same day once shared one, and the review loaded the wrong game. */
+  const seenId = new Set();
+  const M = P.matches.map((m, i) => { let id = m[0]; if (seenId.has(id)) id = id + '-' + m[1] + '-' + i; seenId.add(id); return { i, id, rd: m[1], final: m[2], date: m[3], venue: m[4], home: m[5], away: m[6], hq: m[7], aq: m[8], hs: m[9], as: m[10] }; });
   const qpts = s => { const [g, b] = String(s).split('.').map(Number); return 6 * g + b; };
   X.matches = M;
   X.teams = [...new Set(M.flatMap(m => [m.home, m.away]))].sort();
