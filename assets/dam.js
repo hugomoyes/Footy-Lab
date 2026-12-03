@@ -23,12 +23,12 @@
   var page = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
   var bar = d.querySelector('.site-header .sh-bar');
   if (bar && !d.querySelector('.comp-switch')) {
-    var toW = { 'index.html': 'index.html', 'stat-explorer.html': 'stat-explorer.html', 'players.html': 'players.html',
+    var toW = { 'index.html': 'index.html', 'players.html': 'players.html',
       'vfl-players.html': 'players.html#c=vflw', 'afl-radar.html': 'players.html', 'vfl-radar.html': 'players.html#c=vflw' };
-    var toM = { 'index.html': 'index.html', 'stat-explorer.html': 'stat-explorer.html', 'players.html': 'players.html' };
+    var toM = { 'index.html': 'index.html', 'players.html': 'players.html' };
     var men = womens ? '../' + (toM[page] || 'index.html') : null;
     var wom = womens ? null : 'women/' + (toW[page] || 'index.html');
-    if (womens && /c=vflw/.test(location.hash)) men = '../' + (page === 'stat-explorer.html' ? 'stat-explorer.html#lg=vfl' : page === 'players.html' ? 'vfl-players.html' : 'index.html');
+    if (womens && /c=vflw/.test(location.hash)) men = '../' + (page === 'players.html' ? 'vfl-players.html' : 'index.html');
     var sw = d.createElement('div');
     sw.className = 'comp-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Competition');
     sw.innerHTML = (womens ? '<a href="' + men + '">Men’s</a><a aria-current="true">Women’s</a>'
