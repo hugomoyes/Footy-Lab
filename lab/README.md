@@ -18,6 +18,9 @@ Open `index.html` in a browser. It runs from the file system or any static host.
 - **Backup:** Data > Download backup saves both modes in one `.json`. Old Opponent Lab backups can be restored too (they replace the fixtures, briefs and library only).
 - Video files are never stored: only links, file names and timestamps.
 
+## Training Lab link
+On any finding, tick **Send to Training Lab** to put it in Training Lab's inbox for the same club, competition and season (`../training-lab/`). Training Lab only reads Club Lab's records; the finding shows the training priority's status once a coach picks it up.
+
 ## Built-in data
 - **AFL 2026:** results with quarter scores, per-game player stats (team match totals are summed from them), team season stats, ratings, lists, Footy Lab WAR.
 - **VFL 2026:** results with quarter scores, team season stats, player season averages, lists, ladder, Footy Lab WAR, and per-game team and player stats from AFLM Stats (goals, behinds, disposals, kicks, handballs, marks, hitouts, tackles, plus fantasy points for players). Built by tools/add_vfl_match_stats.py.

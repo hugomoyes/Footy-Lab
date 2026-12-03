@@ -82,6 +82,18 @@
   const evBadge = id => id ? `<span class="evs evs-${id}" data-tip="${U.esc(EVL(id)[2])}">${U.esc(EVL(id)[1])}</span>` : '';
 
   /* Create a finding and open it. partial: {title, stat, n, matchIds, source, chart, eventIds, clipIds, reviewId} */
+  /* ---------- Training Lab link ----------
+     A finding marked toTraining shows in Training Lab's inbox (same site, same browser storage).
+     Training Lab only reads Club Lab's records; its own records live in footylab.trainingLab.v1. */
+  Lab.TRAIN_GROUPS = ['Whole squad', 'Forwards', 'Midfield', 'Backs', 'Rucks', 'Individual players'];
+  Lab.TRAIN_WHEN = ['This week', 'Next week', 'Ongoing'];
+  Lab.trainingStatus = function (f) {
+    try {
+      const t = JSON.parse(localStorage.getItem('footylab.trainingLab.v1') || 'null'); if (!t) return '';
+      const pr = (t.priorities || []).find(p => p.src && p.src.findingId === f.id); if (!pr) return f.toTraining ? 'Waiting in the Training Lab inbox' : '';
+      return pr.status === 'Closed' ? 'Training Lab priority closed' : 'Training Lab priority: ' + (pr.status || 'Active');
+    } catch (e) { return ''; }
+  };
   Lab.newFinding = function (partial) {
     partial = Object.assign({ observation: '', limitations: '' }, partial);
     const w = (partial.workspaceId && M.findWs(partial.workspaceId)) || M.ws();
@@ -184,6 +196,14 @@
           <label class="cb" style="align-self:end"><input type="checkbox" data-ff="inReport" ${f.inReport ? 'checked' : ''}> Include in report</label>
         </div>
         ${f.chart ? `<div class="mini-chart" style="margin-top:10px">${chartFor(Object.assign({}, f, { hideChart: false })) || '<p class="muted">The data behind this chart is no longer available.</p>'}</div>` : ''}
+        <fieldset class="fband fb-train"><legend><span class="lbl-act">Training Lab</span></legend><div class="form">
+          <label class="cb full"><input type="checkbox" data-ff="toTraining" ${f.toTraining ? 'checked' : ''}> Send to Training Lab: coaches see it in their training inbox and can turn it into a training priority</label>
+          <label>Who it's for<select data-ff="trainGroup">${Lab.TRAIN_GROUPS.map(g => `<option ${g === (f.trainGroup || 'Whole squad') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+          <label>When<select data-ff="trainWhen">${Lab.TRAIN_WHEN.map(g => `<option ${g === (f.trainWhen || 'This week') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+          <label class="full">What training could work on<textarea data-ff="trainNote" placeholder="A suggestion for the coaches, e.g. Smalls setting at the front of forward contests. The coach decides how to train it.">${U.esc(f.trainNote || '')}</textarea></label>
+          <label class="full">Players (optional)<input data-ff="trainPlayers" value="${U.esc(f.trainPlayers || '')}" placeholder="Names, comma separated, e.g. Jordan Lee, Sam Taylor"></label>
+          ${Lab.trainingStatus(f) ? `<p class="sub full" style="margin:0">${U.esc(Lab.trainingStatus(f))}</p>` : ''}
+        </div></fieldset>
         <details class="more-d" ${vs.fdMore ? 'open' : ''}><summary>More: clips (${(f.clipIds || []).length}), coded events (${linkedEv.size}), review question, follow-up owner, source and limits</summary>
         <div class="form">
           <label class="full"><span class="lbl-q">Review question</span><textarea data-ff="question" rows="2" placeholder="What to check in footage or discuss.">${U.esc(f.question)}</textarea></label>
@@ -207,7 +227,8 @@
         p.clipIds = U.$$('[data-fc]', d).filter(c => c.checked).map(c => c.value);
         const shown = new Set(evRows.map(e => e.id));
         p.eventIds = (f.eventIds || []).filter(x => !shown.has(x)).concat(U.$$('[data-fe]', d).filter(c => c.checked).map(c => c.value));
-        M.updateFinding(id, p); Lab.closeDrawer(); U.toast('Saved');
+        if (p.toTraining && !f.trainAt) p.trainAt = new Date().toISOString();
+        M.updateFinding(id, p); Lab.closeDrawer(); U.toast(p.toTraining && !f.toTraining ? 'Saved and sent to Training Lab' : 'Saved');
       };
       U.$('#fDelF', d).onclick = () => { if (confirm('Delete this finding?')) { M.removeFinding(id); Lab.closeDrawer(); } };
     });
@@ -235,6 +256,14 @@
         <label class="full">Limitations<textarea data-ff="limitations">${U.esc(f.limitations)}</textarea></label>
         ${f.chart ? `<label class="cb full"><input type="checkbox" data-ff="hideChart" ${f.hideChart ? 'checked' : ''}> Leave the chart out of the report</label>` : ''}
       </div>
+      <fieldset class="fband fb-train"><legend><span class="lbl-act">Training Lab</span></legend><div class="form">
+          <label class="cb full"><input type="checkbox" data-ff="toTraining" ${f.toTraining ? 'checked' : ''}> Send to Training Lab: coaches see it in their training inbox and can turn it into a training priority</label>
+          <label>Who it's for<select data-ff="trainGroup">${Lab.TRAIN_GROUPS.map(g => `<option ${g === (f.trainGroup || 'Whole squad') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+          <label>When<select data-ff="trainWhen">${Lab.TRAIN_WHEN.map(g => `<option ${g === (f.trainWhen || 'This week') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+          <label class="full">What training could work on<textarea data-ff="trainNote" placeholder="A suggestion for the coaches, e.g. Smalls setting at the front of forward contests. The coach decides how to train it.">${U.esc(f.trainNote || '')}</textarea></label>
+          <label class="full">Players (optional)<input data-ff="trainPlayers" value="${U.esc(f.trainPlayers || '')}" placeholder="Names, comma separated, e.g. Jordan Lee, Sam Taylor"></label>
+          ${Lab.trainingStatus(f) ? `<p class="sub full" style="margin:0">${U.esc(Lab.trainingStatus(f))}</p>` : ''}
+        </div></fieldset>
       <p class="sub">Matches: ${(f.matchIds || []).map(mid => U.esc(M.matchLabel(M.match(mid), ws.focus))).join(', ') || 'none recorded'} · Linked events: ${(f.eventIds || []).length}</p>
       <h3 style="margin-top:12px">Clips</h3>${clips.length ? `<div class="chk-grid">${clips.map(c => `<label><input type="checkbox" data-fc value="${c.id}" ${(f.clipIds || []).includes(c.id) ? 'checked' : ''}> ${U.esc(c.title)}${evClips.has(c.id) ? ' <span class="badge2 clip">linked event</span>' : ''}</label>`).join('')}</div>` : '<p class="muted">No clips yet for these matches.</p>'}
       ${f.chart ? `<h3 style="margin-top:12px">Chart (redrawn from current data)</h3><div class="mini-chart">${chartFor(Object.assign({}, f, { hideChart: false })) || '<p class="muted">The data behind this chart is no longer available.</p>'}</div>` : ''}
@@ -243,7 +272,8 @@
         const p = {};
         U.$$('[data-ff]', d).forEach(i => { const k = i.dataset.ff; p[k] = i.type === 'checkbox' ? i.checked : k === 'n' ? (i.value.trim() === '' || isNaN(parseInt(i.value, 10)) ? null : parseInt(i.value, 10)) : i.value; });
         p.clipIds = U.$$('[data-fc]', d).filter(c => c.checked).map(c => c.value);
-        M.updateFinding(id, p); Lab.closeDrawer(); U.toast('Saved');
+        if (p.toTraining && !f.trainAt) p.trainAt = new Date().toISOString();
+        M.updateFinding(id, p); Lab.closeDrawer(); U.toast(p.toTraining && !f.toTraining ? 'Saved and sent to Training Lab' : 'Saved');
       };
       U.$('#fDelF', d).onclick = () => { if (confirm('Delete this finding?')) { M.removeFinding(id); Lab.closeDrawer(); } };
     });
@@ -342,6 +372,7 @@
       ${f.stat ? `<p class="small"><span class="lbl-obs">Evidence</span> ${U.esc(f.stat)}${f.n != null ? ` (n=${f.n})` : ''}</p>` : ''}
       ${f.question ? `<p class="small"><span class="lbl-q">Review question</span> ${U.esc(f.question)}</p>` : ''}${f.coaching ? `<p class="small"><span class="lbl-act">For coaches</span> ${U.esc(f.coaching)}</p>` : ''}${f.confidence ? `<p class="small muted">${U.esc(f.confidence)} confidence</p>` : ''}
       ${f.followUp ? `<p class="small"><span class="lbl-act">Follow-up</span> ${U.esc(f.followUp)} <span class="muted">(${U.esc(f.followStatus)})</span></p>` : ''}
+      ${f.toTraining ? `<p class="small"><span class="lbl-act">Training Lab</span> ${U.esc(f.trainGroup || 'Whole squad')}, ${U.esc((f.trainWhen || 'This week').toLowerCase())}${Lab.trainingStatus(f) ? ` <span class="muted">(${U.esc(Lab.trainingStatus(f))})</span>` : ''}</p>` : ''}
       <p class="small muted">${f.interpretation ? 'Interpretation written' : 'No interpretation'} · ${(f.clipIds || []).length} clips · ${(f.eventIds || []).length} events${f.chart ? ' · chart' : ''}</p>
       <div class="ctl"><label class="cb"><input type="checkbox" data-inrep="${f.id}" ${f.inReport ? 'checked' : ''}> ${'In report'}</label>${(f.clipIds || []).length ? `<button class="btn sm" data-reel="${U.esc(f.clipIds.join(','))}" data-reelt="${U.esc(f.title)}">▶ Clips</button>` : ''}<button class="btn sm g" data-fedit="${f.id}">Open</button></div></div>`).join('')}</div>`;
   };
