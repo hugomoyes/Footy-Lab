@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Your week · Training Lab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/brand/fl-tile.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../lab/assets/dam.css">
+<link rel="stylesheet" href="../lab/css/lab.css">
+<link rel="stylesheet" href="../lab/css/print.css">
+<link rel="stylesheet" href="css/training.css">
+<style>
+.pw{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.pw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pw-top .brand-word{font:900 16px var(--f-display)}
+.pw h1{font:900 clamp(30px,8vw,44px)/.95 var(--f-display);letter-spacing:-.03em;margin:6px 0 6px}
+.pw .lede{color:var(--muted);font-size:15px;margin:0}
+.pw-msg{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--hot-tint);color:var(--hot-ink);font-weight:600}
+.pw-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin-top:12px}
+.pw-card h2{font:800 18px var(--f-display);margin:0}
+.pw-when{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hot-ink)}
+.pw-meta{color:var(--muted);font-size:13.5px;margin-top:2px}
+.pw-sec{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pw-sec .k{display:block;margin-bottom:4px}
+.pw-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;font-size:14px}
+.pw-row small{display:block;color:var(--muted);font-size:12.5px}
+.pw-row .m{font:600 12px var(--f-mono);color:var(--muted)}
+.pw-cues{margin:3px 0 0;padding-left:16px;color:var(--ink-2);font-size:12.5px}
+.pw-task{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.pw-task:first-of-type{border-top:0}
+.pw-task input{width:18px;height:18px;margin-top:2px;accent-color:var(--hot)}
+.pw-task.done b{text-decoration:line-through;color:var(--muted)}
+.pw-match{background:linear-gradient(120deg,#0c3a22,#0f5a33);color:#fff;border:0}
+.pw-match .pw-when{color:#7cf0ae}.pw-match .pw-meta{color:rgba(255,255,255,.8)}
+.pw-foot{margin-top:22px;color:var(--muted);font-size:12.5px}
+.pw-err{margin-top:40px}
+.pw-fold summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none}
+.pw-fold summary::-webkit-details-marker{display:none}
+.pw-fold summary .k{margin:0}.pw-fold summary .m{font:600 12px var(--f-mono);color:var(--hot-ink)}
+.pw-fold[open] summary .m{visibility:hidden}
+@media print{.pw-fold{display:block}.pw-fold summary .m{display:none}}
+@media print{.pw-top .ctl,.pw-task input{display:none}.pw-card{break-inside:avoid}}
+</style>
+</head>
+<body class="dam">
+<main class="pw" id="main">
+  <div class="pw-top"><a class="brand" href="../index.html" aria-label="Footy Lab"><img class="mark" src="../lab/assets/brand/fl-mark.svg" width="26" height="26" alt=""><span class="brand-word">Training Lab</span></a><div class="ctl"><button class="btn sm" id="pwPrint" type="button">Print or save PDF</button></div></div>
+  <div id="pw"><p class="muted">Opening your week…</p></div>
+</main>
+<script src="js/pack.js"></script>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('pw');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var DL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var dnum = function (d) { var p = String(d || '').split('-'); return p.length === 3 ? (+p[2]) + ' ' + MON[+p[1] - 1] : ''; };
+  var wday = function (d) { var t = new Date(d + 'T00:00:00Z').getUTCDay(); return DL[(t + 6) % 7]; };
+  var t12 = function (hm) { if (!hm) return ''; if (/[ap]m$/i.test(hm)) return hm; var p = hm.split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h < 12 ? 'am' : 'pm'); };
+  document.getElementById('pwPrint').onclick = function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); window.print(); };
+
+  function err(msg) { root.innerHTML = '<div class="pw-err empty"><h3>That link didn’t open</h3><p>' + esc(msg) + '</p><p>Ask your coach to send it again.</p></div>'; }
+  var h = location.hash.slice(1);
+  if (h.indexOf('w=') !== 0) return err('There is no week in this link.');
+  FLPack.decode(h.slice(2)).then(render).catch(function (e) { err(e && e.message || 'The link may have been cut off when it was copied.'); });
+
+  function items(list) { return list.map(function (i) { return '<div class="pw-row"><div>' + esc(i[0]) + (i[2] ? '<small>' + esc(i[2]) + '</small>' : '') + '</div><span class="m">' + (i[1] ? i[1] + ' min' : '') + '</span></div>'; }).join(''); }
+  function session(x, mine) {
+    var blocks = x.b.map(function (b) {
+      return b.l.map(function (l) {
+        return '<div class="pw-row"><div><b>' + esc(l.d) + '</b>' + (l.g ? '<small>' + esc(b.n) + ' · ' + esc(l.g) + '</small>' : b.n && b.n !== l.d ? '<small>' + esc(b.n) + '</small>' : '') +
+          (l.c && l.c.length ? '<ul class="pw-cues">' + l.c.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') + '</div><span class="m">' + (l.m || b.m) + ' min</span></div>';
+      }).join('');
+    }).join('');
+    return '<section class="pw-card"><span class="pw-when">' + esc(DL[x.day]) + ' ' + dnum(x.date) + ' · ' + esc(x.slot) + '</span><h2>' + esc(x.t) + '</h2>' +
+      '<div class="pw-meta">' + t12(x.st) + ' start' + (x.min ? ', on the field ' + t12(x.on) + ' for ' + x.min + ' min' : '') + (x.v ? ' · ' + esc(x.v) : '') + '</div>' +
+      (x.f && x.f.length ? '<div class="pw-meta"><b>Focus:</b> ' + esc(x.f.join(', ')) + '</div>' : '') +
+      (x.pre.length ? '<div class="pw-sec"><span class="k">Before</span>' + items(x.pre) + '</div>' : '') +
+      (blocks ? '<details class="pw-sec pw-fold"><summary><span class="k">' + (mine ? 'On the field: your blocks' : 'On the field') + '</span><span class="m">' + x.b.length + ' blocks · show</span></summary>' + blocks + '</details>' : '') +
+      (x.post.length ? '<div class="pw-sec"><span class="k">After</span>' + items(x.post) + '</div>' : '') + '</section>';
+  }
+  function render(p) {
+    var mine = p.k === 'p', key = 'fl.pw.' + (p.name || 'squad') + '.' + p.wk;
+    var done = {}; try { done = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { done = {}; }
+    document.title = (mine ? p.name + ': ' : '') + p.wk + ' · ' + p.club;
+    var m = p.match;
+    var out = '<span class="k">' + esc(p.club) + ' · ' + esc(p.comp) + ' ' + esc(p.season) + '</span>' +
+      '<h1>' + (mine ? esc(p.name.split(' ')[0]) + '’s week' : 'Squad program') + '</h1><p class="lede">' + esc(p.wk) + (mine && p.line ? ' · ' + esc(p.line) : '') + (mine && p.status && p.status !== 'Full' ? ' · ' + esc(p.status) : '') + '</p>' +
+      (p.msg ? '<p class="pw-msg">' + esc(p.msg) + '</p>' : '');
+    if (mine && p.status === 'With AFL club') out += '<section class="pw-card"><h2>You’re with the AFL club this week</h2><p class="pw-meta">Follow their program. Talk to your coach if anything changes.</p></section>';
+    if (mine && p.tasks.length) out += '<section class="pw-card"><span class="pw-when">Your tasks</span><h2>' + p.tasks.length + ' to do this week</h2>' + p.tasks.map(function (t, i) {
+      return '<label class="pw-task ' + (done[i] ? 'done' : '') + '"><input type="checkbox" data-i="' + i + '" ' + (done[i] ? 'checked' : '') + '><div><b>' + esc(t.t) + '</b>' +
+        '<div class="pw-meta">' + [t.ses, t.when].filter(Boolean).map(esc).join(' · ') + '</div>' + (t.why ? '<div class="pw-meta">Why: ' + esc(t.why) + '</div>' : '') +
+        (t.c && t.c.length ? '<ul class="pw-cues">' + t.c.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') + '</div></label>';
+    }).join('') + '<p class="pw-meta" style="margin-top:6px">Ticks are saved on this phone only. Tell your coach when it’s done.</p></section>';
+    out += p.ses.map(function (x) { return session(x, mine); }).join('');
+    if (m) out += '<section class="pw-card pw-match"><span class="pw-when">' + esc(m.label) + ' · ' + esc(wday(m.date)) + ' ' + dnum(m.date) + '</span><h2>v ' + esc(m.opp) + '</h2><div class="pw-meta">' + (m.home ? 'Home' : 'Away') + (m.venue ? ' · ' + esc(m.venue) : '') + '</div></section>';
+    if (!p.ses.length && !(mine && p.tasks.length) && !m) out += '<section class="pw-card"><h2>Nothing planned yet</h2></section>';
+    out += '<p class="pw-foot">Sent by your coaches on ' + dnum(p.made) + '. If the plan changes they’ll send a new link. Made with Footy Lab Training Lab.</p>';
+    root.innerHTML = out;
+    root.addEventListener('change', function (e) { var i = e.target.dataset && e.target.dataset.i; if (i == null) return; done[i] = e.target.checked; e.target.closest('.pw-task').classList.toggle('done', e.target.checked); try { localStorage.setItem(key, JSON.stringify(done)); } catch (x) { } });
+  }
+})();
+</script>
+</body>
+</html>

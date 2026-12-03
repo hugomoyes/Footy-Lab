@@ -94,6 +94,31 @@
       return pr.status === 'Closed' ? 'Training Lab priority closed' : 'Training Lab priority: ' + (pr.status || 'Active');
     } catch (e) { return ''; }
   };
+  /* Analyst and coach on different devices: the finding travels in a link (see ../training-lab/js/pack.js). */
+  Lab.coachPacket = function (id) {
+    const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) { return {}; } };
+    const tl = get('footylab.teamLab.v1'), lib = get('dam.opponentLab.v3');
+    let f = (tl.findings || []).find(x => x.id === id), kind = 'team', ws;
+    if (f) ws = (tl.workspaces || []).find(w => w.id === f.workspaceId);
+    else { f = (lib.findings || []).find(x => x.id === id); kind = 'opp'; ws = f && (lib.workspaces || []).find(w => w.id === f.workspaceId); }
+    if (!f || !ws) return null;
+    const matches = lib.matches || [], clips = lib.clips || [], videos = lib.videos || {}, rv = f.reviewId ? (tl.reviews || []).find(r => r.id === f.reviewId) : null;
+    const mids = (f.matchIds || []).concat(rv ? [rv.matchId] : []).concat(f.week ? [f.week] : []).filter((x, i, a) => x && a.indexOf(x) === i);
+    const ml = mid => { const m = matches.find(x => x.id === mid); return m ? { label: `${m.round} ${m.home} v ${m.away}`, packId: m.packId || '' } : null; };
+    return { v: 1, k: 'f', club: kind === 'opp' ? ws.ourTeam : ws.team, comp: ws.competition, season: String(ws.season), sent: new Date().toISOString(),
+      f: { id: f.id, kind, ws: kind === 'opp' ? 'Opponent: ' + ws.opponent : 'Our team', title: f.title || 'Untitled', observation: f.observation || '', stat: f.stat || '', n: f.n,
+        interpretation: f.interpretation || '', question: f.question || f.coaching || '', followUp: f.followUp || '', limitations: f.limitations || '', confidence: f.confidence || '', evidenceStatus: f.evidenceStatus || '', status: f.status || '',
+        toTraining: true, trainGroup: f.trainGroup || 'Whole squad', trainWhen: f.trainWhen || 'This week', trainNote: f.trainNote || '', trainPlayers: f.trainPlayers || '', trainAt: f.trainAt || f.createdAt || '',
+        matches: mids.map(ml).filter(Boolean), clips: (f.clipIds || []).map(c => clips.find(x => x.id === c)).filter(Boolean).map(c => ({ title: c.title, start: c.start, end: c.end, url: /^https?:/.test((videos[c.matchId] || {}).url || '') ? videos[c.matchId].url : '' })),
+        events: (f.eventIds || []).length, created: f.createdAt || '' } };
+  };
+  Lab.sendToCoach = async function (id) {
+    const pk = Lab.coachPacket(id); if (!pk || !window.FLPack) return U.toast('Could not make a link for that finding');
+    const url = FLPack.link('../training-lab/index.html', 'in', await FLPack.encode(pk));
+    const r = await FLPack.share('Finding for training: ' + pk.f.title, `Finding for training: ${pk.f.title}. Open it to add it to your Training Lab inbox.`, url);
+    U.toast(r === 'shared' ? 'Sent' : r === 'copied' ? 'Link copied. Send it to the coach.' : r === 'cancelled' ? 'Not sent' : 'Could not copy the link');
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-tlsend]'); if (!b) return; e.preventDefault(); e.stopPropagation(); Lab.sendToCoach(b.dataset.tlsend); }, true);
   Lab.newFinding = function (partial) {
     partial = Object.assign({ observation: '', limitations: '' }, partial);
     const w = (partial.workspaceId && M.findWs(partial.workspaceId)) || M.ws();
@@ -204,6 +229,7 @@
           <label class="full">What training could work on<textarea data-ff="trainNote" placeholder="A suggestion for the coaches, e.g. Smalls setting at the front of forward contests. The coach decides how to train it.">${U.esc(f.trainNote || '')}</textarea></label>
           <label class="full">Players (optional)<input data-ff="trainPlayers" value="${U.esc(f.trainPlayers || '')}" placeholder="Names, comma separated, e.g. Jordan Lee, Sam Taylor"></label>
           ${Lab.trainingStatus(f) ? `<p class="sub full" style="margin:0">${U.esc(Lab.trainingStatus(f))}</p>` : ''}
+          ${f.toTraining ? `<p class="sub full" style="margin:0">Coach on another device? Save, then use <b>Send link to coach</b> on the finding card.</p>` : ''}
         </div></fieldset>
         <details class="more-d" ${vs.fdMore ? 'open' : ''}><summary>More: clips (${(f.clipIds || []).length}), coded events (${linkedEv.size}), review question, follow-up owner, source and limits</summary>
         <div class="form">
@@ -265,6 +291,7 @@
           <label class="full">What training could work on<textarea data-ff="trainNote" placeholder="A suggestion for the coaches, e.g. Smalls setting at the front of forward contests. The coach decides how to train it.">${U.esc(f.trainNote || '')}</textarea></label>
           <label class="full">Players (optional)<input data-ff="trainPlayers" value="${U.esc(f.trainPlayers || '')}" placeholder="Names, comma separated, e.g. Jordan Lee, Sam Taylor"></label>
           ${Lab.trainingStatus(f) ? `<p class="sub full" style="margin:0">${U.esc(Lab.trainingStatus(f))}</p>` : ''}
+          ${f.toTraining ? `<p class="sub full" style="margin:0">Coach on another device? Save, then use <b>Send link to coach</b> on the finding card.</p>` : ''}
         </div></fieldset>
       <p class="sub">Matches: ${(f.matchIds || []).map(mid => U.esc(M.matchLabel(M.match(mid), ws.focus))).join(', ') || 'none recorded'} · Linked events: ${(f.eventIds || []).length}</p>
       <h3 style="margin-top:12px">Clips</h3>${clips.length ? `<div class="chk-grid">${clips.map(c => `<label><input type="checkbox" data-fc value="${c.id}" ${(f.clipIds || []).includes(c.id) ? 'checked' : ''}> ${U.esc(c.title)}${evClips.has(c.id) ? ' <span class="badge2 clip">linked event</span>' : ''}</label>`).join('')}</div>` : '<p class="muted">No clips yet for these matches.</p>'}
@@ -376,7 +403,7 @@
       ${f.followUp ? `<p class="small"><span class="lbl-act">Follow-up</span> ${U.esc(f.followUp)} <span class="muted">(${U.esc(f.followStatus)})</span></p>` : ''}
       ${f.toTraining ? `<p class="small"><span class="lbl-act">Training Lab</span> ${U.esc(f.trainGroup || 'Whole squad')}, ${U.esc((f.trainWhen || 'This week').toLowerCase())}${Lab.trainingStatus(f) ? ` <span class="muted">(${U.esc(Lab.trainingStatus(f))})</span>` : ''}</p>` : ''}
       <p class="small muted">${f.interpretation ? 'Interpretation written' : 'No interpretation'} · ${(f.clipIds || []).length} clips · ${(f.eventIds || []).length} events${f.chart ? ' · chart' : ''}</p>
-      <div class="ctl"><label class="cb"><input type="checkbox" data-inrep="${f.id}" ${f.inReport ? 'checked' : ''}> ${'In report'}</label>${(f.clipIds || []).length ? `<button class="btn sm" data-reel="${U.esc(f.clipIds.join(','))}" data-reelt="${U.esc(f.title)}">▶ Clips</button>` : ''}<button class="btn sm g" data-fedit="${f.id}">Open</button></div></div>`).join('')}</div>`;
+      <div class="ctl"><label class="cb"><input type="checkbox" data-inrep="${f.id}" ${f.inReport ? 'checked' : ''}> ${'In report'}</label>${(f.clipIds || []).length ? `<button class="btn sm" data-reel="${U.esc(f.clipIds.join(','))}" data-reelt="${U.esc(f.title)}">▶ Clips</button>` : ''}${f.toTraining ? `<button class="btn sm" data-tlsend="${f.id}" data-tip="For a coach on another device: they open the link and the finding lands in their Training Lab inbox">Send link to coach</button>` : ''}<button class="btn sm g" data-fedit="${f.id}">Open</button></div></div>`).join('')}</div>`;
   };
   Lab.wireFindingCards = function (el) {
     U.$$('[data-fedit]', el).forEach(b => b.onclick = () => Lab.openFinding(b.dataset.fedit));

@@ -208,3 +208,39 @@ body.tl-run #toasts{bottom:150px}
 .tx-psf{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
 .tx-psf input{width:100%;box-sizing:border-box;min-width:0}
 @media (max-width:560px){.tx-pgt col:nth-child(4){width:0}.tx-pgt td:nth-child(4),.tx-pgt th:nth-child(4){display:none}}
+
+/* Week, simplified: next step + next session up top, one summary line, one to-do list */
+.tx-today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.tx-today .tx-next{margin:0;box-sizing:border-box;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:14px 16px}
+.tx-today .tx-next b{font-size:17px}
+.tx-today .tx-next .btn{margin:6px 0 0}
+.tx-nxs{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.tx-nxs b{font-weight:700;font-size:15px}.tx-nxs>span:not(.k){color:var(--muted);font-size:13px}
+.tx-nxs .ctl{margin-top:8px}
+.tx-sum{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 2px 0;font-size:13.5px;color:var(--muted)}
+.tx-sum b{color:var(--ink);font-weight:700}
+.tx-sum .link{margin-left:auto;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--hot-ink);cursor:pointer}
+.tx-pri{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer;font:inherit;color:inherit}
+.tx-pri:first-of-type{border-top:0}
+.tx-opts{display:grid;gap:8px;margin:10px 0 18px}
+.tx-opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.tx-opt:hover{border-color:var(--hot)}.tx-opt.on{border-color:var(--hot);box-shadow:inset 3px 0 0 var(--hot)}
+.tx-opt b{font-weight:700}.tx-opt span{color:var(--muted);font-size:12.5px}.tx-opt[disabled]{opacity:.5;cursor:default}
+.tx-h3{font:800 15px var(--f-display);margin:6px 0 2px}
+.tx-agenda{display:none}
+.tx-ag{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.tx-ag:first-child{border-top:0}
+.tx-agd b{display:block;font:900 18px/1 var(--f-display);text-transform:uppercase}.tx-agd span{font:500 11px var(--f-mono);color:var(--muted)}
+.tx-ag.md .tx-agd b{color:var(--hot-ink)}
+.tx-agl{display:flex;flex-direction:column;gap:6px}
+.tx-agl .tx-add{align-self:flex-start}
+@media (max-width:820px){.tx-today{grid-template-columns:minmax(0,1fr)}.tx-board{display:none}.tx-agenda{display:block}}
+
+.tx-shr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
+.tx-shr b{display:block;font-weight:650;font-size:13.5px}.tx-shr small{display:block;color:var(--muted);font-size:12px}
+.tx-shr .ctl{flex-wrap:nowrap}
+
+/* Hero: title left, week and season pickers right (the site restyle made .dam-hero a block) */
+body.dam #ws.dam-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+body.dam #ws.dam-hero h1{max-width:none}
+@media (max-width:980px){body.dam #ws.dam-hero{grid-template-columns:minmax(0,1fr)}}

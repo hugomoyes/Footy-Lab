@@ -48,7 +48,7 @@
     (TL.after[s ? r : 'setup'] || (() => {}))();
   };
   let lastR = '';
-  window.addEventListener('hashchange', () => { const r = TL.route(); TL.render(); if (r !== lastR) { try { window.scrollTo(0, 0); } catch (e) {} } lastR = r; });
+  window.addEventListener('hashchange', () => { if (location.hash.indexOf('#in=') === 0) return TL.receive(location.hash.slice(4)); const r = TL.route(); TL.render(); if (r !== lastR) { try { window.scrollTo(0, 0); } catch (e) {} } lastR = r; });
   /* Another tab changed something: Training Lab (reload our records) or Club Lab (redraw the inbox). */
   window.addEventListener('storage', e => { if (!e.key || U.drawerOpen()) return; if (e.key === M.KEY) { M.load(); TL.render(); } else if (/teamLab|opponentLab/.test(e.key)) TL.render(); });
 
@@ -112,6 +112,16 @@
     });
     document.addEventListener('change', e => { const t = e.target, c = t.dataset && t.dataset.c; if (c && TL.C[c]) TL.C[c](t, e); });
     document.addEventListener('input', e => { const t = e.target, c = t.dataset && t.dataset.i; if (c && TL.I[c]) TL.I[c](t, e); });
+    if (location.hash.indexOf('#in=') === 0) return TL.receive(location.hash.slice(4));
     lastR = TL.route(); TL.render();
+  };
+  /* A finding sent by link from Club Lab on another device. */
+  TL.receive = async function (packed) {
+    let pk, ss;
+    try { pk = await FLPack.decode(packed); ss = M.importFinding(pk); }
+    catch (e) { history.replaceState(null, '', location.pathname + '#week'); lastR = TL.route(); TL.render(); return U.toast(e.message || 'That link did not open'); }
+    if (ss) M.selectSeason(ss.id);
+    history.replaceState(null, '', location.pathname + (ss ? '#evidence' : '#week')); TL.ui.evf = 'inbox'; lastR = TL.route(); TL.render();
+    U.toast(ss ? `Added to your inbox: ${pk.f.title}` : `Saved: ${pk.f.title}. It shows once you add ${pk.club} ${pk.comp} ${pk.season}.`);
   };
 })(window.TL = window.TL || {});

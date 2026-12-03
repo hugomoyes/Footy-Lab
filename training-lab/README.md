@@ -28,3 +28,9 @@ Browser local storage, key `footylab.trainingLab.v1`. Nothing is uploaded. Both 
 
 ## Not included by design
 GPS, load, medical, injury and wellness data. Training status has no reason field.
+
+## Sharing between devices (no server)
+
+- **Players:** Week > Share with players (or Share week on a player's profile). Each player gets a link to `player.html` with their sessions, the blocks they're in, and their tasks. There's also one squad program link for the group chat. The week is packed into the link after the `#`, so it is never sent to a server. It's a snapshot: share again if the plan changes.
+- **Analyst to coach:** in Club Lab, a finding marked for training has a *Send link to coach* button. The coach opens the link and the finding lands in their Training Lab inbox, on any device.
+- Both use `js/pack.js` (compress, then base64 into the link). Full backups still move whole records between devices (Data tab).

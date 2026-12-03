@@ -9,7 +9,7 @@
   'use strict';
   const U = TL.U;
   const KEY = 'footylab.trainingLab.v1', CL_TEAM = 'footylab.teamLab.v1', CL_LIB = 'dam.opponentLab.v3';
-  const blank = () => ({ version: 1, app: 'Footy Lab Training Lab', seasons: [], seasonId: '', sessions: [], priorities: [], evidence: [], assignments: [], drills: [], actions: [], checks: [] });
+  const blank = () => ({ version: 1, app: 'Footy Lab Training Lab', seasons: [], seasonId: '', sessions: [], priorities: [], evidence: [], assignments: [], drills: [], actions: [], checks: [], imported: [] });
   let S = blank(), persistOk = true;
   const M = TL.M = {};
   M.KEY = KEY;
@@ -253,7 +253,18 @@
     };
     const findings = (tl.findings || []).filter(f => tIds.has(f.workspaceId)).map(f => map(f, 'team', teamWs.find(w => w.id === f.workspaceId)))
       .concat((lib.findings || []).filter(f => oIds.has(f.workspaceId)).map(f => map(f, 'opp', oppWs.find(w => w.id === f.workspaceId))));
-    return { found: teamWs.length + oppWs.length > 0, findings, teamWs, oppWs, any: !!((tl.workspaces || []).length || (lib.workspaces || []).length) };
+    /* Findings that came by link from an analyst on another device. A finding on this device wins. */
+    const here = new Set(findings.map(f => f.id));
+    (S.imported || []).filter(x => n(x.club) === n(s.club) && n(x.comp) === n(s.comp) && String(x.season) === String(s.season) && !here.has(x.f.id))
+      .forEach(x => findings.push(Object.assign({}, x.f, { viaLink: x.got })));
+    return { found: teamWs.length + oppWs.length > 0 || findings.length > 0, findings, teamWs, oppWs, any: !!((tl.workspaces || []).length || (lib.workspaces || []).length) };
+  };
+  /* A finding packet from Club Lab on another device. Returns the matching season, or null. */
+  M.importFinding = function (pk) {
+    if (!pk || pk.k !== 'f' || !pk.f || !pk.f.id) throw new Error('That link is not a Club Lab finding.');
+    S.imported = (S.imported || []).filter(x => x.f.id !== pk.f.id);
+    S.imported.push({ club: pk.club, comp: pk.comp, season: String(pk.season), sent: pk.sent || '', got: new Date().toISOString(), f: pk.f }); M.save();
+    return S.seasons.find(x => n(x.club) === n(pk.club) && n(x.comp) === n(pk.comp) && String(x.season) === String(pk.season)) || null;
   };
   M.inbox = function () { const taken = new Set(M.prios().map(p => p.src && p.src.findingId).filter(Boolean)), dis = new Set((M.season() || {}).dismissed || []); return M.clubLab().findings.filter(f => f.toTraining && !taken.has(f.id) && !dis.has(f.id)); };
   M.groupFromText = t => ({ 'Forwards': 'F', 'Midfield': 'M', 'Backs': 'B', 'Rucks': 'R' }[t] || 'A');
