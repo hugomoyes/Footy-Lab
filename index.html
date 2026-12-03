@@ -83,6 +83,11 @@
 .lc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule-c)}
 .lc-foot a{color:var(--hot-ink);font-weight:700;text-decoration:none;font-size:14px}
 
+/* Labs: same list as the tools */
+.lx .lx-steps{display:flex;gap:4px;padding:6px;border-radius:8px;background:var(--paper)}
+.lx .lx-steps i{flex:1;font:600 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;text-align:center;padding:10px 2px;border-radius:5px;background:var(--hot-tint);color:var(--hot-ink)}
+.lx-note{margin:14px 2px 0;color:var(--ink-2);font-size:14.5px}.lx-note a{color:var(--hot-ink);font-weight:700;text-decoration:none}
+@media (max-width:1080px){.lx .lx-steps{grid-area:v;max-width:260px}}
 /* Club Lab */
 .lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:32px;background:linear-gradient(120deg,#0c3a22,#0f5a33);color:#fff;border:0}
 .lab .kg{color:#7cf0ae}
@@ -142,7 +147,7 @@
 </head>
 <body class="dam p-home">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab, home"><img class="mark" src="assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools" data-nav="tools">Tools</a><a href="players.html" data-nav="players">Players</a><a href="index.html#deep-dives" data-nav="deep-dives">Deep Dives</a><a href="about.html" data-nav="about">About</a><a href="lab/index.html" data-nav="lab">Club Lab</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
+<header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab, home"><img class="mark" src="assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools" data-nav="tools">Tools</a><a href="players.html" data-nav="players">Players</a><a href="index.html#deep-dives" data-nav="deep-dives">Deep Dives</a><a href="about.html" data-nav="about">About</a><a href="index.html#labs" data-nav="lab">Labs</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="h1">
   <div class="hero-ground" id="ground"></div>
@@ -152,7 +157,7 @@
       <h1 id="h1">Footy Lab.</h1>
       <p class="tag acc">Check the numbers.</p>
       <p class="lede">Free AFL and VFL analytics. One number for what a player is worth, and the tools to back it up.</p>
-      <div class="acts"><a class="btn go" href="lab/index.html">Open Club Lab &rarr;</a><a class="btn" href="afl-war.html">WAR rankings</a><a class="btn" href="players.html">Player profiles</a></div>
+      <div class="acts"><a class="btn go" href="#labs">Open the labs &rarr;</a><a class="btn" href="afl-war.html">WAR rankings</a><a class="btn" href="players.html">Player profiles</a></div>
     </div>
   </div>
 </section>
@@ -168,11 +173,12 @@
 </div></section>
 
 <section class="sec" id="labs" aria-labelledby="l-h"><div class="wrap">
-  <div class="sh"><span class="sn">02</span><div><span class="kg">Flagship &middot; Beta</span><h2>Club Lab</h2></div><p>Free match analysis for club analysts and coaches.</p></div>
-  <div class="box lab"><div><span class="kg">Our team + opponent</span><h3 id="l-h">Review your games. <span class="acc">Scout the next one.</span></h3><p>Your team and your next opponent in one place, with 2026 AFL and VFL data built in.</p>
-    <ul><li><b>Our team</b>Review and code your own matches</li><li><b>Opponent</b>Scout their stats, then code their fixture</li></ul>
-    <div class="acts"><a class="btn go" href="lab/index.html">Open Club Lab &rarr;</a><a class="btn" href="club-lab.html">How it works</a></div></div>
-    <figure><img src="assets/shots/lab-team-2026.jpg" width="1440" height="900" loading="lazy" alt="Club Lab team page for Box Hill, VFL 2026: a 15-6 record, 91.6 points per game, premiers, with points by game and by quarter charted against the opposition"><figcaption><b>Fig. 1</b><span>The team page in Club Lab. Box Hill, VFL 2026.</span></figcaption></figure></div>
+  <div class="sh"><span class="sn">02</span><div><span class="kg">The labs &middot; Beta</span><h2 id="l-h">Work like a <span class="acc">club.</span></h2></div><p>Free workspaces for VFL and AFL staff, with 2026 data built in. Pick the one for your job. They share findings with each other.</p></div>
+  <ol class="ix lx">
+    <li><a href="lab/index.html"><span class="ix-n">01</span><span class="ix-t">Club Lab</span><span class="ix-lg">Analysts</span><span class="ix-d">Review your games and scout the next opponent. Code vision, write findings, build the weekly report.</span><span class="lx-steps" aria-hidden="true"><i>Review</i><i>Scout</i><i>Report</i></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="training-lab/index.html"><span class="ix-n">02</span><span class="ix-t">Training Lab</span><span class="ix-lg">Coaches</span><span class="ix-d">Plan the training week from pre-season to finals, run sessions from your phone on the track, then check it against the next match.</span><span class="lx-steps" aria-hidden="true"><i>Plan</i><i>Run</i><i>Review</i></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+  </ol>
+  <p class="lx-note">Findings an analyst sends from Club Lab land in the Training Lab inbox. <a href="club-lab.html">How Club Lab works &rarr;</a></p>
 </div></section>
 
 <section class="sec" id="tools" aria-labelledby="t-h"><div class="wrap">

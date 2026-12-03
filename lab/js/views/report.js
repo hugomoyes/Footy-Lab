@@ -197,7 +197,8 @@
         </div>
         ${f.chart ? `<div class="mini-chart" style="margin-top:10px">${chartFor(Object.assign({}, f, { hideChart: false })) || '<p class="muted">The data behind this chart is no longer available.</p>'}</div>` : ''}
         <fieldset class="fband fb-train"><legend><span class="lbl-act">Training Lab</span></legend><div class="form">
-          <label class="cb full"><input type="checkbox" data-ff="toTraining" ${f.toTraining ? 'checked' : ''}> Send to Training Lab: coaches see it in their training inbox and can turn it into a training priority</label>
+          <label class="cb full"><input type="checkbox" data-ff="toTraining" ${f.toTraining ? 'checked' : ''}> Send to Training Lab</label>
+          <p class="sub full" style="margin:0">Coaches see it in their training inbox and can turn it into a training priority.</p>
           <label>Who it's for<select data-ff="trainGroup">${Lab.TRAIN_GROUPS.map(g => `<option ${g === (f.trainGroup || 'Whole squad') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
           <label>When<select data-ff="trainWhen">${Lab.TRAIN_WHEN.map(g => `<option ${g === (f.trainWhen || 'This week') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
           <label class="full">What training could work on<textarea data-ff="trainNote" placeholder="A suggestion for the coaches, e.g. Smalls setting at the front of forward contests. The coach decides how to train it.">${U.esc(f.trainNote || '')}</textarea></label>
@@ -257,7 +258,8 @@
         ${f.chart ? `<label class="cb full"><input type="checkbox" data-ff="hideChart" ${f.hideChart ? 'checked' : ''}> Leave the chart out of the report</label>` : ''}
       </div>
       <fieldset class="fband fb-train"><legend><span class="lbl-act">Training Lab</span></legend><div class="form">
-          <label class="cb full"><input type="checkbox" data-ff="toTraining" ${f.toTraining ? 'checked' : ''}> Send to Training Lab: coaches see it in their training inbox and can turn it into a training priority</label>
+          <label class="cb full"><input type="checkbox" data-ff="toTraining" ${f.toTraining ? 'checked' : ''}> Send to Training Lab</label>
+          <p class="sub full" style="margin:0">Coaches see it in their training inbox and can turn it into a training priority.</p>
           <label>Who it's for<select data-ff="trainGroup">${Lab.TRAIN_GROUPS.map(g => `<option ${g === (f.trainGroup || 'Whole squad') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
           <label>When<select data-ff="trainWhen">${Lab.TRAIN_WHEN.map(g => `<option ${g === (f.trainWhen || 'This week') ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
           <label class="full">What training could work on<textarea data-ff="trainNote" placeholder="A suggestion for the coaches, e.g. Smalls setting at the front of forward contests. The coach decides how to train it.">${U.esc(f.trainNote || '')}</textarea></label>
