@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFLW and VFLW player profiles · Footy Lab Women's</title>
+<meta name="description" content="Percentile profiles, career by season and similar players for every AFLW and VFLW player, 2023 to 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Footy Lab">
+<meta property="og:title" content="AFLW and VFLW player profiles · Footy Lab Women's">
+<meta property="og:description" content="Percentile profiles, career by season and similar players for every AFLW and VFLW player, 2023 to 2026.">
+<meta property="og:url" content="https://hugsmoyes.github.io/footy-lab/women/players.html">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@HugoMoyesAFL">
+<link rel="canonical" href="https://hugsmoyes.github.io/footy-lab/women/players.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/dam.css">
+<link rel="stylesheet" href="../assets/fl-womens.css">
+</head>
+<body class="dam p-tool">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab Women's, home"><img class="mark" src="../assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools" data-nav="tools">Tools</a><a href="players.html" data-nav="players">Players</a><a href="index.html#sources" data-nav="sources">Data &amp; sources</a><a href="../about.html" data-nav="about">About</a><a href="../index.html#labs" data-nav="lab">Labs</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
+<main class="wt" id="main">
+  <header class="wt-hero"><span class="kg">Player profiles &middot; AFLW + VFLW &middot; 2023 to 2026</span>
+  <h1>Player <span class="acc">profiles</span></h1>
+  <p>Search any AFLW or VFLW player. Bars show where her season ranks against players in the same position (AFLW) or all players (VFLW). Her career by season and the most similar players sit underneath.</p></header>
+
+  <div class="ctl" style="grid-template-columns:auto auto minmax(0,2fr) auto">
+    <div><span class="lbl">Competition</span><div class="seg" id="comp" role="group" aria-label="Competition"><button data-c="aflw">AFLW</button><button data-c="vflw">VFLW</button></div></div>
+    <div><span class="lbl">Season</span><div class="seg" id="yrs" role="group" aria-label="Season"></div></div>
+    <div style="position:relative"><label for="q">Find a player</label><input type="search" id="q" placeholder="Start typing a name&hellip;" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div class="sugg" id="sugg" role="listbox"></div></div>
+    <div><span class="lbl">Compare with</span><div class="seg" id="vs" role="group" aria-label="Compare with"><button data-s="pos">Position</button><button data-s="all">All players</button></div></div>
+  </div>
+
+  <div id="out" aria-live="polite"><p class="loading">Loading&hellip;</p></div>
+
+  <section class="method" aria-labelledby="m-h">
+    <h2 id="m-h">How to read a profile</h2>
+    <p>Each bar is a percentile: 90 means she's ahead of 90% of the comparison group on that stat. The group is every player in the same listed position who played at least 3 games that season (AFLW), or every player with 3 or more games (VFLW, which doesn't publish positions). For clangers, turnovers, frees against and one-on-one loss %, lower is better, so the bar is flipped and a long bar is still good.</p>
+    <p>A dash means the stat wasn't recorded for her that season. It isn't counted as zero. Similar players are the closest matches on the profile-shape stats in the same competition and season, regardless of position.</p>
+    <p class="src">Statistics: Champion Data / AFL, via supplied data-provider season files. <a href="index.html#sources">Data &amp; sources</a></p>
+  </section>
+</main>
+<footer class="site-footer"><div class="sf-sheet"><div class="sf-top"><div class="sf-brand"><a class="brand" href="index.html" aria-label="Footy Lab Women's, home"><img class="mark" src="../assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><p class="sf-tag">Free footy analytics. <span class="acc">Check the numbers.</span></p><p class="sf-note">Independent analytics. Not affiliated with the AFL, AFLW, VFL or VFLW. Statistics: Champion Data / AFL, via supplied provider files.</p></div><div class="sf-col"><h2>Women's</h2><a href="index.html#tools">Tools</a><a href="stat-explorer.html">Stat Explorer</a><a href="players.html">Player profiles</a><a href="index.html#sources">Data &amp; sources</a></div><div class="sf-col"><h2>Contact</h2><a href="../about.html">About</a><a href="mailto:footylabafl@gmail.com">footylabafl@gmail.com</a><a href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">X @HugoMoyesAFL</a><a href="https://au.linkedin.com/in/hugo-moyes" target="_blank" rel="noopener">LinkedIn</a></div><img class="sf-badge" src="../assets/brand/fl-badge.svg" width="128" height="128" alt=""></div><div class="sf-word" aria-hidden="true">Footy Lab</div><div class="sf-base"><span>&copy; 2026 Footy Lab</span><span>Free AFLW and VFLW analytics</span></div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/dam.js"></script>
+<script src="../assets/fl-womens.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},F=FLW,D=null,KI={},ST=[];
+var SHAPE={aflw:[['Disposals','Disposals'],['ContestedPossessions','Contested poss.'],['TotalClearances','Clearances'],['Tackles','Tackles'],['PressureActs','Pressure'],['Intercepts','Intercepts'],['Marks','Marks'],['MetresGained','Metres gained'],['ScoreInvolvements','Score inv.'],['Goals_Avg','Goals']],
+ vflw:[['Disposals','Disposals'],['ContestedPossessions','Contested poss.'],['TotalClearances','Clearances'],['Tackles','Tackles'],['Intercepts','Intercepts'],['Marks','Marks'],['Inside50s','Inside 50s'],['Rebound50s','Rebound 50s'],['ScoreInvolvements','Score inv.'],['Goals_Avg','Goals']]};
+var CORE=['Disposals','Kicks','Handballs','ContestedPossessions','UncontestedPossessions','DisposalEfficiency','KickingEfficiency','Clangers','Turnovers','MetresGained','Inside50s','Rebound50s','Goals_Avg','Behinds','GoalAssists','ScoreInvolvements','MarksInside50','Marks','ContestedMarks','TotalClearances','CentreClearances','StoppageClearances','CentreBounceAttendances','GroundBallGets','Tackles','TacklesInside50','PressureActs','Intercepts','OnePercenters','Spoils','ContestDefensiveLossPercentage','Hitouts','HitoutsToAdvantage','RuckContests','FreesFor','FreesAgainst','DreamTeamPoints_Avg'];
+var h=F.hashState(),st={c:h.c==='vflw'?'vflw':'aflw',y:h.y||'',p:h.p||'',t:h.t||'',vs:h.vs==='all'?'all':'pos',all:false};
+function pressed(id,a,v){[].forEach.call($(id).querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset[a]===String(v)));});}
+function save(){F.setHash({c:st.c,y:st.y,p:st.p,t:st.t,vs:st.vs==='all'?'all':''});}
+function v(r,k){return k in KI?r[7][KI[k]]:null;}
+function find(d,n,t){var m=d.players.filter(function(r){return r[0]===n;});return m.filter(function(r){return r[1]===t;})[0]||m[0]||null;}
+
+function init(){F.seasons(st.c).then(function(y){if(y.indexOf(st.y)<0)st.y=y[0];$('yrs').innerHTML=y.map(function(x){return '<button data-y="'+x+'">'+x+'</button>';}).join('');load();});}
+function load(){pressed('comp','c',st.c);pressed('yrs','y',st.y);
+ var pb=$('vs').querySelector('[data-s=pos]');pb.disabled=st.c==='vflw';if(st.c==='vflw')st.vs='all';pressed('vs','s',st.vs);
+ $('out').innerHTML='<p class="loading">Loading '+F.COMP[st.c]+' '+st.y+'&hellip;</p>';
+ F.season(st.c,st.y,'main').then(function(d){D=d;ST=d.stats;KI={};ST.forEach(function(s,i){KI[s[0]]=i;});show();})
+ .catch(function(e){if(e.name!=='AbortError')$('out').innerHTML='<p class="loading">Couldn\'t load this season. Try again.</p>';});}
+
+function pool(r){return D.players.filter(function(x){return x[4]>=3&&(st.vs!=='pos'||!r[2]||x[2]===r[2]);});}
+function show(){save();
+ var r=st.p?find(D,st.p,st.t):null;
+ if(!r){var top=D.players.filter(function(x){return x[4]>=5;}).sort(function(a,b){return (v(b,'DreamTeamPoints_Avg')||0)-(v(a,'DreamTeamPoints_Avg')||0);}).slice(0,12);
+  $('out').innerHTML=(st.p?'<p class="warn">'+F.esc(st.p)+' didn\'t play '+F.COMP[st.c]+' in '+st.y+'. Pick another season or player.</p>':'')+'<div class="card" style="margin-top:0"><h2>Start with a player</h2><p class="hint">Search above, or open one of the top '+F.COMP[st.c]+' Fantasy scorers of '+st.y+'.</p><div class="sims" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">'+top.map(function(x){return '<a href="#" data-p="'+F.esc(x[0])+'" data-t="'+F.esc(x[1])+'"><span>'+F.esc(x[0])+'</span><small>'+F.esc(x[1])+'</small></a>';}).join('')+'</div></div>';return;}
+ st.t=r[1];save();
+ document.title=r[0]+' · '+F.COMP[st.c]+' '+st.y+' · Footy Lab Women\'s';
+ var P=pool(r),grp=st.vs==='pos'&&r[2]?r[2]+'s':'all players',other=st.c==='aflw'?'vflw':'aflw';
+ var pc=function(k){var x=v(r,k);if(x==null)return null;var p=F.pct(P.map(function(y){return v(y,k);}),x);return ST[KI[k]][4]?100-p:p;};
+ var keys=(st.all?ST.map(function(s){return s[0];}):CORE.filter(function(k){return k in KI;}));
+ var groups=[];keys.forEach(function(k){var g=ST[KI[k]][2];if(groups.indexOf(g)<0)groups.push(g);});
+ var bars=groups.map(function(g){return '<div class="pgrp"><h3>'+g+'</h3>'+keys.filter(function(k){return ST[KI[k]][2]===g;}).map(function(k){var x=v(r,k),p=pc(k),c=p==null?'':p>=75?'#0f9a4f':p>=50?'#6cc794':p>=25?'#9db8e6':'#2f63b8';
+  return '<div class="prow"><span>'+ST[KI[k]][1]+'</span><span class="v">'+(x==null?'<span class="na">&ndash;</span>':x.toFixed(ST[KI[k]][3]))+'</span><span class="pbar" role="img" aria-label="'+(p==null?'not recorded':p+'th percentile')+'"><i style="width:'+(p==null?0:Math.max(p,2))+'%;background:'+c+'"></i></span><span class="p">'+(p==null?'':p)+'</span></div>';}).join('')+'</div>';}).join('');
+ var sh=SHAPE[st.c].filter(function(s){return s[0] in KI;});
+ var radar=radarSvg(sh.map(function(s){return [s[1],pc(s[0])];}));
+ // similar players: z-distance on shape stats
+ var base=D.players.filter(function(x){return x[4]>=5;}),mu={},sd={};
+ sh.forEach(function(s){var a=base.map(function(x){return v(x,s[0]);}).filter(function(z){return z!=null;});var m=a.reduce(function(p,q){return p+q;},0)/a.length;mu[s[0]]=m;sd[s[0]]=Math.sqrt(a.reduce(function(p,q){return p+(q-m)*(q-m);},0)/a.length)||1;});
+ var sims=base.filter(function(x){return x!==r;}).map(function(x){var d=0,n=0;sh.forEach(function(s){var a=v(r,s[0]),b=v(x,s[0]);if(a==null||b==null)return;var z=(a-b)/sd[s[0]];d+=z*z;n++;});return [x,n>=5?Math.sqrt(d/n):99];}).sort(function(a,b){return a[1]-b[1];}).slice(0,5);
+ var maxd=Math.max(1,sims.length?sims[sims.length-1][1]:1);
+ $('out').innerHTML='<div class="pf-top"><div><div class="pf-id"><span class="kg">'+F.COMP[st.c]+' &middot; '+st.y+'</span><h2>'+F.esc(r[0])+'</h2><span class="pt">'+F.esc(r[1])+(r[2]?' &middot; '+r[2]:'')+(r[6]?' &middot; <a class="pn" href="#c='+other+'&y='+st.y+'&p='+encodeURIComponent(r[0])+'">Also played '+F.COMP[other]+' in '+st.y+' &rarr;</a>':'')+'</span>'+
+  '<div class="facts"><div><b>'+r[4]+'</b><span>Games</span></div><div><b>'+(r[3]==null?'&ndash;':Math.floor(r[3]))+'</b><span>Age</span></div><div><b>'+(r[5]==null?'&ndash;':Math.round(r[5])+'%')+'</b><span>Time on ground</span></div><div><b>'+(v(r,'DreamTeamPoints_Avg')==null?'&ndash;':v(r,'DreamTeamPoints_Avg').toFixed(1))+'</b><span>AFL Fantasy avg</span></div></div>'+
+  (r[4]<3?'<p class="warn" style="margin-top:14px">Only '+r[4]+' game'+(r[4]===1?'':'s')+' this season, so these percentiles are shaky.</p>':'')+
+  '<p class="hint" style="margin-top:14px">Percentiles vs '+grp+' with 3+ games ('+P.length+' players).</p>'+bars+
+  '<button class="wbtn" id="allB" style="margin-top:14px">'+(st.all?'Show key stats':'Show all '+ST.length+' stats')+'</button></div></div>'+
+  '<aside><div class="card" style="margin-top:0"><h2>Profile shape</h2><p class="hint">Percentiles on ten core stats.</p><div class="radar">'+radar+'</div></div>'+
+  '<div class="card"><h2>Most similar</h2><p class="hint">Closest '+F.COMP[st.c]+' '+st.y+' profiles, any position.</p><div class="sims">'+sims.map(function(s){var x=s[0];return '<a href="#" data-p="'+F.esc(x[0])+'" data-t="'+F.esc(x[1])+'"><span>'+F.esc(x[0])+'</span><small>'+F.esc(x[1])+(x[2]?' · '+x[2]:'')+' · '+Math.round(100-60*s[1]/maxd)+'% match</small></a>';}).join('')+'</div></div></aside></div>'+
+  '<section class="card"><h2>Career by season</h2><p class="hint">'+F.COMP[st.c]+' seasons from 2023. Per-game averages.</p><div class="tw" id="career"><p class="loading">Loading seasons&hellip;</p></div></section>';
+ career(r[0]);
+}
+function radarSvg(a){var n=a.length,cx=170,cy=165,R=118,pts=[],g='';
+ for(var k=1;k<=4;k++){var ring=[];for(var i=0;i<n;i++){var an=-Math.PI/2+2*Math.PI*i/n;ring.push((cx+R*k/4*Math.cos(an)).toFixed(1)+','+(cy+R*k/4*Math.sin(an)).toFixed(1));}g+='<polygon points="'+ring.join(' ')+'" fill="none" stroke="#e2e7e4"/>';}
+ a.forEach(function(s,i){var an=-Math.PI/2+2*Math.PI*i/n,p=s[1]==null?0:s[1];pts.push((cx+R*p/100*Math.cos(an)).toFixed(1)+','+(cy+R*p/100*Math.sin(an)).toFixed(1));
+  g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(an)).toFixed(1)+'" y2="'+(cy+R*Math.sin(an)).toFixed(1)+'" stroke="#eef1ef"/>';
+  var lx=cx+(R+22)*Math.cos(an),ly=cy+(R+22)*Math.sin(an);g+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+(Math.abs(Math.cos(an))<.3?'middle':Math.cos(an)>0?'start':'end')+'">'+s[0]+(s[1]==null?' –':'')+'</text>';});
+ g+='<polygon points="'+pts.join(' ')+'" fill="rgba(15,154,79,.22)" stroke="#0f9a4f" stroke-width="2"/>';
+ return '<svg viewBox="-40 0 420 330" role="img" aria-label="Profile shape: '+a.map(function(s){return s[0]+' '+(s[1]==null?'not recorded':s[1]);}).join(', ')+'">'+g+'</svg>';}
+function career(name){var c=st.c;F.seasons(c).then(function(ys){return Promise.all(ys.map(function(y){return F.season(c,y).then(function(d){return [y,d];});}));}).then(function(all){
+ if(c!==st.c||!$('career'))return;
+ var cols=[['Disposals','Disp'],['ContestedPossessions','CP'],['TotalClearances','Clr'],['Tackles','Tkl'],['Intercepts','Int'],['Marks','Mk'],['Goals_Avg','Gls'],['DreamTeamPoints_Avg','Fantasy']];
+ var rows=[];all.forEach(function(a){var y=a[0],d=a[1],ki={};d.stats.forEach(function(s,i){ki[s[0]]=i;});d.players.filter(function(r){return r[0]===name;}).forEach(function(r){rows.push([y,r,ki,d]);});});
+ rows.sort(function(a,b){return a[0]<b[0]?1:-1;});
+ $('career').innerHTML='<table><thead><tr><th class="l">Season</th><th class="l">Club</th><th>Gms</th>'+cols.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(x){var r=x[1],ki=x[2];return '<tr'+(x[0]===st.y?' class="hl"':'')+'><td class="l">'+x[0]+'</td><td class="l">'+F.esc(r[1])+'</td><td>'+r[4]+'</td>'+cols.map(function(c){var i=ki[c[0]],z=i==null?null:r[7][i];return '<td>'+(z==null?'<span class="na">&ndash;</span>':z.toFixed(c[0]==='Goals_Avg'?2:1))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length?'':'<p class="loading">No other seasons found.</p>');
+}).catch(function(){if($('career'))$('career').innerHTML='<p class="loading">Couldn\'t load other seasons.</p>';});}
+
+$('comp').onclick=function(e){var b=e.target.closest('button');if(!b||b.dataset.c===st.c)return;st.c=b.dataset.c;st.vs=st.c==='aflw'?'pos':'all';init();};
+$('yrs').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.y=b.dataset.y;load();};
+$('vs').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;st.vs=b.dataset.s;pressed('vs','s',st.vs);show();};
+$('out').onclick=function(e){var a=e.target.closest('a[data-p]');if(a){e.preventDefault();st.p=a.dataset.p;st.t=a.dataset.t;show();window.scrollTo({top:0,behavior:'smooth'});return;}if(e.target.id==='allB'){st.all=!st.all;show();}};
+var q=$('q'),sg=$('sugg'),hits=[];
+q.oninput=function(){var s=q.value.trim().toLowerCase();if(s.length<2||!D){sg.classList.remove('open');q.setAttribute('aria-expanded','false');return;}
+ hits=D.players.filter(function(r){return r[0].toLowerCase().indexOf(s)>=0;}).slice(0,12);
+ sg.innerHTML=hits.length?hits.map(function(r,i){return '<button role="option" data-i="'+i+'"><span>'+F.esc(r[0])+'</span><small>'+F.esc(r[1])+' · '+r[4]+' gms</small></button>';}).join(''):'<button disabled><span>No '+F.COMP[st.c]+' '+st.y+' players match</span></button>';
+ sg.classList.add('open');q.setAttribute('aria-expanded','true');};
+q.onkeydown=function(e){if(e.key==='ArrowDown'){var b=sg.querySelector('button');if(b){e.preventDefault();b.focus();}}if(e.key==='Enter'&&hits[0]){pick(hits[0]);}};
+sg.onkeydown=function(e){var b=document.activeElement;if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.nextElementSibling.focus();}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||q).focus();}if(e.key==='Escape'){sg.classList.remove('open');q.focus();}};
+sg.onclick=function(e){var b=e.target.closest('button[data-i]');if(b)pick(hits[+b.dataset.i]);};
+function pick(r){st.p=r[0];st.t=r[1];q.value='';sg.classList.remove('open');q.setAttribute('aria-expanded','false');show();}
+document.addEventListener('click',function(e){if(!e.target.closest('.sugg')&&e.target!==q)sg.classList.remove('open');});
+window.addEventListener('hashchange',function(){var n=F.hashState();if(n.p!==st.p||n.c!==st.c||n.y!==st.y){var cc=n.c==='vflw'?'vflw':'aflw',chg=cc!==st.c;st.c=cc;st.p=n.p||'';st.t=n.t||'';st.y=n.y||st.y;if(chg){st.vs=cc==='aflw'?'pos':'all';init();}else load();}});
+init();
+})();
+</script>
+</body>
+</html>
