@@ -26,12 +26,12 @@
   if (/\/$/.test(sub) || sub === '') sub += 'index.html';
   var bar = d.querySelector('.site-header .sh-bar');
   if (bar && !d.querySelector('.comp-switch')) {
-    var vflw = /c=vflw/.test(location.hash);
-    var toW = { 'index.html': 'index.html', 'players.html': 'players.html', 'vfl-players.html': 'players.html#c=vflw',
-      'afl-radar.html': 'players.html', 'vfl-radar.html': 'players.html#c=vflw', 'afl-war.html': 'war.html', 'vfl-war.html': 'war.html#c=vflw',
-      'club-lab.html': 'lab/index.html' };
-    var toM = { 'index.html': 'index.html', 'players.html': vflw ? 'vfl-players.html' : 'players.html', 'war.html': vflw ? 'vfl-war.html' : 'afl-war.html',
-      'lab/index.html': 'lab/index.html', 'training-lab/index.html': 'training-lab/index.html' };
+    var toW = { 'index.html': 'index.html', 'players.html': 'players.html', 'vfl-players.html': 'vflw-players.html',
+      'afl-radar.html': 'players.html', 'vfl-radar.html': 'vflw-players.html', 'afl-war.html': 'aflw-war.html', 'vfl-war.html': 'vflw-war.html',
+      'how-war-works.html': 'how-war-works.html', 'how-vfl-war-works.html': 'how-war-works.html', 'club-lab.html': 'lab/index.html' };
+    var toM = { 'index.html': 'index.html', 'players.html': 'players.html', 'vflw-players.html': 'vfl-players.html', 'aflw-war.html': 'afl-war.html',
+      'vflw-war.html': 'vfl-war.html', 'how-war-works.html': 'how-vfl-war-works.html', 'lab/index.html': 'lab/index.html',
+      'training-lab/index.html': 'training-lab/index.html' };
     var up = womens ? new Array(sub.split('/').length + 1).join('../') : '';
     var men = womens ? up + (toM[sub] || 'index.html') : null;
     var wom = womens ? null : 'women/' + (toW[page] || 'index.html');
@@ -41,10 +41,6 @@
       : '<a aria-current="true">Men’s</a><a href="' + wom + '">Women’s</a>');
     var brand = bar.querySelector('.brand');
     brand ? brand.insertAdjacentElement('afterend', sw) : bar.insertBefore(sw, bar.firstChild);
-    if (womens) window.addEventListener('hashchange', function () {
-      var v = /c=vflw/.test(location.hash), m = { 'players.html': v ? 'vfl-players.html' : 'players.html', 'war.html': v ? 'vfl-war.html' : 'afl-war.html' }[sub];
-      if (m) sw.querySelector('a[href]').setAttribute('href', up + m);
-    });
   }
   var file = page;
   var key = /players/.test(file) ? 'players'

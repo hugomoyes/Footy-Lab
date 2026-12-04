@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How women's WAR works · Footy Lab</title>
+<meta name="description" content="How Footy Lab rates every AFLW and VFLW player: the VFL WAR formula step by step, with a worked example, the checks and the data sources.">
+<style>
+:root{--bg:#f1f0ec;--surface:#ffffff;--card:#ffffff;--border:#e3e1db;--accent:#0f9a4f;--accent2:#2f63b8;--text:#141414;--muted:#6f6e69;--green:#0f9a4f;--red:#2f63b8;--gold:#ca8a04;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:"Inter",sans-serif;line-height:1.5;}
+.page{max-width:1100px;margin:0 auto;padding:32px 20px 80px;}
+header{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:28px;}
+.badge{display:inline-block;font-family:"Archivo Condensed",sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;margin-bottom:10px;text-transform:uppercase;}
+h1{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(36px,6vw,58px);letter-spacing:.02em;line-height:.9;margin-bottom:5px;}
+h1 span{color:var(--accent);}
+.meta{font-family:"Archivo Condensed",sans-serif;font-size:10px;letter-spacing:.06em;color:var(--muted);}
+.tabs{display:flex;gap:0;margin-bottom:26px;border-bottom:1px solid var(--border);}
+.tab{font-family:"Archivo Condensed",sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+.tab:hover:not(.on){color:var(--text);}
+.panel{display:none;}.panel.on{display:block;}
+.intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);padding:13px 16px;margin-bottom:20px;font-size:13px;line-height:1.6;}
+.intro.orange{border-left-color:var(--accent2);}
+.intro strong{color:var(--accent);}
+.intro.orange strong{color:var(--accent2);}
+.cat-block{margin-bottom:20px;}
+.cat-lbl{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;display:inline-block;margin-bottom:9px;}
+.cat-lbl.off{background:rgba(255,107,53,.1);color:#f2542d;border:1px solid rgba(255,107,53,.3);}
+.cat-lbl.trans{background:rgba(15,154,79,.07);color:#0f9a4f;border:1px solid rgba(15,154,79,.25);}
+.cat-lbl.def{background:rgba(61,220,132,.1);color:#0f9a4f;border:1px solid rgba(61,220,132,.3);}
+.cat-lbl.con{background:rgba(136,136,255,.1);color:#8888ff;border:1px solid rgba(136,136,255,.3);}
+.cat-lbl.neg{background:rgba(255,71,87,.1);color:#2f63b8;border:1px solid rgba(255,71,87,.3);}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;}
+.sr{background:var(--card);border:1px solid var(--border);padding:10px 13px;display:flex;align-items:flex-start;gap:11px;}
+.sn{flex:1;font-size:13px;}
+.sn small{display:block;font-family:"Archivo Condensed",sans-serif;font-size:9px;color:var(--muted);margin-top:1px;}
+.sw-val{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;white-space:nowrap;}
+.derived{font-family:"Archivo Condensed",sans-serif;font-size:7px;padding:1px 5px;border:1px solid rgba(15,154,79,.3);color:var(--accent);background:rgba(15,154,79,.05);margin-left:4px;vertical-align:middle;}
+.pipeline{background:var(--surface);border:1px solid var(--border);padding:14px 16px;margin-bottom:20px;}
+.pipe-ttl{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.steps{display:flex;flex-wrap:wrap;gap:0;align-items:center;}
+.step{background:var(--card);border:1px solid var(--border);padding:7px 11px;font-family:"Archivo Condensed",sans-serif;font-size:10px;flex:1;min-width:120px;text-align:center;}
+.step span{display:block;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.arr{color:var(--muted);padding:0 3px;font-size:14px;}
+.ctrl{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.sw{flex:1;min-width:160px;position:relative;}
+.sw input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:"Archivo Condensed",sans-serif;font-size:12px;padding:8px 10px 8px 28px;outline:none;}
+.sw input:focus{border-color:var(--accent);}
+.si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;}
+.fbt{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:8px 11px;cursor:pointer;color:var(--muted);border:1px solid var(--border);background:var(--surface);transition:all .18s;white-space:nowrap;}
+.fbt.on{color:var(--accent);border-color:var(--accent);background:rgba(15,154,79,.04);}
+.fbt:hover:not(.on){color:var(--text);}
+.ct{width:100%;border-collapse:collapse;font-size:13px;}
+.ct th{font-family:"Archivo Condensed",sans-serif;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+.ct td{padding:8px 10px;border-bottom:1px solid rgba(30,30,46,.6);vertical-align:middle;}
+.ct tr:hover td{background:rgba(15,154,79,.02);}
+.nm{font-weight:500;}
+.tp{font-family:"Archivo Condensed",sans-serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.wvv{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;line-height:1;}
+.rkb{font-family:"Archivo Condensed",sans-serif;font-size:10px;color:var(--muted);}
+.db{font-family:"Archivo Condensed",sans-serif;font-size:10px;padding:2px 6px;white-space:nowrap;}
+.dup{background:rgba(61,220,132,.1);color:#0f9a4f;border:1px solid rgba(61,220,132,.3);}
+.ddn{background:rgba(255,71,87,.1);color:#2f63b8;border:1px solid rgba(255,71,87,.3);}
+.deq{background:rgba(124,122,116,.1);color:var(--muted);border:1px solid rgba(124,122,116,.3);}
+.spkb{height:3px;background:var(--border);width:54px;margin-top:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:5px;}
+.spkf{height:100%;}
+/* ── The 25: compact row design ── */
+.t25grid{display:flex;flex-direction:column;gap:0;}
+.t25row{display:grid;grid-template-columns:44px 44px 48px 1fr 56px 52px 52px 52px 52px;align-items:center;gap:0;background:var(--card);border:1px solid var(--border);border-top:none;border-left:3px solid transparent;padding:8px 12px;transition:background .15s;}
+.t25row:first-child{border-top:1px solid var(--border);}
+.t25row:hover{background:rgba(15,154,79,.02);}
+.t25row.warhigh{border-left-color:var(--green);}
+.t25row.warlow{border-left-color:var(--red);}
+.t25row.agree{border-left-color:rgba(124,122,116,.3);}
+.t25col-rank{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:18px;line-height:1;text-align:center;padding-right:4px;}
+.t25col-war{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;line-height:1;text-align:center;color:var(--accent);padding-right:4px;}
+.t25col-diff{font-family:"Archivo Condensed",sans-serif;font-size:10px;text-align:center;padding-right:6px;}
+.t25col-name{padding-right:8px;}
+.t25col-name .nm{font-weight:500;font-size:13px;line-height:1.2;}
+.t25col-name .tp{font-family:"Archivo Condensed",sans-serif;font-size:8px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.t25stat{text-align:right;padding:0 3px;}
+.t25stat .sv{font-family:"Archivo Condensed",sans-serif;font-size:11px;color:var(--text);display:block;}
+.t25stat .sl{font-family:"Archivo Condensed",sans-serif;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-top:1px;}
+.t25hdr{display:grid;grid-template-columns:44px 44px 48px 1fr 56px 52px 52px 52px 52px;background:var(--bg);border:1px solid var(--border);padding:5px 12px;gap:0;}
+.t25hdr span{font-family:"Archivo Condensed",sans-serif;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;}
+.t25hdr span:nth-child(-n+3){text-align:center;}
+.t25hdr span:nth-child(4){text-align:left;}
+.t25rnk{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;text-align:center;}
+.t25lbl{font-family:"Archivo Condensed",sans-serif;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;}
+.t25card{background:var(--card);border:1px solid var(--border);border-left:4px solid transparent;padding:14px 18px;display:flex;align-items:center;gap:16px;border-radius:4px;}
+.t25card.agree{border-left-color:rgba(124,122,116,.4);}
+.t25card.warhigh{border-left-color:var(--green);}
+.t25card.warlow{border-left-color:var(--red);}
+.rrrow{background:var(--card);border:1px solid var(--border);border-left:4px solid transparent;padding:11px 14px;display:grid;grid-template-columns:50px 1fr 60px 80px;align-items:center;gap:10px;margin-bottom:5px;}
+.rrrow.up{border-left-color:var(--green);}.rrrow.dn{border-left-color:var(--red);}.rrrow.same{border-left-color:rgba(124,122,116,.4);}
+.formula{background:#141414;color:#f1f0ec;font-family:"Archivo Condensed",sans-serif;font-weight:600;font-size:20px;letter-spacing:.02em;padding:16px 20px;margin-bottom:22px;text-align:center}
+.formula sub{font-size:12px}
+.hw{background:var(--surface);border:1px solid var(--border);padding:18px 20px;margin-bottom:12px}
+.hw h3{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;letter-spacing:.02em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.hw h3 span{font-family:"Archivo Condensed",sans-serif;font-size:12px;background:var(--accent);color:#ffffff;padding:2px 8px;letter-spacing:.04em}
+.hw p{font-size:15px;line-height:1.6;margin-bottom:10px;color:#2a2a28}
+.hw p.fm{font-family:"Archivo Condensed",sans-serif;font-size:15px;font-weight:600;background:var(--bg);border:1px solid var(--border);padding:9px 12px;margin:10px 0 0}
+.hw p.sm{font-size:13px;color:var(--muted);margin:10px 0 0}
+.hw .stat-grid{margin:6px 0 4px}
+.hw .sn{font-size:15px;font-weight:600}.hw .sn small{font-family:"Inter",sans-serif;font-size:13px;font-weight:400;line-height:1.45;margin-top:3px}
+.pdot{display:inline-block;width:9px;height:9px;margin-right:7px}
+.hw.ex{border-left:3px solid var(--accent)}
+.wx{width:100%;border-collapse:collapse;font-size:15px}
+.wx td{padding:7px 4px;border-bottom:1px solid var(--border)}
+.wx td:last-child{text-align:right;font-family:"Archivo Condensed",sans-serif;font-weight:600;font-size:17px}
+.wx tr.tot td{border-bottom:none;font-weight:700;color:var(--accent)}
+.wx tr.tot td:last-child{font-family:"Archivo",sans-serif;font-size:26px}
+</style>
+<style id="dm-reskin">
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#0f9a4f;
+--dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
+body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
+.dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
+.dm-wrap{max-width:1120px;margin:0 auto;padding-inline:20px;height:54px;display:flex;align-items:center;justify-content:space-between}
+.dm-links{display:flex;gap:22px;align-items:center;font-family:var(--dm-cond);font-weight:600;font-size:15px}
+.dm-links a{color:var(--dm-muted);text-decoration:none}.dm-links a:hover{color:var(--dm-ink)}
+.dm-links .dm-cta{background:var(--dm-grass);color:#ffffff;padding:6px 14px;border-radius:4px}
+.dm-links .dm-cta:hover{color:#ffffff}
+h1,h2,h3{text-wrap:balance}
+.badge{border:none!important;background:none!important;padding:0!important;font-family:var(--dm-cond)!important;font-weight:600;font-size:14px!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--dm-grass)!important}
+@media(max-width:560px){.dm-wrap{height:auto;flex-wrap:wrap;padding-block:8px;row-gap:6px}.dm-links{width:100%;gap:13px;font-size:14px;white-space:nowrap;flex-wrap:wrap;row-gap:6px}.dm-links .dm-cta{margin-left:auto}}
+</style>
+<style id="dam-war-skin">
+.page{max-width:1100px}
+h1{font-size:clamp(40px,7vw,68px)}
+.meta{font-size:11px}
+.tab{font-size:11px;font-weight:600}
+.intro{background:#ffffff;font-size:14px;line-height:1.55;padding:13px 16px;color:#3d3d3a}
+.intro strong{color:var(--accent)}
+.pipeline{padding:16px 18px}
+.pipe-ttl{font-size:11px;font-weight:600;letter-spacing:.12em}
+.step{font-size:13px;font-weight:600;padding:10px 10px;line-height:1.2}
+.step span{font-size:10px;font-weight:600;color:var(--accent);margin-bottom:3px}
+.arr{font-size:15px;align-self:center}
+.steps{align-items:stretch}
+.step{display:flex;flex-direction:column;justify-content:center}
+.ctrl .fbt{font-size:10.5px;font-weight:600;padding:9px 12px}
+.t25hdr,.t25row{grid-template-columns:56px 56px 56px 1fr 64px 60px 60px 60px 60px}
+.t25hdr{padding:7px 16px}
+.t25hdr span{font-size:8.5px;font-weight:600;letter-spacing:.1em}
+.t25row{padding:10px 16px;border-left:3px solid var(--border)}
+.t25row:hover{border-color:var(--accent);background:#ffffff}
+.t25col-rank{font-size:22px}
+.t25col-war{font-size:18px}
+.t25col-diff{font-size:12px;font-weight:600}
+.t25col-name .nm{font-family:"Archivo Condensed",sans-serif;font-weight:700;font-size:17px;line-height:1.1}
+.t25col-name .tp{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:3px}
+.t25col-name .tp i{display:inline-block;width:8px;height:8px;flex-shrink:0}
+.t25stat .sv{font-size:14px;font-weight:600}
+.t25stat .sl{font-size:8.5px;font-weight:600;letter-spacing:.1em}
+@media(max-width:700px){.t25hdr,.t25row{grid-template-columns:40px 40px 44px 1fr 56px}.t25hdr span:nth-child(n+6),.t25row .t25stat:nth-child(n+6){display:none}.steps{flex-direction:column;align-items:stretch}.arr{display:none}.step{margin-bottom:4px}}
+</style>
+<!-- link previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Footy Lab">
+<meta property="og:title" content="How women's WAR works · Footy Lab">
+<meta property="og:description" content="How Footy Lab rates every AFLW and VFLW player: the VFL WAR formula step by step, with a worked example, the checks and the data sources.">
+<meta property="og:url" content="https://hugsmoyes.github.io/footy-lab/women/how-war-works.html">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@HugoMoyesAFL">
+<meta name="twitter:title" content="How women's WAR works · Footy Lab">
+<meta name="twitter:description" content="How Footy Lab rates every AFLW and VFLW player: the VFL WAR formula step by step, with a worked example, the checks and the data sources.">
+<link rel="canonical" href="https://hugsmoyes.github.io/footy-lab/women/how-war-works.html">
+<!-- /link previews -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/dam.css">
+</head>
+<body class="dam p-method">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab Women's, home"><img class="mark" src="../assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools">Tools</a><a href="players.html">Players</a><a href="how-war-works.html" aria-current="page">Method</a><a href="../about.html">About</a><a href="index.html#labs">Labs</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
+
+<div class="page" id="main">
+<header class="dam-hero"><span class="dam-pin">Method · WAR</span>
+  <div class="badge">AFLW and VFLW · 2025 and 2026 · Finals included</div>
+  <h1>How women's <span>WAR</span> works</h1>
+  <div class="meta">The VFL WAR formula, applied to the AFLW and VFLW · Step by step · Data and sources</div>
+</header>
+<div id="pstats" class="panel on">
+  <div class="intro"><strong>AFLW WAR</strong> and <strong>VFLW WAR</strong> are how many extra wins a player adds compared with a fringe player in her position. <strong>1.0 WAR is about one extra win.</strong> They use the <a href="../how-vfl-war-works.html" style="color:var(--accent);font-weight:600">Footy Lab VFL WAR</a> formula as it is: the same stat weights, the same steps. The parts that describe a league (its average, its replacement level, how many points a win is worth) are worked out from the AFLW and the VFLW themselves, the same way the VFL model works them out from the VFL. Each competition is rated on its own, so an AFLW number and a VFLW number aren't on the same scale.</div>
+
+  <div class="pipeline">
+    <div class="pipe-ttl">The six steps</div>
+    <div class="steps">
+      <div class="step"><span>1</span>Estimated value per game</div><div class="arr">→</div>
+      <div class="step"><span>2</span>Minus the league average</div><div class="arr">→</div>
+      <div class="step"><span>3</span>Plus team adjustment</div><div class="arr">→</div>
+      <div class="step"><span>4</span>Minus replacement level</div><div class="arr">→</div>
+      <div class="step"><span>5</span>× games played</div><div class="arr">→</div>
+      <div class="step"><span>6</span>÷ points per win</div>
+    </div>
+  </div>
+
+  <div class="formula">WAR = (V + T &minus; R<sub>pos</sub>) &times; Games &divide; K &nbsp;·&nbsp; AFLW K = 85.3 &nbsp;·&nbsp; VFLW K = 82.9</div>
+
+  <div class="hw">
+    <h3><span>1</span>Estimated value per game</h3>
+    <p>Champion Data's equity numbers aren't published for the AFLW or the VFLW, so each player's equity is estimated from her stats with the same weights as VFL WAR. Those weights were learned on AFL players, so they say what a stat is worth in the men's game. The women's competitions sit at their own level on this scale (their averages are a little higher than the VFL's), and that's taken out by the league average in step 2, so it doesn't change anyone's WAR.</p>
+    <p>What each stat is worth, in points of equity per game:</p>
+    <div class="stat-grid"><div class="sr"><div class="sn">Goals</div><div class="sw-val" style="color:#0f9a4f">+2.12</div></div><div class="sr"><div class="sn">Intercepts</div><div class="sw-val" style="color:#0f9a4f">+0.97</div></div><div class="sr"><div class="sn">Disposal efficiency (per disposal above 72%)</div><div class="sw-val" style="color:#0f9a4f">+0.70</div></div><div class="sr"><div class="sn">Contested marks</div><div class="sw-val" style="color:#0f9a4f">+0.68</div></div><div class="sr"><div class="sn">Inside 50s</div><div class="sw-val" style="color:#0f9a4f">+0.61</div></div><div class="sr"><div class="sn">Clearances</div><div class="sw-val" style="color:#0f9a4f">+0.59</div></div><div class="sr"><div class="sn">Score involvements</div><div class="sw-val" style="color:#0f9a4f">+0.54</div></div><div class="sr"><div class="sn">Tackles inside 50</div><div class="sw-val" style="color:#0f9a4f">+0.44</div></div><div class="sr"><div class="sn">Contested possessions</div><div class="sw-val" style="color:#0f9a4f">+0.31</div></div><div class="sr"><div class="sn">Frees against</div><div class="sw-val" style="color:#2f63b8">&minus;0.67</div></div><div class="sr"><div class="sn">Behinds</div><div class="sw-val" style="color:#2f63b8">&minus;1.13</div></div></div>
+    <p>Tackles are added on top at a quarter of a point each.</p>
+    <p class="fm">Value per game = estimated equity + 0.25 &times; tackles</p>
+    <p class="sm">The season files have per-game averages for every stat above in both competitions. A blank disposal efficiency counts as neither good nor bad.</p>
+  </div>
+
+  <div class="hw">
+    <h3><span>2</span>Minus the league average</h3>
+    <p>Take away the competition's average for that season, weighted by games. In 2026 that was <strong>7.84 points per game in the AFLW</strong> and <strong>6.63 in the VFLW</strong> (the VFL's is 6.22). What's left is <strong>V</strong>: points above an average player in that competition.</p>
+  </div>
+
+  <div class="hw">
+    <h3><span>3</span>Team adjustment</h3>
+    <p>Each club gets an adjustment so its players add up to its actual points margin for the season, shared out by games played. That's <strong>T</strong>. Margins come from every 2025 and 2026 result in the AFL match centre feed. Unlike the men's models, finals are included, because the women's season files count finals games.</p>
+  </div>
+
+  <div class="hw">
+    <h3><span>4</span>Minus replacement level</h3>
+    <p>Replacement level is the player any club can call on: players outside their club's top 20 for games played, pooled across 2025 and 2026, the same cut-off as VFL WAR. In the VFLW, players who also played AFLW that season are left out of this group, as AFL-listed players are in the VFL. Where a position has only a few fringe players, its level is pulled towards the overall fringe level (-2.60 AFLW, -1.95 VFLW) so one or two players can't set it.</p>
+    <p style="margin-top:12px"><strong>AFLW</strong></p><div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder<small>VFL: -1.15 · fringe pool 53</small></div><div class="sw-val" style="color:#141414">-1.37</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>VFL: -1.84 · fringe pool 75</small></div><div class="sw-val" style="color:#141414">-2.48</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward<small>VFL: -1.72 · fringe pool 17</small></div><div class="sw-val" style="color:#141414">-2.50</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender<small>VFL: -1.39 · fringe pool 23</small></div><div class="sw-val" style="color:#141414">-2.58</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>VFL: -0.47 · fringe pool 22</small></div><div class="sw-val" style="color:#141414">-2.83</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>VFL: -2.13 · fringe pool 18</small></div><div class="sw-val" style="color:#141414">-3.16</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>VFL: -2.72 · fringe pool 97</small></div><div class="sw-val" style="color:#141414">-3.23</div></div></div>
+    <p style="margin-top:12px"><strong>VFLW</strong></p><div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender<small>VFL: -1.39 · fringe pool 12</small></div><div class="sw-val" style="color:#141414">-1.10</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>VFL: -1.84 · fringe pool 80</small></div><div class="sw-val" style="color:#141414">-1.67</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>VFL: -0.47 · fringe pool 21</small></div><div class="sw-val" style="color:#141414">-1.71</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder<small>VFL: -1.15 · fringe pool 102</small></div><div class="sw-val" style="color:#141414">-1.92</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>VFL: -2.13 · fringe pool 19</small></div><div class="sw-val" style="color:#141414">-2.18</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>VFL: -2.72 · fringe pool 107</small></div><div class="sw-val" style="color:#141414">-2.44</div></div></div>
+    <p class="sm">Points per game compared with an average player in that competition. AFLW positions are listed by Champion Data. VFLW positions aren't published, so each player's position is estimated from her stats and her line-up spot, using a model trained on AFLW players' listed positions. The VFLW has no mid-forward group as a result.</p>
+  </div>
+
+  <div class="hw">
+    <h3><span>5 + 6</span>Accumulate, then convert to wins</h3>
+    <p>Multiply points above replacement per game by games played, then divide by the points of margin it takes to add one win across a season: <strong>85.3</strong> in the AFLW and <strong>82.9</strong> in the VFLW, from fitting every club's season margin against its wins in 2025 and 2026. The VFL figure is 100.5. Lower scoring means fewer points buy a win.</p>
+  </div>
+
+  <div class="hw ex">
+    <h3>Worked example: Georgie Prespakis, AFLW 2026</h3>
+    <table class="wx">
+      <tr><td>AFLW games (Geelong)</td><td>14</td></tr>
+      <tr><td>Estimated equity per game (30.2 disposals, 8.1 clearances, 4.4 inside 50s, 5.4 intercepts)</td><td>20.26</td></tr>
+      <tr><td>Tackles per game (5.3 &times; 0.25)</td><td>+1.32</td></tr>
+      <tr><td>Value per game</td><td>21.58</td></tr>
+      <tr><td>Minus AFLW average (7.84) = V</td><td>13.74</td></tr>
+      <tr><td>Plus team adjustment T (Geelong)</td><td>&minus;0.53</td></tr>
+      <tr><td>Minus replacement level for a midfielder (&minus;1.37)</td><td>14.57</td></tr>
+      <tr><td>&times; 14 games = points above replacement</td><td>204.0</td></tr>
+      <tr class="tot"><td>&divide; 85.3 = AFLW WAR</td><td>+2.39</td></tr>
+    </table>
+  </div>
+
+  <div class="hw">
+    <h3>What the numbers mean</h3>
+    <p>The AFLW adds up to about 135 to 139 WAR a season and the VFLW about 90 to 95. In 2026 the AFLW leader was Georgie Prespakis on 2.39, with 35 players on 1.0 or more. The VFLW leader was Ava Seton on 2.04, with 16 on 1.0 or more.</p>
+  </div>
+
+  <div class="hw">
+    <h3>Does it work?</h3>
+    <div class="stat-grid">
+      <div class="sr"><div class="sn">AFLW club WAR vs wins<small>Correlation between a club's total WAR and its actual wins, 2025 / 2026. VFL WAR: 0.93.</small></div><div class="sw-val" style="color:#0f9a4f">0.94 / 0.97</div></div>
+      <div class="sr"><div class="sn">VFLW club WAR vs wins<small>2025 / 2026</small></div><div class="sw-val" style="color:#0f9a4f">0.97 / 0.96</div></div>
+      <div class="sr"><div class="sn">AFLW year-to-year<small>WAR per game, 2025 to 2026, 5+ games both years (336 players). VFL WAR: 0.62.</small></div><div class="sw-val" style="color:#0f9a4f">0.73</div></div>
+      <div class="sr"><div class="sn">VFLW year-to-year<small>180 players</small></div><div class="sw-val" style="color:#0f9a4f">0.66</div></div>
+    </div>
+    <p class="sm">Club WAR against wins mostly shows the sums add up (the team adjustment makes sure of that). Year-to-year is the better test: it's how much of a player's number carries from one season to the next.</p>
+  </div>
+
+  <div class="hw">
+    <h3>Limits</h3>
+    <p><strong>Men's weights.</strong> The stat weights were learned from AFL equity. If a stat is worth more or less in the women's game, WAR can't see it. The checks above suggest the ranking holds up, but it's the biggest assumption here.</p>
+    <p><strong>Two seasons.</strong> Replacement levels and points per win come from 2025 and 2026 only, so they'll move as seasons are added.</p>
+    <p><strong>VFLW positions are estimated</strong>, and the VFLW has no time on ground. A player the model labels wrongly is measured against the wrong replacement level.</p>
+    <p>The same blind spots as the men's WAR apply too: key defenders compress at the top end, and taggers grade badly because their job is to shrink an opponent's numbers.</p>
+  </div>
+
+  <div class="hw" id="sources">
+    <h3>Data and sources</h3>
+    <p><strong>Season stats</strong> (per-game averages, ages, AFLW positions): supplied data-provider season files. The underlying statistics are recorded by Champion Data for the AFL.</p>
+    <p><strong>Results and match-by-match stats</strong> (club margins for WAR, and everything in the Club Lab and Training Lab): the AFL match centre feed, pulled with the fitzRoy R package (James Day and contributors, MIT licence).</p>
+    <p class="sm">Footy Lab is independent and isn't affiliated with or endorsed by the AFL, AFLW, VFL, VFLW or Champion Data. Only derived numbers are published. A blank stat is shown as a dash, never a zero. The VFLW match feed leaves several stats blank (time on ground, metres gained, turnovers, clangers, one percenters, marks inside 50, goal assists), so the Club Lab leaves them out for VFLW rather than showing zeros. Women's data is kept separate from the men's and never scaled from it.</p>
+  </div>
+</div>
+</div>
+
+<footer class="site-footer"><div class="sf-sheet"><div class="sf-top"><div class="sf-brand"><a class="brand" href="index.html" aria-label="Footy Lab Women's, home"><img class="mark" src="../assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><p class="sf-tag">Free footy analytics. <span class="acc">Check the numbers.</span></p><p class="sf-note">Independent analytics. Not affiliated with the AFL, AFLW or VFLW. Stats: Champion Data / AFL, and the AFL match centre via fitzRoy.</p></div><div class="sf-col"><h2>Explore</h2><a href="index.html#tools">Tools</a><a href="players.html">Player profiles</a><a href="aflw-war.html">WAR rankings</a><a href="lab/index.html">Club Lab</a><a href="how-war-works.html">Method</a></div><div class="sf-col"><h2>Contact</h2><a href="../about.html">About</a><a href="mailto:footylabafl@gmail.com">footylabafl@gmail.com</a><a href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">X @HugoMoyesAFL</a><a href="https://au.linkedin.com/in/hugo-moyes" target="_blank" rel="noopener">LinkedIn</a></div><img class="sf-badge" src="../assets/brand/fl-badge.svg" width="128" height="128" alt=""></div><div class="sf-word" aria-hidden="true">Footy Lab</div><div class="sf-base"><span>&copy; 2026 Footy Lab</span><span>Free AFLW and VFLW analytics</span></div></div></footer>
+<script src="../assets/dam.js" defer></script>
+</body>
+</html>

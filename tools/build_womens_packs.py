@@ -7,7 +7,7 @@ Reads:
 Writes into REPO:
   women/lab/data/aflw-2026-pack.js, vflw-2026-pack.js   same schema as lab/data/vfl-2026-pack.js
   women/lab/data/war-2026.js                            window.LAB_WAR for the women's Lab
-  data/aflw/war.json, data/vflw/war.json                women's WAR page and profiles
+  data/aflw/war.json, data/vflw/war.json                WAR by season (used by the Training Lab builder)
 
 Usage: python3 tools/build_womens_packs.py RAW SEAS WAR REPO
 Notes:
@@ -142,7 +142,6 @@ def build(comp):
 
     # ---- WAR (2026) ----
     war = pd.read_csv(f'{WAROUT}{comp}_war.csv'); war = war[war.season == YEAR].copy()
-    war['team'] = war.team.map(disp)
     war['rank'] = war.WAR.rank(ascending=False, method='first').astype(int)
 
     players, lists, unmatched = {}, [], []
@@ -214,15 +213,15 @@ def build(comp):
     os.makedirs(f'{REPO}women/lab/data', exist_ok=True)
     open(f'{REPO}women/lab/data/{comp}-{YEAR}-pack.js', 'w').write(js)
 
-    # WAR for the Lab, keyed like the pack
-    pid_key = {}
-    for (pid, team), k in keys.items():
-        pid_key[(pid, team)] = k
+    # WAR for the Lab, keyed like the pack (WAR comes from the season files, so join on name and club)
+    by = {}
+    for k in players:
+        n, t = k.split('|'); by.setdefault((norm(re.sub(r' \(\d\)$', '', n)), t), []).append(k)
     lab_war = {}
     for r in war.itertuples():
-        k = pid_key.get((r.pid, r.team))
-        if k:
-            lab_war[k] = [round(r.WAR, 2), int(r.games), int(r.rank)]
+        ks = by.get((norm(r.name), r.team), [])
+        if len(ks) == 1:
+            lab_war[ks[0]] = [round(r.WAR, 2), int(r.games), int(r.rank)]
     print(f'{C}: {len(matches)} matches, {len(d)} player games, {len(players)} players; '
           f'season file unmatched {len(unmatched)}: {unmatched[:8]}; WAR joined {len(lab_war)}/{len(war)}; pack {len(js) // 1024} KB')
     return {'of': int(len(war)), 'p': lab_war}
@@ -236,7 +235,7 @@ def site_war(comp):
     out = {'competition': comp.upper(), 'built': TODAY, 'diagnostics': diag, 'cols': ['pid', 'name', 'team', 'teams', 'pos', 'games', 'tog', 'V', 'T', 'Rpos', 'WAR', 'WARpg'], 'seasons': {}}
     for y, g in war.groupby('season'):
         g = g.sort_values('WAR', ascending=False)
-        out['seasons'][str(y)] = [[r.pid, r.name, disp(r.team), disp(r.teams), r.pos, int(r.games), None if pd.isna(r.tog) else round(r.tog, 1),
+        out['seasons'][str(y)] = [[r.pid if isinstance(r.pid, str) else '', r.name, disp(r.team), disp(r.teams), r.pos, int(r.games), None if pd.isna(r.tog) else round(r.tog, 1),
                                   round(r.V, 3), round(r.Tadj, 3), round(r.Rpos, 3), round(r.WAR, 3), round(r.WARpg, 4)] for r in g.itertuples()]
     out['records'] = {}
     for y in sorted(out['seasons']):
@@ -251,11 +250,6 @@ def site_war(comp):
     os.makedirs(f'{REPO}data/{comp}', exist_ok=True)
     body = json.dumps(out, separators=(',', ':'))
     open(f'{REPO}data/{comp}/war.json', 'w').write(body)
-    ix_path = f'{REPO}data/womens-index.json'
-    ix = json.load(open(ix_path)) if os.path.exists(ix_path) else {'comps': {}}
-    ix.setdefault('war', {})[comp] = {'file': f'data/{comp}/war.json', 'v': hashlib.md5(body.encode()).hexdigest()[:8],
-                                      'seasons': sorted(out['seasons'])}
-    open(ix_path, 'w').write(json.dumps(ix, separators=(',', ':')))
 
 
 if __name__ == '__main__':

@@ -11,22 +11,19 @@ Separate from the men's pages and data. Pages live in `women/`, data in `data/af
 `assets/fl-womens.js` and `assets/fl-womens.css`. Men's pages only get the Men's / Women's switch
 (injected by `assets/dam.js`, links only, no women's data).
 
-Rebuild the data from the provider season files (kept outside the repo):
+Pages are built from the men's pages so both sides look the same: `women/index.html`, `aflw-war.html`,
+`vflw-war.html`, `players.html` (AFLW profiles), `vflw-players.html`, `how-war-works.html`, plus the two Labs
+(`women/lab/`, `women/training-lab/`, copies of the men's Labs with their own storage keys `footylab.w.*`).
 
-    python3 tools/build_womens_data.py ~/Desktop/Footy\ Lab/womens-data
+WAR uses the Footy Lab VFL WAR formula unchanged; league average, replacement levels and points per win are
+worked out from each women's competition. Match data comes from fitzRoy
+(`~/Desktop/Footy Lab/womens-data/pull_womens.R`, run in R). Rebuild order:
 
-Blank provider cells stay blank (null), never zero.
-
-Pages: `women/index.html` (home and sources), `women/war.html`, `women/players.html` (profiles, with WAR),
-`women/lab/` (Club Lab) and `women/training-lab/` (Training Lab). The two Labs are copies of the men's Labs
-with their own browser storage keys (`footylab.w.*`), so saved work never mixes with the men's.
-
-Match-level data comes from fitzRoy (`~/Desktop/Footy Lab/womens-data/pull_womens.R`, run in R). Then:
-
-    python3 tools/womens_war.py RAW_FITZROY SEASON_FILES WAR_OUT      # fit WAR (AFLW and VFLW separately)
-    python3 tools/build_womens_packs.py RAW_FITZROY SEASON_FILES WAR_OUT .   # Lab packs, Lab WAR, data/*/war.json
-    python3 tools/build_womens_tl_data.py                              # Training Lab data from the packs
-    python3 tools/womens_chrome.py                                     # shared women's header and footer
+    python3 tools/womens_vflwar.py RAW_FITZROY SEASON_FILES POS_FOLDER WAR_OUT
+    python3 tools/build_womens_packs.py RAW_FITZROY SEASON_FILES WAR_OUT .
+    python3 tools/build_womens_tl_data.py
+    python3 tools/build_womens_pages.py SEASON_FILES WAR_OUT
+    python3 tools/womens_chrome.py
 
 Source credit (on every women's page): Champion Data / AFL via supplied provider season files, and the
 AFL match centre feed via the fitzRoy R package.
