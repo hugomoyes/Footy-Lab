@@ -95,6 +95,29 @@ def home_and_away(d, comp, y):
     return d[d.Matches > 0]
 
 
+def split_clubs(d, comp, y):
+    """A player who played for two clubs comes as one 'Multiple' row in the season files. Split her into one row per
+    club from her home and away games in the match feed, so each club's adjustment and team WAR get her games there."""
+    multi = d[d.Team == 'Multiple clubs']
+    if multi.empty: return d
+    g, r = W.load_matches(comp, y)
+    g = g[g.match.isin(set(r[~r['round'].str.contains('Final')].match))].copy()
+    g['team'] = g.team.map(lambda t: DISPLAY.get(t, t))
+    add = []
+    for i, p in multi.iterrows():
+        mine = g[g.name.map(nk) == nk(p.Player)]
+        if mine.team.nunique() < 2: continue
+        for t, x in mine.groupby('team'):
+            row = p.copy(); n = x.match.nunique()
+            row['Team'] = t; row['Matches'] = n
+            for col, src in FEED.items(): row[col] = x[src].sum() / n
+            row['DisposalEfficiency'] = x.EffDisposals.sum() / x.Disposals.sum() * 100 if x.Disposals.sum() else np.nan
+            add.append(row)
+        d = d.drop(index=i)
+        print(f'  {comp} {y}: {p.Player} split across ' + ', '.join(f'{t} ({x.match.nunique()})' for t, x in mine.groupby('team')))
+    return pd.concat([d, pd.DataFrame(add)], ignore_index=True) if add else d
+
+
 def run(comp):
     seasons, recs = [], {}
     other = 'aflw' if comp == 'vflw' else 'vflw'
@@ -103,6 +126,7 @@ def run(comp):
         d = pd.read_csv(f'{SEAS}{comp}-player-stats-{y}.csv')
         d['Team'] = d.Team.replace(RENAME).replace({'Multiple': 'Multiple clubs'})
         d = home_and_away(d, comp, y)
+        d = split_clubs(d, comp, y)
         num = ['Goals_Avg', 'Intercepts', 'Disposals', 'DisposalEfficiency', 'ContestedMarks', 'Inside50s', 'TotalClearances',
                'ScoreInvolvements', 'TacklesInside50', 'ContestedPossessions', 'FreesAgainst', 'Behinds', 'Tackles']
         x = d[num].copy(); x['DisposalEfficiency'] = x.DisposalEfficiency.fillna(72); x = x.fillna(0)   # blank DE: no credit either way

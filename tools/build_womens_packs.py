@@ -51,9 +51,9 @@ FINAL_RD = {'Qualifying & Elimination Finals': 'QF/EF', 'Elimination Finals': 'E
             'Preliminary Finals': 'PF', 'Grand Final': 'GF'}
 SOURCE = {
     'aflw': 'AFLW 2026 season. Match results and per-game player stats: AFL match centre feed via the fitzRoy R package. '
-            'Player season averages, ages and positions: Champion Data / AFL season files. WAR: Footy Lab women\'s WAR.',
+            'Player season averages, ages and positions: Champion Data / AFL season files. Heights and some quarter scores: footyinfo.com. WAR: Footy Lab women\'s WAR.',
     'vflw': 'VFLW 2026 season. Match results and per-game player stats: AFL match centre feed via the fitzRoy R package. '
-            'Player season averages and ages: Champion Data / AFL season files. WAR: Footy Lab women\'s WAR.',
+            'Player season averages and ages: Champion Data / AFL season files. Heights: footyinfo.com. WAR: Footy Lab women\'s WAR.',
 }
 
 
@@ -109,8 +109,25 @@ def build(comp):
     # AFLW week one of the finals mixes qualifying and elimination finals: top four = QF
     res['rd'] = [('QF' if max(pos[h], pos[a]) <= 4 else 'EF') if rd == 'QF/EF' else rd for rd, h, a in zip(res.rd, res.home, res.away)]
     mi = {m: i for i, m in enumerate(res.match)}
-    matches = [[m.match, m.rd, bool(m.final), m.date, m.venue, m.home, m.away, [None, None, None, f'{m.hg}.{m.hb}'],
-                [None, None, None, f'{m.ag}.{m.ab}'], int(m.hs), int(m.aw)] for m in res.itertuples()]
+    # quarter scores typed in from match reports (tools/data/womens_quarters.csv); the feed only has final scores
+    QF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'womens_quarters.csv')
+    qs = {}
+    if os.path.exists(QF):
+        for q in pd.read_csv(QF, dtype=str).itertuples():
+            if q.comp == comp and q.season == str(YEAR): qs[(q.date, q.home, q.away)] = (q.home_q.split(), q.away_q.split())
+    def quarters(m):
+        h, a = [None, None, None, f'{m.hg}.{m.hb}'], [None, None, None, f'{m.ag}.{m.ab}']
+        x = qs.get((str(m.date)[:10], m.home, m.away))
+        if not x: return h, a
+        pts = lambda s: 6 * int(s.split('.')[0]) + int(s.split('.')[1])
+        hq, aq = x[0] + [h[3]], x[1] + [a[3]]
+        if all(pts(v[i]) <= pts(v[i + 1]) for v in (hq, aq) for i in range(3)): return hq, aq
+        print('  quarter scores ignored (not cumulative):', m.home, m.away); return h, a
+    matches = []
+    for m in res.itertuples():
+        hq, aq = quarters(m)
+        matches.append([m.match, m.rd, bool(m.final), m.date, m.venue, m.home, m.away, hq, aq, int(m.hs), int(m.aw)])
+    print(f'  {C}: quarter scores for {sum(1 for x in matches if x[7][0])} matches')
     d = d[d.match.isin(mi)].copy()
     d['mi'] = d.match.map(mi)
 
@@ -144,6 +161,8 @@ def build(comp):
     war = pd.read_csv(f'{WAROUT}{comp}_war.csv'); war = war[war.season == YEAR].copy()
     war['rank'] = war.WAR.rank(ascending=False, method='first').astype(int)
 
+    HF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'womens_heights.csv')
+    HT = {(r.comp, r.team, norm(r.player)): int(r.height_cm) for r in pd.read_csv(HF).itertuples()} if os.path.exists(HF) else {}
     players, lists, unmatched = {}, [], []
     for key, g in d.sort_values('mi').groupby('key', sort=True):
         name, team = key.split('|')
@@ -158,7 +177,7 @@ def build(comp):
         players[key] = {'g': rows, 's': s, 'pos': pos_ if isinstance(pos_, str) else '', 'role': None}
         jum = g.jumper.dropna()
         age = pr.get('Age') if pr else None
-        lists.append([name, team, int(jum.iloc[-1]) if len(jum) else None, players[key]['pos'], r3(age), None])
+        lists.append([name, team, int(jum.iloc[-1]) if len(jum) else None, players[key]['pos'], r3(age), HT.get((comp, team, norm(name)))])
 
     # ---- team totals per game (from player lines) and the season CSV ----
     sumc = [k for k in GC if k not in ('TimeOnGround', 'DisposalEfficiency')]
