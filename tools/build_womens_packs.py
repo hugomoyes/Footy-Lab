@@ -30,12 +30,12 @@ DISPLAY = {
     'aflw': {'Adelaide Crows': 'Adelaide', 'Brisbane Lions': 'Brisbane', 'Geelong Cats': 'Geelong', 'Gold Coast Suns': 'Gold Coast',
              'GWS Giants': 'Greater Western Sydney', 'Sydney Swans': 'Sydney', 'West Coast Eagles': 'West Coast'},
     'vflw': {'Box Hill Hawks': 'Box Hill', 'Casey Demons': 'Casey', 'Geelong Cats': 'Geelong', 'North Melbourne Werribee': 'North Melbourne',
-             'Sandringham': 'Southern Saints'},
+},
 }
 ABBR = {'Adelaide': 'Adel', 'Brisbane': 'Bris', 'Carlton': 'Carl', 'Collingwood': 'Coll', 'Essendon': 'Ess', 'Fremantle': 'Frem',
         'Geelong': 'Geel', 'Gold Coast': 'GC', 'Greater Western Sydney': 'GWS', 'Hawthorn': 'Haw', 'Melbourne': 'Melb',
         'North Melbourne': 'NM', 'Port Adelaide': 'PA', 'Richmond': 'Rich', 'St Kilda': 'StK', 'Sydney': 'Syd', 'West Coast': 'WCE',
-        'Western Bulldogs': 'WB', 'Box Hill': 'BH', 'Casey': 'Cas', 'Darebin': 'Dar', 'Port Melbourne': 'PM', 'Southern Saints': 'SS',
+        'Western Bulldogs': 'WB', 'Box Hill': 'BH', 'Casey': 'Cas', 'Darebin': 'Dar', 'Port Melbourne': 'PM', 'Sandringham': 'Sand',
         'Tasmania': 'Tas', 'Williamstown': 'Will'}
 # game column -> source column in the WAR loader frame (or raw fitzRoy column, prefixed raw:)
 GAME = [('TimeOnGround', 'TOG'), ('Disposals', 'Disposals'), ('Kicks', 'Kicks'), ('Handballs', 'Handballs'),
@@ -123,6 +123,7 @@ def build(comp):
 
     # ---- provider season file: averages, age, position ----
     pv = pd.read_csv(f'{SEAS}{comp}-player-stats-{YEAR}.csv')
+    pv['Team'] = pv.Team.replace({'Southern Saints': 'Sandringham'})   # rebranded as the Sandringham Zebras in 2025
     SC = [c for c in pv.columns if c not in ('Player', 'Team', 'Age', 'Age_Decimal', 'Position')]
     pv['nk'] = pv.Player.map(norm)
     by_team = {}

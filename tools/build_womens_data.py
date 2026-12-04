@@ -74,6 +74,10 @@ SOURCE = {
 }
 
 
+# Provider files still use old club names: the Southern Saints became the Sandringham Zebras in 2025.
+RENAME = {'Southern Saints': 'Sandringham'}
+
+
 def num(x):
     x = (x or '').strip()
     if x == '':
@@ -116,6 +120,7 @@ def build(folder):
         for r in rows:
             name = r['Player'].strip()
             team = r['Team'].strip()
+            team = RENAME.get(team, team)
             if team == 'Multiple':
                 team = 'Multiple clubs'
             key = (name, team)
