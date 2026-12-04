@@ -74,7 +74,7 @@
   Lab.reportPlayerGames = function (key, stat) {
     const X = Lab.Pack, p = X.player(key), G = X.games(p), v = G.map(g => g.v[stat]).filter(x => x != null), nm = Lab.gameStatName(stat).toLowerCase();
     const last5 = G.slice(-5).map(g => g.v[stat]).filter(x => x != null), m = a => a.length ? U.round(a.reduce((x, y) => x + y, 0) / a.length, 1).toFixed(1) : '–';
-    addStat({ title: `${p.name} (${p.team}): ${nm} by game`, stat: `${p.name}: ${m(v)} ${nm} per game across ${v.length} games, ${m(last5)} in his last ${last5.length}. Range ${v.length ? Math.min(...v) : '–'} to ${v.length ? Math.max(...v) : '–'}.`, n: v.length, source: seasonSrc(), chart: { kind: 'packPlayer', key, stat } });
+    addStat({ title: `${p.name} (${p.team}): ${nm} by game`, stat: `${p.name}: ${m(v)} ${nm} per game across ${v.length} games, ${m(last5)} in her last ${last5.length}. Range ${v.length ? Math.min(...v) : '–'} to ${v.length ? Math.max(...v) : '–'}.`, n: v.length, source: seasonSrc(), chart: { kind: 'packPlayer', key, stat } });
   };
 
   Lab.chartFor = chartFor;

@@ -15,5 +15,18 @@ Rebuild the data from the provider season files (kept outside the repo):
 
     python3 tools/build_womens_data.py ~/Desktop/Footy\ Lab/womens-data
 
-Blank provider cells stay blank (null), never zero. Source credit: Champion Data / AFL via supplied
-provider files, shown on every women's page.
+Blank provider cells stay blank (null), never zero.
+
+Pages: `women/index.html` (home and sources), `women/war.html`, `women/players.html` (profiles, with WAR),
+`women/lab/` (Club Lab) and `women/training-lab/` (Training Lab). The two Labs are copies of the men's Labs
+with their own browser storage keys (`footylab.w.*`), so saved work never mixes with the men's.
+
+Match-level data comes from fitzRoy (`~/Desktop/Footy Lab/womens-data/pull_womens.R`, run in R). Then:
+
+    python3 tools/womens_war.py RAW_FITZROY SEASON_FILES WAR_OUT      # fit WAR (AFLW and VFLW separately)
+    python3 tools/build_womens_packs.py RAW_FITZROY SEASON_FILES WAR_OUT .   # Lab packs, Lab WAR, data/*/war.json
+    python3 tools/build_womens_tl_data.py                              # Training Lab data from the packs
+    python3 tools/womens_chrome.py                                     # shared women's header and footer
+
+Source credit (on every women's page): Champion Data / AFL via supplied provider season files, and the
+AFL match centre feed via the fitzRoy R package.

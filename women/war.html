@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFLW and VFLW WAR · Footy Lab Women's</title>
+<meta name="description" content="Wins above replacement for every AFLW and VFLW player, 2025 and 2026. Same method as Footy Lab's VFL WAR, fitted separately for each competition.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Footy Lab">
+<meta property="og:title" content="AFLW and VFLW WAR · Footy Lab Women's">
+<meta property="og:description" content="Wins above replacement for every AFLW and VFLW player, 2025 and 2026.">
+<meta property="og:url" content="https://hugsmoyes.github.io/footy-lab/women/war.html">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@HugoMoyesAFL">
+<link rel="canonical" href="https://hugsmoyes.github.io/footy-lab/women/war.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/dam.css">
+<link rel="stylesheet" href="../assets/fl-womens.css">
+</head>
+<body class="dam p-tool">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="sh-bar"><a class="brand" href="index.html" aria-label="Footy Lab Women's, home"><img class="mark" src="../assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><a href="index.html#tools">Tools</a><a href="war.html" aria-current="page">WAR</a><a href="players.html">Players</a><a href="lab/index.html">Club Lab</a><a href="training-lab/index.html">Training Lab</a><a href="../about.html">About</a><a class="nav-x" href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">@HugoMoyesAFL</a><a class="nav-cta" href="mailto:footylabafl@gmail.com">Contact</a></nav></div></header>
+<main class="wt" id="main">
+  <header class="wt-hero"><span class="kg">Model &middot; rankings &middot; <span id="h-k">AFLW 2026</span></span>
+  <h1><span id="h-c">AFLW</span> <span class="acc">WAR</span></h1>
+  <p>Wins above replacement: how many extra wins a player added compared with a fringe player in her position. Same build as Footy Lab's VFL WAR, fitted separately for the AFLW and the VFLW, so a VFLW number and an AFLW number are not on the same scale. <a href="#method">How it works</a></p></header>
+
+  <div class="wr-bar">
+    <div><span class="lbl">Competition</span><div class="seg" id="comp" role="group" aria-label="Competition"><button data-c="aflw">AFLW</button><button data-c="vflw">VFLW</button></div></div>
+    <div><span class="lbl">Season</span><div class="seg" id="yrs" role="group" aria-label="Season"></div></div>
+    <div><span class="lbl">Rank by</span><div class="seg" id="by" role="group" aria-label="Rank by"><button data-b="tot">Total</button><button data-b="pg">Per game</button></div></div>
+    <div class="grow"><label for="q">Search</label><input type="search" id="q" placeholder="Player or club&hellip;" autocomplete="off"></div>
+    <div><label for="club">Club</label><select id="club"><option value="">All clubs</option></select></div>
+    <div><label for="pos">Position</label><select id="pos"><option value="">All positions</option></select></div>
+    <div><label for="mg">Min games <b id="mg-v">5</b></label><input type="range" id="mg" min="1" max="12" value="5"></div>
+  </div>
+
+  <div id="pod" class="wr-pod" aria-live="polite"></div>
+  <div id="list" class="wr-list"><p class="loading">Loading&hellip;</p></div>
+  <p style="margin-top:10px;font-size:13px;color:var(--soft)"><button class="wbtn" id="dl" type="button" style="font:700 13px var(--f-body);background:none;border:0;color:var(--hot-ink);cursor:pointer;padding:0">Download this table (CSV)</button></p>
+
+  <section class="wr-sec" aria-labelledby="t-h">
+    <h2 id="t-h">Team <span class="acc">WAR</span></h2>
+    <p class="sub" id="t-sub"></p>
+    <div id="teams"></div>
+  </section>
+
+  <section class="wr-sec" id="method" aria-labelledby="m-h">
+    <h2 id="m-h">How it <span class="acc">works</span></h2>
+    <p class="sub">The same four steps as the men's VFL WAR. Every number below comes from the competition and seasons shown above, and the model is refitted for each competition.</p>
+    <div class="wr-form">WAR = (V + T &minus; R<sub>pos</sub>) &times; games &divide; K
+      <small>V: a player's value per game from her stats and her scoring. T: a small team adjustment so player values add up to the team's actual margin. R<sub>pos</sub>: replacement level, the 25th percentile of players in her position. K: points of season margin per win.</small></div>
+    <div class="wr-grid" id="diag"></div>
+    <div class="wr-two">
+      <div><h3 style="font:800 18px var(--f-disp);margin:10px 0">What a stat is worth <small style="font:500 13px var(--f-body);color:var(--soft)">(points of margin per stat)</small></h3><div id="weights"></div></div>
+      <div><h3 style="font:800 18px var(--f-disp);margin:10px 0">Replacement level by position <small style="font:500 13px var(--f-body);color:var(--soft)">(points per game)</small></h3><div id="repl"></div></div>
+    </div>
+    <div class="method" style="margin-top:22px">
+      <p><b>Stat weights.</b> Team stat differentials for each match are regressed on the margin each team's scoring shots should have produced (shots times the league's points per shot), so a stat is worth what it's typically worth in the scoreboard. Weights are kept positive (turnovers and clangers negative), with ridge shrinkage picked by 10-fold cross-validation. Goals and behinds are credited on top: a goal is worth 6 minus the average points per shot, a behind 1 minus it.</p>
+      <p><b>Honest limits.</b> These are box-score stats, so a lot of defensive work and positioning is invisible. The VFLW feed doesn't record time on ground, metres gained, turnovers, clangers, one percenters, marks inside 50 or goal assists, so the VFLW model has fewer inputs and leans hard on inside 50s, rebound 50s and intercepts. VFLW positions aren't published: they're inferred from each player's stats and line-up slot with a model trained on AFLW positions. Two seasons is a small sample, and the year-to-year correlation of WAR per game (shown above) is a fair guide to how much of a number is signal.</p>
+      <p class="src">Statistics: AFL match centre feed via the fitzRoy R package (per-match player stats and results), and Champion Data / AFL season files (ages, AFLW positions). <a href="index.html#sources">Data &amp; sources</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="sf-sheet"><div class="sf-top"><div class="sf-brand"><a class="brand" href="index.html" aria-label="Footy Lab Women's, home"><img class="mark" src="../assets/brand/fl-mark.svg" width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a><p class="sf-tag">Free footy analytics. <span class="acc">Check the numbers.</span></p><p class="sf-note">Independent analytics. Not affiliated with the AFL, AFLW, VFL or VFLW. Statistics: Champion Data / AFL season files, and the AFL match centre feed via the fitzRoy R package.</p></div><div class="sf-col"><h2>Women's</h2><a href="war.html">WAR</a><a href="players.html">Player profiles</a><a href="lab/index.html">Club Lab</a><a href="training-lab/index.html">Training Lab</a><a href="index.html#sources">Data &amp; sources</a></div><div class="sf-col"><h2>Contact</h2><a href="../about.html">About</a><a href="mailto:footylabafl@gmail.com">footylabafl@gmail.com</a><a href="https://x.com/HugoMoyesAFL" target="_blank" rel="noopener">X @HugoMoyesAFL</a><a href="https://au.linkedin.com/in/hugo-moyes" target="_blank" rel="noopener">LinkedIn</a></div><img class="sf-badge" src="../assets/brand/fl-badge.svg" width="128" height="128" alt=""></div><div class="sf-word" aria-hidden="true">WAR</div><div class="sf-base"><span>&copy; 2026 Footy Lab</span><span>Wins above replacement, AFLW and VFLW</span></div></div></footer>
+<script src="../assets/dam.js"></script>
+<script src="../assets/fl-womens.js"></script>
+<script>
+(function(){
+var F=FLW,$=function(s){return document.querySelector(s)},E=F.esc;
+var h=F.hashState(),st={c:h.c==='vflw'?'vflw':'aflw',y:h.y||'',b:h.b==='pg'?'pg':'tot',q:h.q||'',club:h.club||'',pos:h.pos||'',mg:+h.mg||5,n:40};
+var W=null,S=null,rows=[];
+var LBL={ContestedPossessions:'Contested possessions',UncontestedPossessions:'Uncontested possessions',EffDisposals:'Effective disposals',Marks:'Marks',ContestedMarks:'Contested marks',Inside50s:'Inside 50s',Rebound50s:'Rebound 50s',Intercepts:'Intercepts',Clearances:'Clearances',Tackles:'Tackles',TacklesInside50:'Tackles inside 50',Hitouts:'Hitouts',ScoreInvolvements:'Score involvements',FreesDiff:'Free kick differential',MetresGained:'Metres gained',Turnovers:'Turnovers',OnePercenters:'One percenters',MarksInside50:'Marks inside 50',GoalAssists:'Goal assists',Clangers:'Clangers'};
+function save(){F.setHash({c:st.c,y:st.y,b:st.b==='pg'?'pg':'',q:st.q,club:st.club,pos:st.pos,mg:st.mg!==5?st.mg:''});}
+function seg(id,attr,val){document.querySelectorAll('#'+id+' button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset[attr]===String(val))});}
+function sgn(v,d){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)}
+
+function load(){
+  $('#list').innerHTML='<p class="loading">Loading&hellip;</p>';
+  F.war(st.c).then(function(w){
+    W=w;var ys=Object.keys(w.seasons).sort().reverse();
+    if(ys.indexOf(st.y)<0)st.y=ys[0];
+    $('#yrs').innerHTML=ys.map(function(y){return '<button data-y="'+y+'">'+y+'</button>'}).join('');seg('yrs','y',st.y);
+    return F.season(st.c,st.y,'war').then(function(s){S=s},function(){S=null});
+  }).then(build).catch(function(e){$('#list').innerHTML='<p class="loading">Could not load WAR ('+E(e.message)+').</p>'});
+}
+function build(){
+  var C=W.cols,ix={};C.forEach(function(k,i){ix[k]=i});
+  var sx={},si={};
+  if(S){S.stats.forEach(function(s,i){si[s[0]]=i});S.players.forEach(function(p){sx[F.nkey(p[0])+'|'+p[1]]=p;(sx[F.nkey(p[0])]=sx[F.nkey(p[0])]||[]).push(p)});}
+  rows=W.seasons[st.y].map(function(r){
+    var o={};C.forEach(function(k,i){o[k]=r[i]});
+    var p=sx[F.nkey(o.name)+'|'+o.team];if(!p){var c=sx[F.nkey(o.name)];p=c&&c.length===1?c[0]:null}
+    o.sp=p;o.age=p?p[3]:null;o.pname=p?p[0]:o.name;o.pteam=p?p[1]:o.team;
+    o.st=p?['Disposals','Goals_Avg','Tackles','Intercepts','Inside50s'].map(function(k){return si[k]==null?null:p[7][si[k]]}):[];
+    return o});
+  // controls
+  var clubs=Array.from(new Set(rows.map(function(r){return r.team}))).sort(),poss=Array.from(new Set(rows.map(function(r){return r.pos}))).filter(Boolean).sort();
+  $('#club').innerHTML='<option value="">All clubs</option>'+clubs.map(function(c){return '<option'+(c===st.club?' selected':'')+'>'+E(c)+'</option>'}).join('');
+  $('#pos').innerHTML='<option value="">All positions</option>'+poss.map(function(c){return '<option'+(c===st.pos?' selected':'')+'>'+E(c)+'</option>'}).join('');
+  var C2=F.COMP[st.c];$('#h-c').textContent=C2;$('#h-k').textContent=C2+' '+st.y;document.title=C2+' WAR '+st.y+' · Footy Lab Women\'s';
+  render();teams();method();
+}
+function filtered(){
+  var q=st.q.trim().toLowerCase();
+  var f=rows.filter(function(r){return r.games>=st.mg&&(!st.club||r.team===st.club||String(r.teams).split('/').indexOf(st.club)>=0)&&(!st.pos||r.pos===st.pos)&&(!q||(r.name+' '+r.teams).toLowerCase().indexOf(q)>=0)});
+  var k=st.b==='pg'?'WARpg':'WAR';f.sort(function(a,b){return b[k]-a[k]});
+  var all=rows.filter(function(r){return r.games>=st.mg}).sort(function(a,b){return b[k]-a[k]});
+  f.forEach(function(r){r.rk=all.indexOf(r)+1});return f;
+}
+function link(r){return 'players.html#c='+st.c+'&y='+st.y+'&p='+encodeURIComponent(r.pname)+'&t='+encodeURIComponent(r.pteam)}
+function render(){
+  var f=filtered(),pg=st.b==='pg',k=pg?'WARpg':'WAR',d=pg?2:2;
+  var top=f.slice(0,3);
+  $('#pod').innerHTML=top.map(function(r){return '<a href="'+link(r)+'"><div class="rk">#'+r.rk+' '+F.COMP[st.c]+' '+st.y+'</div><div class="nm">'+E(r.name)+'</div><div class="mt">'+E(r.teams)+' &middot; '+E(r.pos||'')+(r.age?' &middot; age '+Math.floor(r.age):'')+'</div><div class="big">'+sgn(r[k],d)+'<small>'+(pg?'WAR / GAME':'WAR')+'</small></div></a>'}).join('');
+  var mx=Math.max.apply(null,rows.map(function(r){return Math.abs(r[k])}).concat([0.01]));
+  var lbs=['Disp','Goals','Tkl','Int','I50'];
+  var html=f.slice(0,st.n).map(function(r){
+    var w=Math.abs(r[k])/mx*100;
+    return '<a class="wr-row" href="'+link(r)+'"><div class="rk">'+r.rk+'</div><div><div class="nm">'+E(r.name)+'</div><div class="mt">'+E(r.teams)+' &middot; '+E(r.pos||'')+(st.c==='vflw'?' (inferred)':'')+(r.age?' &middot; age '+Math.floor(r.age):'')+'</div>'+
+    '<div class="sts"><span><small>Games</small>'+r.games+'</span>'+r.st.map(function(v,i){return v==null?'':'<span><small>'+lbs[i]+'</small>'+(+v).toFixed(1)+'</span>'}).join('')+'<span><small>'+(pg?'WAR':'Per game')+'</small>'+sgn(pg?r.WAR:r.WARpg,pg?2:3)+'</span></div>'+
+    '<div class="trk"><i class="'+(r[k]<0?'neg':'')+'" style="left:0;width:'+w.toFixed(1)+'%"></i></div></div>'+
+    '<div class="wv'+(r[k]<0?' neg':'')+'"><small>'+(pg?'WAR / GAME':'WAR '+st.y)+'</small>'+sgn(r[k],pg?3:2)+'</div></a>'}).join('');
+  if(!f.length)html='<p class="loading">No players match. Try fewer filters or a lower minimum games.</p>';
+  if(f.length>st.n)html+='<button class="wr-more" id="more" type="button">Show all '+f.length+' players</button>';
+  $('#list').innerHTML=html;var m=$('#more');if(m)m.onclick=function(){st.n=1e4;render()};
+  save();
+}
+function teams(){
+  var rec=(W.records||{})[st.y]||{},T={};
+  rows.forEach(function(r){T[r.team]=(T[r.team]||0)+r.WAR});
+  var L=Object.keys(T).map(function(t){var o=rec[t]||[0,0,0,0];return {t:t,w:T[t],r:o}}).sort(function(a,b){return b.w-a.w});
+  var mx=Math.max.apply(null,L.map(function(x){return Math.abs(x.w)}));
+  var dg=W.diagnostics,rr=dg.team_war_vs_wins_r&&dg.team_war_vs_wins_r[st.y];
+  $('#t-sub').innerHTML='Every player\'s WAR added up by club (players who moved count for their last club). '+(rr?'Across '+st.y+', team WAR and actual wins correlate at <b>r = '+rr.toFixed(2)+'</b>, which mostly shows the model adds up, not that it predicts.':'');
+  var anyNeg=L.some(function(x){return x.w<0});
+  $('#teams').innerHTML=L.map(function(x){var w=Math.abs(x.w)/mx*(anyNeg?50:100);return '<div class="wr-team"><div><b>'+E(x.t)+'</b></div><div class="b'+(anyNeg?'':' pos')+'"><i class="'+(x.w<0?'neg':'')+'" style="'+(!anyNeg?'left:0':x.w<0?'right:50%':'left:50%')+';width:'+w.toFixed(1)+'%"></i></div><div class="r"><b>'+sgn(x.w,1)+'</b> &middot; '+x.r[0]+'-'+x.r[1]+(x.r[2]?'-'+x.r[2]:'')+'</div></div>'}).join('');
+}
+function method(){
+  var d=W.diagnostics;
+  var cards=[['Matches fitted',d.matches,'2025 and 2026, finals included'],['Points per shot',d.points_per_shot.toFixed(2),'Goal credit '+sgn(d.goal_credit,2)+', behind '+sgn(d.behind_credit,2)],['Margin explained',Math.round(d.r2_cv*100)+'%','Cross-validated R² on expected margin ('+Math.round(d.r2_cv_actual_margin*100)+'% on actual margin)'],['Points per win (K)',d.points_per_win.toFixed(1),'Season margin needed for one extra win'],['Year to year',d.war_pg_year_to_year_r.toFixed(2),'Correlation of WAR per game, 2025 to 2026 ('+d.war_pg_year_to_year_n+' players)']];
+  $('#diag').innerHTML=cards.map(function(c){return '<div class="wr-card"><div class="k">'+c[0]+'</div><div class="v">'+c[1]+'</div><div class="d">'+c[2]+'</div></div>'}).join('');
+  var ws=Object.keys(d.weights).map(function(k){return [k,d.weights[k]]}).sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])});
+  var mx=Math.max.apply(null,ws.map(function(x){return Math.abs(x[1])}));
+  $('#weights').innerHTML=ws.map(function(x){return '<div class="wr-w'+(x[1]===0?' zero':'')+'"><div>'+E(LBL[x[0]]||x[0])+'</div><div class="b"><i class="'+(x[1]<0?'neg':'')+'" style="width:'+(Math.abs(x[1])/mx*100).toFixed(1)+'%"></i></div><div class="n">'+(x[1]===0?'0':sgn(x[1],3))+'</div></div>'}).join('')+'<p style="font-size:12.5px;color:var(--soft);margin-top:8px">A weight of 0 doesn\'t mean the stat is useless: it means it added nothing once the others were known.</p>';
+  var rp=Object.keys(d.replacement).map(function(k){return [k,d.replacement[k]]}).sort(function(a,b){return a[1]-b[1]});
+  var m2=Math.max.apply(null,rp.map(function(x){return Math.abs(x[1])}));
+  $('#repl').innerHTML=rp.map(function(x){return '<div class="wr-w"><div>'+E(x[0])+'</div><div class="b"><i class="neg" style="width:'+(Math.abs(x[1])/m2*100).toFixed(1)+'%"></i></div><div class="n">'+sgn(x[1],2)+'</div></div>'}).join('')+'<p style="font-size:12.5px;color:var(--soft);margin-top:8px">A lower bar means the position\'s fringe players produce less in the box score, so the regulars in it get more credit for the same output.'+(d.positions==='inferred'?' VFLW positions are inferred.':'')+'</p>';
+}
+// events
+document.getElementById('comp').onclick=function(e){var b=e.target.closest('button');if(!b||b.dataset.c===st.c)return;st.c=b.dataset.c;st.club='';st.pos='';st.n=40;seg('comp','c',st.c);load()};
+document.getElementById('yrs').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.y=b.dataset.y;st.n=40;seg('yrs','y',st.y);F.season(st.c,st.y,'war').then(function(s){S=s},function(){S=null}).then(build)};
+document.getElementById('by').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.b=b.dataset.b;seg('by','b',st.b);render()};
+var qt;$('#q').value=st.q;$('#q').oninput=function(){clearTimeout(qt);qt=setTimeout(function(){st.q=$('#q').value;st.n=40;render()},120)};
+$('#club').onchange=function(){st.club=this.value;render()};$('#pos').onchange=function(){st.pos=this.value;render()};
+$('#mg').value=st.mg;$('#mg-v').textContent=st.mg;$('#mg').oninput=function(){st.mg=+this.value;$('#mg-v').textContent=st.mg;render()};
+$('#dl').onclick=function(){var f=filtered();F.download(st.c+'-war-'+st.y+'.csv',F.csv([['Rank','Player','Club','Position','Games','V','T','Replacement','WAR','WAR per game']].concat(f.map(function(r){return [r.rk,r.name,r.teams,r.pos,r.games,r.V,r.T,r.Rpos,r.WAR,r.WARpg]}))))};
+seg('comp','c',st.c);seg('by','b',st.b);load();
+})();
+</script>
+</body>
+</html>

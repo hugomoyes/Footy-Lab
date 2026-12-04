@@ -14,7 +14,7 @@
     const list = Object.values(Lab.Packs).filter(x => x.raw.competition.toUpperCase() === comp).sort((a, b) => b.raw.season.localeCompare(a.raw.season));
     return list.find(x => ws && x.raw.season === String(ws.season)) || list[0] || null;
   };
-  Lab.Pack = Lab.Packs['AFL|2026'] || Object.values(Lab.Packs)[0] || { ok: false };
+  Lab.Pack = Lab.Packs['AFLW|2026'] || Object.values(Lab.Packs)[0] || { ok: false };
 
   function build(P) {
   const X = { ok: true, raw: P };
@@ -52,8 +52,9 @@
   /* Match IDs must be unique: two finals on the same day once shared one, and the review loaded the wrong game. */
   const seenId = new Set();
   const M = P.matches.map((m, i) => { let id = m[0]; if (seenId.has(id)) id = id + '-' + m[1] + '-' + i; seenId.add(id); return { i, id, rd: m[1], final: m[2], date: m[3], venue: m[4], home: m[5], away: m[6], hq: m[7], aq: m[8], hs: m[9], as: m[10] }; });
-  const qpts = s => { const [g, b] = String(s).split('.').map(Number); return 6 * g + b; };
+  const qpts = s => { if (s == null || s === '') return null; const [g, b] = String(s).split('.').map(Number); return isNaN(g) || isNaN(b) ? null : 6 * g + b; };
   X.matches = M;
+  X.hasQuarters = M.some(m => m.hq && m.hq[0] != null);
   X.teams = [...new Set(M.flatMap(m => [m.home, m.away]))].sort();
   const GC = P.gameCols, GI = {}; GC.forEach((k, i) => { GI[k] = i; });
   X.gameCols = GC;
@@ -64,7 +65,7 @@
     return M.filter(m => m.home === t || m.away === t).map(m => {
       const h = m.home === t;
       const q = (h ? m.hq : m.aq).map(qpts), oq = (h ? m.aq : m.hq).map(qpts);
-      const qf = q.map((v, i) => v - (i ? q[i - 1] : 0)), qa = oq.map((v, i) => v - (i ? oq[i - 1] : 0));
+      const dq = a => a.map((v, i) => v == null || (i && a[i - 1] == null) ? null : v - (i ? a[i - 1] : 0)), qf = dq(q), qa = dq(oq);
       const us = h ? m.hs : m.as, them = h ? m.as : m.hs;
       return { m, rd: m.rd, final: m.final, date: m.date, venue: m.venue, home: h, opp: h ? m.away : m.home, us, them, margin: us - them, res: us > them ? 'W' : us < them ? 'L' : 'D', qf, qa };
     });
@@ -96,8 +97,8 @@
     ['Points', 'Points', 'high'], ['Goals', 'Goals', 'high'], ['ShotsAtGoal', 'Shots at goal', 'high'], ['xScore', 'Expected score', 'high'],
     ['Disposals', 'Disposals', 'high'], ['DisposalEfficiency', 'Disposal efficiency %', 'high'], ['ContestedPossessions', 'Contested possessions', 'high'],
     ['TotalClearances', 'Clearances', 'high'], ['Inside50s', 'Inside 50s (summed from players)', 'high'], ['MetresGained', 'Metres gained', 'high'],
-    ['Marks', 'Marks', ''], ['ContestedMarks', 'Contested marks', 'high'], ['Intercepts', 'Intercept possessions', 'high'], ['InterceptMarks', 'Intercept marks', 'high'],
-    ['Tackles', 'Tackles', 'high'], ['PressureActs', 'Pressure acts', 'high'], ['Turnovers', 'Turnovers', 'low'], ['GroundBallGets', 'Ground ball gets', 'high'],
+    ['UncontestedPossessions', 'Uncontested possessions', 'high'], ['Rebound50s', 'Rebound 50s', ''], ['MarksInside50', 'Marks inside 50', 'high'], ['Marks', 'Marks', ''], ['ContestedMarks', 'Contested marks', 'high'], ['Intercepts', 'Intercept possessions', 'high'], ['InterceptMarks', 'Intercept marks', 'high'],
+    ['Tackles', 'Tackles', 'high'], ['TacklesInside50', 'Tackles inside 50', 'high'], ['PressureActs', 'Pressure acts', 'high'], ['Turnovers', 'Turnovers', 'low'], ['Clangers', 'Clangers', 'low'], ['OnePercenters', 'One percenters', ''], ['GroundBallGets', 'Ground ball gets', 'high'],
     ['Hitouts', 'Hitouts', 'high'], ['HitoutsToAdvantage', 'Hitouts to advantage', 'high'], ['ScoreLaunches', 'Score launches', 'high'], ['KickIns', 'Kick-ins', ''],
     ['Kicks', 'Kicks', ''], ['Handballs', 'Handballs', ''], ['Behinds', 'Behinds', '']
   ].filter(([k]) => k === 'Points' || GC.includes(k) || (P.teamGameCols || []).includes(k)).filter(([k]) => P.teamGames || !['Kicks', 'Handballs', 'Behinds'].includes(k));

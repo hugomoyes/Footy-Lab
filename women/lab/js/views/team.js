@@ -85,7 +85,7 @@
 
       /* quarters */
       const qF = [0, 1, 2, 3].map(i => avg(F.map(g => g.qf[i]))), qA = [0, 1, 2, 3].map(i => avg(F.map(g => g.qa[i])));
-      const qW = [0, 1, 2, 3].map(i => F.filter(g => g.qf[i] > g.qa[i]).length);
+      const qW = [0, 1, 2, 3].map(i => F.filter(g => g.qf[i] != null && g.qa[i] != null && g.qf[i] > g.qa[i]).length);
       const qChart = C.grouped(['Q1', 'Q2', 'Q3', 'Q4'], [{ name: 'Scored', color: C.COL.opp, values: qF, tips: qF.map((v, i) => `${r1(v)} pts · won the quarter in ${qW[i]} of ${F.length}`) }, { name: 'Conceded', color: C.COL.their, values: qA, tips: qA.map(v => r1(v) + ' pts') }], { aria: 'Average points per quarter', emptyMsg: 'No games in this selection.' });
 
       /* season stats */
@@ -130,7 +130,7 @@
         <p class="sub" style="margin-top:8px"><b>${F.length}</b> game${F.length === 1 ? '' : 's'} · ${wld(F)} · scored ${r1(avg(F.map(g => g.us)))} · conceded ${r1(avg(F.map(g => g.them)))} · margin ${sg(avg(F.map(g => g.margin)))}${F.length && F.length < 5 ? ' · <em class="smallflag">small sample</em>' : ''}</p>
         <div class="grid g2" style="margin-top:6px">
           <div><h3>${U.esc(trName(TR[1]))} by game</h3>${trendChart}</div>
-          <div><h3>Points by quarter</h3>${qChart}</div>
+          ${X.hasQuarters ? `<div><h3>Points by quarter</h3>${qChart}</div>` : ''}
         </div>
         <details class="grp" ${vs.tmTrOpen !== false ? 'open' : ''} id="tmTr"><summary>Match stats per game</summary>
           <div class="tw"><table class="compact"><thead><tr><th class="l">Stat</th><th>${U.esc(team)}</th><th>Opposition</th><th>Diff</th>${flt === 'all' ? '' : '<th>Season</th>'}<th>League</th><th></th></tr></thead><tbody>${trendRows}</tbody></table></div>

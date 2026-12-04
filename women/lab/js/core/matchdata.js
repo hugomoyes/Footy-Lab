@@ -50,9 +50,16 @@
     const pm = MD.packMatch(m), P = X();
     if (pm) {
       const weHome = P.resolve(team) === pm.home;
-      const cu = (weHome ? pm.hq : pm.aq).map(gb), ct = (weHome ? pm.aq : pm.hq).map(gb);
+      let cu = (weHome ? pm.hq : pm.aq).map(gb), ct = (weHome ? pm.aq : pm.hq).map(gb), qsrc = '';
+      /* Women's packs carry final scores only: fall back to quarter scores typed into the review. */
+      if (!(cu.every(Boolean) && ct.every(Boolean)) && rv && rv.quarters) {
+        const mh = m.home === team, q = rv.quarters;
+        const eu = (mh ? q.home : q.away).map(x => x ? gb(x) : null), et = (mh ? q.away : q.home).map(x => x ? gb(x) : null);
+        if (eu.every(Boolean) && et.every(Boolean)) { cu = eu; ct = et; qsrc = '; quarter scores entered in the review'; }
+      }
+      const quarters = cu.every(Boolean) && ct.every(Boolean);
       const us = weHome ? pm.hs : pm.as, them = weHome ? pm.as : pm.hs;
-      return { us, them, margin: us - them, res: us > them ? 'Win' : us < them ? 'Loss' : 'Draw', cumUs: cu, cumThem: ct, qUs: perQ(cu), qThem: perQ(ct), quarters: true, src: `${P.raw.competition} ${P.raw.season} results (built in)` };
+      return { us, them, margin: us - them, res: us > them ? 'Win' : us < them ? 'Loss' : 'Draw', cumUs: cu, cumThem: ct, qUs: perQ(cu), qThem: perQ(ct), quarters, src: `${P.raw.competition} ${P.raw.season} results (built in)${qsrc}` };
     }
     const r = M.result(m, team);
     const q = rv && rv.quarters, weHome = m.home === team;
@@ -80,10 +87,10 @@
   /* Built-in AFL team totals are summed from player stat lines, full game only. */
   const PACK_TEAM = [
     ['Scoring', [['Goals', 'Goals'], ['Behinds', 'Behinds'], ['ShotsAtGoal', 'Shots at goal'], ['xScore', 'Expected score'], ['GoalAssists', 'Goal assists'], ['ScoreLaunches', 'Score launches']]],
-    ['Possession', [['Disposals', 'Disposals'], ['Kicks', 'Kicks'], ['Handballs', 'Handballs'], ['DisposalEfficiency', 'Disposal efficiency', '%'], ['ContestedPossessions', 'Contested possessions'], ['GroundBallGets', 'Ground ball gets'], ['HandballReceives', 'Handball receives'], ['Marks', 'Marks']]],
+    ['Possession', [['Disposals', 'Disposals'], ['Kicks', 'Kicks'], ['Handballs', 'Handballs'], ['DisposalEfficiency', 'Disposal efficiency', '%'], ['ContestedPossessions', 'Contested possessions'], ['UncontestedPossessions', 'Uncontested possessions'], ['GroundBallGets', 'Ground ball gets'], ['HandballReceives', 'Handball receives'], ['Marks', 'Marks']]],
     ['Contest & stoppage', [['TotalClearances', 'Clearances'], ['FirstPossessions', 'First possessions'], ['RuckContests', 'Ruck contests'], ['Hitouts', 'Hitouts'], ['HitoutsToAdvantage', 'Hitouts to advantage'], ['ContestedMarks', 'Contested marks']]],
-    ['Territory', [['Inside50s', 'Inside 50s'], ['MetresGained', 'Metres gained', 'm'], ['KickIns', 'Kick-ins']]],
-    ['Pressure & defence', [['Tackles', 'Tackles'], ['PressureActs', 'Pressure acts'], ['Turnovers', 'Turnovers'], ['Intercepts', 'Intercept possessions'], ['InterceptMarks', 'Intercept marks']]]
+    ['Territory', [['Inside50s', 'Inside 50s'], ['Rebound50s', 'Rebound 50s'], ['MarksInside50', 'Marks inside 50'], ['MetresGained', 'Metres gained', 'm'], ['KickIns', 'Kick-ins']]],
+    ['Pressure & defence', [['Tackles', 'Tackles'], ['PressureActs', 'Pressure acts'], ['TacklesInside50', 'Tackles inside 50'], ['Turnovers', 'Turnovers'], ['Clangers', 'Clangers'], ['Intercepts', 'Intercept possessions'], ['InterceptMarks', 'Intercept marks'], ['OnePercenters', 'One percenters'], ['FreesFor', 'Free kicks for'], ['FreesAgainst', 'Free kicks against']]]
   ];
   const PACK_DEF = ['Disposals', 'ContestedPossessions', 'TotalClearances', 'Inside50s', 'ShotsAtGoal', 'MetresGained', 'Tackles', 'PressureActs', 'Turnovers', 'Intercepts'];
   const IMP_DEF = ['m-disposals', 'm-cp', 'm-clearances', 'm-i50', 'm-shots', 'm-mgained', 'm-tackles', 'm-pressure', 'm-turnovers', 'm-intercepts', 'm-marks', 'm-cm'];
@@ -143,13 +150,13 @@
   /* ---------- player match stats ---------- */
   const PACK_PLAYER_SETS = [
     ['Overview', ['TimeOnGround', 'Disposals', 'ContestedPossessions', 'TotalClearances', 'Inside50s', 'Kicks', 'Handballs', 'Marks', 'Tackles', 'Hitouts', 'Goals', 'Behinds', 'ScoreInvolvements', 'RatingPoints', 'DreamTeamPoints']],
-    ['Ball use', ['Disposals', 'Kicks', 'Handballs', 'DisposalEfficiency', 'MetresGained', 'HandballReceives', 'Turnovers']],
+    ['Ball use', ['Disposals', 'Kicks', 'Handballs', 'DisposalEfficiency', 'UncontestedPossessions', 'MetresGained', 'HandballReceives', 'Turnovers', 'Clangers']],
     ['Contested', ['ContestedPossessions', 'GroundBallGets', 'TotalClearances', 'FirstPossessions', 'CentreBounceAttendancePercentage', 'ContestedMarks']],
-    ['Attacking', ['Goals', 'Behinds', 'ShotsAtGoal', 'xScore', 'GoalAssists', 'Inside50s', 'ScoreInvolvements', 'ScoreLaunches']],
-    ['Defensive', ['Intercepts', 'InterceptMarks', 'Tackles', 'PressureActs', 'KickIns']],
+    ['Attacking', ['Goals', 'Behinds', 'ShotsAtGoal', 'xScore', 'GoalAssists', 'Inside50s', 'MarksInside50', 'ScoreInvolvements', 'ScoreLaunches']],
+    ['Defensive', ['Intercepts', 'InterceptMarks', 'Rebound50s', 'Tackles', 'TacklesInside50', 'PressureActs', 'OnePercenters', 'KickIns', 'FreesFor', 'FreesAgainst']],
     ['Ruck', ['RuckContests', 'Hitouts', 'HitoutsToAdvantage', 'ContestedPossessions', 'TotalClearances']]
   ];
-  const PNAME = { TimeOnGround: ['Time on ground %', 'TOG', '%'], CentreBounceAttendancePercentage: ['Centre bounce attendance %', 'CBA', '%'], Disposals: ['Disposals', 'Disp'], Kicks: ['Kicks', 'K'], Handballs: ['Handballs', 'HB'], DisposalEfficiency: ['Disposal efficiency %', 'DE', '%'], ContestedPossessions: ['Contested possessions', 'CP'], GroundBallGets: ['Ground ball gets', 'GBG'], TotalClearances: ['Clearances', 'Clr'], FirstPossessions: ['First possessions', 'FP'], Inside50s: ['Inside 50s', 'I50'], MetresGained: ['Metres gained', 'MG', 'm'], Marks: ['Marks', 'Mk'], ContestedMarks: ['Contested marks', 'CM'], InterceptMarks: ['Intercept marks', 'IM'], Intercepts: ['Intercept possessions', 'Int'], Tackles: ['Tackles', 'Tk'], PressureActs: ['Pressure acts', 'PA'], Turnovers: ['Turnovers', 'TO'], KickIns: ['Kick-ins', 'KI'], HandballReceives: ['Handball receives', 'HBR'], RuckContests: ['Ruck contests', 'RC'], Hitouts: ['Hitouts', 'HO'], HitoutsToAdvantage: ['Hitouts to advantage', 'HOA'], ShotsAtGoal: ['Shots at goal', 'Shots'], Goals: ['Goals', 'G'], Behinds: ['Behinds', 'B'], xScore: ['Expected score', 'xS'], GoalAssists: ['Goal assists', 'GA'], ScoreInvolvements: ['Score involvements', 'SI'], ScoreLaunches: ['Score launches', 'SL'], RatingPoints: ['Rating points', 'Rtg'], DreamTeamPoints: ['Fantasy points', 'AF'] };
+  const PNAME = { TimeOnGround: ['Time on ground %', 'TOG', '%'], CentreBounceAttendancePercentage: ['Centre bounce attendance %', 'CBA', '%'], Disposals: ['Disposals', 'Disp'], Kicks: ['Kicks', 'K'], Handballs: ['Handballs', 'HB'], DisposalEfficiency: ['Disposal efficiency %', 'DE', '%'], ContestedPossessions: ['Contested possessions', 'CP'], GroundBallGets: ['Ground ball gets', 'GBG'], TotalClearances: ['Clearances', 'Clr'], FirstPossessions: ['First possessions', 'FP'], Inside50s: ['Inside 50s', 'I50'], MetresGained: ['Metres gained', 'MG', 'm'], Marks: ['Marks', 'Mk'], ContestedMarks: ['Contested marks', 'CM'], InterceptMarks: ['Intercept marks', 'IM'], Intercepts: ['Intercept possessions', 'Int'], Tackles: ['Tackles', 'Tk'], PressureActs: ['Pressure acts', 'PA'], Turnovers: ['Turnovers', 'TO'], KickIns: ['Kick-ins', 'KI'], HandballReceives: ['Handball receives', 'HBR'], RuckContests: ['Ruck contests', 'RC'], Hitouts: ['Hitouts', 'HO'], HitoutsToAdvantage: ['Hitouts to advantage', 'HOA'], ShotsAtGoal: ['Shots at goal', 'Shots'], Goals: ['Goals', 'G'], Behinds: ['Behinds', 'B'], xScore: ['Expected score', 'xS'], GoalAssists: ['Goal assists', 'GA'], ScoreInvolvements: ['Score involvements', 'SI'], ScoreLaunches: ['Score launches', 'SL'], RatingPoints: ['Rating points', 'Rtg'], UncontestedPossessions: ['Uncontested possessions', 'UP'], Rebound50s: ['Rebound 50s', 'R50'], MarksInside50: ['Marks inside 50', 'MI50'], TacklesInside50: ['Tackles inside 50', 'TI50'], Clangers: ['Clangers', 'Cl'], OnePercenters: ['One percenters', '1%'], FreesFor: ['Free kicks for', 'FF'], FreesAgainst: ['Free kicks against', 'FA'], DreamTeamPoints: ['Fantasy points', 'AF'] };
   const seasonKeyFor = k => k === 'Goals' ? 'Goals_Avg' : k === 'RatingPoints' ? 'RatingPoints_Avg' : k === 'DreamTeamPoints' ? 'DreamTeamPoints_Avg' : k;
 
   /* {src, srcLabel, sets:[[name,[col]]], cols:{k:{label,head,unit}}, rows:[{id, key, name, number, v:{}, season:{}}]} or null */

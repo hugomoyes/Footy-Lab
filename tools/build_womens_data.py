@@ -149,7 +149,11 @@ def build(folder):
             'file': f'data/{comp}/{season}.json', 'v': ver, 'players': len(players), 'stats': len(keep),
             'partial_stats': partial}
         print(f'{comp} {season}: {len(players)} players, {len(keep)} stats, {len(body)/1024:.0f} KB, partial={partial}')
-    open(os.path.join(OUT, 'womens-index.json'), 'w', encoding='utf-8').write(json.dumps(index, separators=(',', ':')))
+    ix = os.path.join(OUT, 'womens-index.json')
+    if os.path.exists(ix):   # keep the WAR entries written by build_womens_packs.py
+        old = json.load(open(ix, encoding='utf-8'))
+        if 'war' in old: index['war'] = old['war']
+    open(ix, 'w', encoding='utf-8').write(json.dumps(index, separators=(',', ':')))
 
 
 if __name__ == '__main__':

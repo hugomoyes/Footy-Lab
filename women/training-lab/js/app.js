@@ -77,7 +77,7 @@
         <label>Pre-season starts (Monday)<input type="date" id="nsPreStart"></label><label>Weeks<input type="number" id="nsPreWeeks" min="1" max="20" value="12"></label>
         <label class="full">Week template<select id="nsTpl"><option value="">None, I'll plan each week</option>${Object.keys(TL.WEEK_TEMPLATES).map(t => `<option>${U.esc(t)}</option>`).join('')}</select></label>
       </div>
-      <p class="sub">Your full club list loads with age, height, jumper number and position. In 2026 every fixture round becomes a training week. For 2027 the club list is the 2026 list and there's no fixture yet: plan a pre-season block, and enter rounds by hand until the fixture is out. The template fills the first week; you can change or copy any week later.</p>
+      <p class="sub">Your club list loads with age, jumper number and position (heights aren't in the women's data yet; add them yourself). In 2026 every fixture round becomes a training week. For 2027 the club list is the 2026 list and there's no fixture yet: plan a pre-season block, and enter rounds by hand until the fixture is out. The template fills the first week; you can change or copy any week later.</p>
       <div id="nsInfo" class="note-box" style="margin-top:10px"></div>
       <div class="ctl" style="margin-top:12px"><button class="btn g" id="nsGo">Create training season</button></div></div>`, d => {
       const preDefaults = () => { const yr = U.$('#nsSeason', d).value, pre = U.$('#nsPre', d); if (!pre.dataset.touched) pre.checked = yr === '2027'; U.$('#nsPreStart', d).value = yr === '2027' ? '2026-11-30' : '2025-12-01'; U.$('#nsPreWeeks', d).value = yr === '2027' ? 16 : 14; };
@@ -97,7 +97,7 @@
 
   /* setup view when there's no training season */
   TL.V.setup = function () {
-    return `<div class="steps3 sec">${[['Choose your club', 'AFLW or VFLW 2026. Your full list loads with age, height, number and position.'], ['Plan the week', 'Monday to Friday, AM and PM. Each session has pre-session, on-field and post-session parts, with lines working side by side.'], ['Run it and review it', 'Run sessions from your phone on the track, then review against Club Lab evidence and the next match.']].map(([h, p], i) => `<div class="stepc"><span class="stepn">${i + 1}</span><div><h3>${h}</h3><p>${p}</p>${i ? '' : '<button class="btn g" data-a="newSeason">+ Choose your club</button>'}</div></div>`).join('')}</div>
+    return `<div class="steps3 sec">${[['Choose your club', 'AFLW or VFLW 2026. Your list loads with age, number and position. VFLW positions are inferred from stats.'], ['Plan the week', 'Monday to Friday, AM and PM. Each session has pre-session, on-field and post-session parts, with lines working side by side.'], ['Run it and review it', 'Run sessions from your phone on the track, then review against Club Lab evidence and the next match.']].map(([h, p], i) => `<div class="stepc"><span class="stepn">${i + 1}</span><div><h3>${h}</h3><p>${p}</p>${i ? '' : '<button class="btn g" data-a="newSeason">+ Choose your club</button>'}</div></div>`).join('')}</div>
       <div class="empty sec"><h3>How Training Lab links to Club Lab</h3><p>When an analyst writes a finding in Club Lab and ticks <b>Send to Training Lab</b>, it appears in this club's Evidence inbox. The coach turns it into a training priority, plans the work, runs it and reviews it. Club Lab's records are only read here, never changed.</p></div>`;
   };
 

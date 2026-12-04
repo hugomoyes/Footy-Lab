@@ -1,6 +1,6 @@
 /* Our team > Players: our playing list with season averages, grouped by what the stats
-   measure, each shown against the league. Click a player for his profile and, where the competition
-   has per-game data, his game log. Every stat can go into the report. */
+   measure, each shown against the league. Click a player for her profile and, where the competition
+   has per-game data, her game log. Every stat can go into the report. */
 (function (Lab) {
   'use strict';
   const U = Lab.U, C = Lab.Charts;
@@ -45,8 +45,8 @@
         ${X.PSTAT.WAR ? `<div class="pf-war"><span class="k">Footy Lab WAR</span><b>${s.WAR == null ? '–' : f('WAR', s.WAR)}</b><small>${war ? `${Lab.ord(war.rank)} of ${war.of} in the ${U.esc(X.raw.competition)}` : s.WAR == null ? 'Not rated' : ''}${s.WAR != null && s.WAR_Games != null && X.raw.competition === 'AFLW' ? ` · ${s.WAR_Games} home-and-away games` : ''}</small>${s.WAR != null ? plus('data-ps="WAR"', 'WAR') : ''}</div>` : ''}
         <div class="pf-facts">${facts.map(([k, v]) => `<div><span class="k">${k}</span><b>${v}</b></div>`).join('')}</div>
       </div>
-      ${p.multi ? `<p class="sub warn">Played for ${U.esc(p.multi)} this season. These are his combined season numbers; they can't be split by club.</p>` : ''}
-      ${p.s ? `<p class="sub">Per game, ${U.esc(X.raw.season)}. Bars show where he sits among ${poolTip()}.</p>${sections}` : `<p class="muted">No ${U.esc(X.raw.season)} games.</p>`}
+      ${p.multi ? `<p class="sub warn">Played for ${U.esc(p.multi)} this season. These are her combined season numbers; they can't be split by club.</p>` : ''}
+      ${p.s ? `<p class="sub">Per game, ${U.esc(X.raw.season)}. Bars show where she sits among ${poolTip()}.</p>${sections}` : `<p class="muted">No ${U.esc(X.raw.season)} games.</p>`}
       ${G.length ? `<section class="pf-sec"><h3>By game</h3><div class="ctl" style="margin-bottom:4px"><select id="pdG" aria-label="Stat to chart">${logCols().map(([k]) => `<option value="${k}" ${k === gk ? 'selected' : ''}>${U.esc(Lab.gameStatName(k))}</option>`).join('')}</select><span class="muted" style="font-size:12.5px">Season average ${s[avgKey] == null ? '–' : f(avgKey, s[avgKey])}</span><button class="btn sm" id="pdGAdd" style="margin-left:auto">+ Add chart to report</button></div>${chart}</section>
       <section class="pf-sec"><h3>Game log</h3><div class="tw" style="max-height:420px;overflow:auto"><table class="compact glog"><thead><tr><th class="l">Rd</th><th class="l">Opponent</th><th class="l">Result</th>${logCols().map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${G.slice().reverse().map(g => `<tr><td class="l">${U.esc(g.tg.rd)}</td><td class="l">${g.tg.home ? 'v ' : '@ '}${U.esc(g.tg.opp)}</td><td class="l">${g.tg.res} ${g.tg.us}-${g.tg.them}</td>${logCols().map(c => `<td>${g.v[c[0]] == null ? '–' : U.round(g.v[c[0]], 1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
       </div>`, d => {

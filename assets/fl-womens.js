@@ -32,6 +32,21 @@
     });
   }
 
+  /* WAR for one competition, both seasons (data/<comp>/war.json). */
+  var warCache = {};
+  function war(comp) {
+    if (warCache[comp]) return warCache[comp];
+    var p = getIndex().then(function (ix) {
+      var meta = ix.war && ix.war[comp];
+      if (!meta) throw new Error('No ' + COMP[comp] + ' WAR');
+      return fetch(BASE + meta.file + '?v=' + meta.v).then(function (r) { if (!r.ok) throw new Error(meta.file + ' ' + r.status); return r.json(); });
+    });
+    warCache[comp] = p; p.catch(function () { delete warCache[comp]; });
+    return p;
+  }
+  /* Loose name key for joining sources: accents, case and punctuation ignored. */
+  function nkey(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, ''); }
+
   function seasons(comp) { return getIndex().then(function (ix) { return Object.keys(ix.comps[comp] || {}).sort().reverse(); }); }
 
   /* Percentile (0-100) of x within arr, ignoring nulls. Ties share the midpoint rank. */
@@ -69,5 +84,5 @@
     return p > 50 ? 'rgba(15,154,79,' + (0.08 + 0.42 * t).toFixed(2) + ')' : 'rgba(47,99,184,' + (0.05 + 0.22 * t).toFixed(2) + ')';
   }
 
-  window.FLW = { season: season, seasons: seasons, index: getIndex, pct: pct, esc: esc, hashState: hashState, setHash: setHash, csv: csv, download: download, shade: shade, COMP: COMP };
+  window.FLW = { season: season, war: war, nkey: nkey, seasons: seasons, index: getIndex, pct: pct, esc: esc, hashState: hashState, setHash: setHash, csv: csv, download: download, shade: shade, COMP: COMP };
 })();
