@@ -22,6 +22,7 @@ import numpy as np, pandas as pd
 RAW, SEAS, WAROUT, REPO = [a.rstrip('/') + '/' for a in sys.argv[1:5]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import womens_war as W
+import womens_common as WC
 W.RAW = RAW
 YEAR = 2026
 TODAY = datetime.date.today().isoformat()
@@ -139,8 +140,7 @@ def build(comp):
     d['key'] = [keys[(p, t)] for p, t in zip(d.pid, d.team)]
 
     # ---- provider season file: averages, age, position ----
-    pv = pd.read_csv(f'{SEAS}{comp}-player-stats-{YEAR}.csv')
-    pv['Team'] = pv.Team.replace({'Southern Saints': 'Sandringham'})   # rebranded as the Sandringham Zebras in 2025
+    pv = WC.load_season(SEAS, comp, YEAR)
     SC = [c for c in pv.columns if c not in ('Player', 'Team', 'Age', 'Age_Decimal', 'Position')]
     pv['nk'] = pv.Player.map(norm)
     by_team = {}

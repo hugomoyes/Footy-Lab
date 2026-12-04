@@ -74,7 +74,7 @@
     return `${TL.nextBar()}<div class="seg" style="margin-bottom:12px">${[['squad', 'Squad'], ['assign', 'Assignments'], ['groups', 'Groups']].map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-a="ptab" data-v="${k}">${l}</button>`).join('')}</div>${t === 'assign' ? assignTab() : t === 'groups' ? groupsTab() : squadTab()}`;
   };
 
-  function grab() { const f = TL.ui.af; if (U.$('#afd')) f.d = U.$('#afd').value; if (U.$('#aft')) f.title = U.$('#aft').value; if (U.$('#afs')) f.sid = U.$('#afs').value; if (U.$('#afw')) f.when = U.$('#afw').value; if (U.$('#afp')) f.pr = U.$('#afp').value; if (U.$('#afu')) f.purpose = U.$('#afu').value; }
+  function grab() { const f = TL.ui.af; if (U.$('#fccdbe')) f.d = U.$('#fccdbe').value; if (U.$('#aft')) f.title = U.$('#aft').value; if (U.$('#afs')) f.sid = U.$('#afs').value; if (U.$('#afw')) f.when = U.$('#afw').value; if (U.$('#afp')) f.pr = U.$('#afp').value; if (U.$('#afu')) f.purpose = U.$('#afu').value; }
   Object.assign(TL.A, {
     ptab(id, v) { TL.ui.ptab = v; TL.render(); },
     lf(id, v) { TL.ui.lf = v; TL.render(); },
@@ -88,7 +88,7 @@
     assign() {
       grab(); const f = TL.ui.af;
       if (f.kind === 'ind' && !f.title.trim()) return U.toast('Name the individual program');
-      if (f.kind === 'drill' && !f.d) f.d = (U.$('#afd') || {}).value;
+      if (f.kind === 'drill' && !f.d) f.d = (U.$('#fccdbe') || {}).value;
       if (f.tgt === 'pl' && !f.pl.length) return U.toast('Pick at least one player');
       const d = f.kind === 'drill' ? M.drill(f.d) : null;
       M.addAssignment({ kind: f.kind, d: d ? d.id : '', title: d ? d.name : f.title.trim(), group: f.tgt === 'group' ? f.g : '', players: f.tgt === 'pl' ? f.pl.slice() : [], sessionId: f.sid, when: f.when, purpose: f.purpose.trim() || (d ? d.purpose : ''), pr: f.pr });

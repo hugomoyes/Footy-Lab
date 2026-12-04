@@ -7,7 +7,7 @@
   Lab.Views = Lab.Views || {};
   Lab.vs = Lab.vs || {};
   const esc = U.esc;
-  C.COL = { opp: '#137a40', their: '#7fa9e8', ours: '#2f2f2c', grid: '#e3e1db', muted: '#6f6e69' };
+  C.COL = { opp: '#c24628', their: '#7fa9e8', ours: '#2f2f2c', grid: '#e3e1db', muted: '#6f6e69' };
 
   C.empty = function (title, msg, need) {
     return `<div class="chart-empty"><svg viewBox="0 0 300 90" aria-hidden="true"><line x1="20" y1="75" x2="290" y2="75" stroke="#d2cfc6"/><line x1="20" y1="10" x2="20" y2="75" stroke="#d2cfc6"/>
@@ -115,11 +115,11 @@
     const W = 300, H = 380;
     let s = `<svg viewBox="0 0 ${W} ${H}" class="chart ground" role="img" aria-label="Ground zones, attacking up the page">`;
     s += `<defs><clipPath id="oval"><ellipse cx="150" cy="190" rx="140" ry="180"/></clipPath></defs>`;
-    s += `<ellipse cx="150" cy="190" rx="140" ry="180" fill="#f4f8f3" stroke="#9fc5ad" stroke-width="2"/>`;
+    s += `<ellipse cx="150" cy="190" rx="140" ry="180" fill="#f8f3f3" stroke="#d3beb9" stroke-width="2"/>`;
     s += inner;
-    s += `<g clip-path="url(#oval)" fill="none" stroke="#9fc5ad"><path d="M100 10 A 60 60 0 0 0 200 10"/><path d="M95 10 Q150 110 205 10" opacity=".0"/></g>`;
-    s += `<path d="M95 18 Q150 105 205 18" fill="none" stroke="#9fc5ad" stroke-width="1.5"/><path d="M95 362 Q150 275 205 362" fill="none" stroke="#9fc5ad" stroke-width="1.5"/>`;
-    s += `<rect x="125" y="165" width="50" height="50" fill="none" stroke="#9fc5ad" stroke-width="1.5"/><circle cx="150" cy="190" r="8" fill="none" stroke="#9fc5ad"/>`;
+    s += `<g clip-path="url(#oval)" fill="none" stroke="#d3beb9"><path d="M100 10 A 60 60 0 0 0 200 10"/><path d="M95 10 Q150 110 205 10" opacity=".0"/></g>`;
+    s += `<path d="M95 18 Q150 105 205 18" fill="none" stroke="#d3beb9" stroke-width="1.5"/><path d="M95 362 Q150 275 205 362" fill="none" stroke="#d3beb9" stroke-width="1.5"/>`;
+    s += `<rect x="125" y="165" width="50" height="50" fill="none" stroke="#d3beb9" stroke-width="1.5"/><circle cx="150" cy="190" r="8" fill="none" stroke="#d3beb9"/>`;
     s += `<text x="150" y="8" text-anchor="middle" class="ax">attacking ↑</text></svg>`;
     return s;
   }
@@ -144,7 +144,7 @@
     const jit = pts.map((p, i) => ({ x: p.x + ((i * 37) % 30) - 15, y: p.y + ((i * 23) % 24) - 12, e: p.e }));
     let inner = '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#141414"/></marker></defs>';
     for (let i = 1; i < jit.length; i++) inner += `<line x1="${jit[i - 1].x}" y1="${jit[i - 1].y}" x2="${jit[i].x}" y2="${jit[i].y}" stroke="#141414" stroke-width="1.8" marker-end="url(#arr)"/>`;
-    inner += jit.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="10" fill="${i === jit.length - 1 ? '#f6c453' : '#137a40'}" stroke="#fff" stroke-width="2" data-open="${p.e.id}" style="cursor:pointer" data-tip="${esc(`<b>${i + 1}. ${esc(label(p.e))}</b><br>${esc(p.e.v[zoneKey])}`)}"/><text x="${p.x}" y="${p.y + 4}" text-anchor="middle" class="zl" fill="${i === jit.length - 1 ? '#141414' : '#fff'}" style="pointer-events:none;font-size:10px">${i + 1}</text>`).join('');
+    inner += jit.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="10" fill="${i === jit.length - 1 ? '#f6c453' : '#c24628'}" stroke="#fff" stroke-width="2" data-open="${p.e.id}" style="cursor:pointer" data-tip="${esc(`<b>${i + 1}. ${esc(label(p.e))}</b><br>${esc(p.e.v[zoneKey])}`)}"/><text x="${p.x}" y="${p.y + 4}" text-anchor="middle" class="zl" fill="${i === jit.length - 1 ? '#141414' : '#fff'}" style="pointer-events:none;font-size:10px">${i + 1}</text>`).join('');
     return ground(inner);
   };
 

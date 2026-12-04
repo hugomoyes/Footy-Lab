@@ -28,6 +28,7 @@ import numpy as np, pandas as pd
 RAW, SEAS, POSD, OUT = [a.rstrip('/') + '/' for a in sys.argv[1:5]]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import womens_war as W
+import womens_common as C
 W.RAW = RAW
 YEARS = [2025, 2026]
 RENAME = {'Southern Saints': 'Sandringham'}
@@ -123,8 +124,7 @@ def run(comp):
     other = 'aflw' if comp == 'vflw' else 'vflw'
     vpos = pd.read_csv(f'{POSD}vflw_positions.csv') if comp == 'vflw' else None
     for y in YEARS:
-        d = pd.read_csv(f'{SEAS}{comp}-player-stats-{y}.csv')
-        d['Team'] = d.Team.replace(RENAME).replace({'Multiple': 'Multiple clubs'})
+        d = C.load_season(SEAS, comp, y, multiple='Multiple clubs')
         d = home_and_away(d, comp, y)
         d = split_clubs(d, comp, y)
         num = ['Goals_Avg', 'Intercepts', 'Disposals', 'DisposalEfficiency', 'ContestedMarks', 'Inside50s', 'TotalClearances',
@@ -142,7 +142,7 @@ def run(comp):
             byn = {}
             for n, p in zip(v.name, v.pos): byn.setdefault(nk(n), set()).add(p)
             d['pos'] = [byt.get((nk(n), t)) or (next(iter(byn[nk(n)])) if len(byn.get(nk(n), ())) == 1 else None) for n, t in zip(d.Player, d.Team)]
-        o = pd.read_csv(f'{SEAS}{other}-player-stats-{y}.csv')
+        o = C.load_season(SEAS, other, y)
         d['dual'] = d.Player.map(nk).isin(set(o.Player.map(nk)))
         R = results(comp, y); recs[y] = R
         d['Tadj'] = 0.0

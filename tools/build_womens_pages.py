@@ -11,6 +11,8 @@ Then run tools/womens_chrome.py for the shared women's header and footer.
 """
 import sys, os, re, json, unicodedata
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import womens_common as WC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEAS, WAROUT = [a.rstrip('/') + '/' for a in sys.argv[1:3]]
@@ -59,8 +61,7 @@ def strip_dm_nav(s):   # some men's pages carry an old inline nav style; harmles
 
 # ---------------- data ----------------
 def season_file(comp, y):
-    d = pd.read_csv(f'{SEAS}{comp}-player-stats-{y}.csv')
-    d['Team'] = d.Team.replace(RENAME)
+    d = WC.load_season(SEAS, comp, y, multiple='Multiple clubs')
     if 'ShotsAtGoal' not in d: d['ShotsAtGoal'] = d.Goals_Avg + d.Behinds
     if 'GoalAccuracy' not in d:
         sh = d.Goals_Avg + d.Behinds

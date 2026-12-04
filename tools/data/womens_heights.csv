@@ -1,0 +1,755 @@
+comp,season,team,player,height_cm,source
+aflw,2026,Adelaide,Amy Boyle-Carr,163,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Brooke Tonon,166,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Caitlin Gould,182,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Chelsea Biddell,178,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Chloe Bown,173,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Christina Leuzzi,157,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Ebony Marinoff,169,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Eloise Jones,169,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Grace Egan,169,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Grace Kelly,175,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Hannah Munyard,162,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,India Rasheed,173,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Jemmika Douglas,166,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Jess Allan,185,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Juliet Kelly,173,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Kayleigh Cronin,181,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Keeley Kustermann,166,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Kiera Mueller,165,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Lily Tarlinton,186,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Madison Newman,168,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Niamh Kelly,171,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Olivia Gorman,167,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Sarah Allan,178,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Sarah Goodwin,168,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Adelaide,Teah Charlton,170,https://www.footyinfo.com/team/adelaide-aflw
+aflw,2026,Brisbane,Alexandra Anderson,162,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Asher Fearn-Wannan,177,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Breanna Koenen,170,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Catherine Svarc,165,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Charlotte Mullins,166,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Claudia Wright,172,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Dakota Davidson,181,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Eleanor Hartill,186,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Evie Long,175,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Isabel Dawes,162,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Jade Ellenger,164,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Jennifer Dunne,178,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Lily Postlethwaite,163,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Lily-Rose Williamson,168,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Marlo Graham,162,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Natalie Grider,171,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Neasa Dooley,178,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Orla O'Dwyer,173,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Rania Crozier,179,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Ruby Svarc,161,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Shanae Davison,164,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Shannon Campbell,171,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Sophie Conway,170,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Sophie Peters,163,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Brisbane,Tahlia Hickie,182,https://www.footyinfo.com/team/brisbane-aflw
+aflw,2026,Carlton,Abbie McKay,171,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Aisling Reidy,179,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Amelia Velardo,176,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Brooke Boileau,169,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Brooke Vickers,171,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Ciara Fitzgerald,170,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Claudia Whitfort,170,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Darcy Vescio,166,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Dayna Finn,176,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Erone Fitzpatrick,165,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Gabriella Pound,166,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Harriet Cordner,177,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Jessica Good,185,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Keeley Sherar,170,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Lauren Bella,188,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Lila Keck,161,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Lily Baxter,171,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Lily Goss,163,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Madeline Hendrie,180,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Mimi Hill,166,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Nell Morris-Dalton,176,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Poppy Scholz,179,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Siofra O'Connell,182,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Sophie McKay,167,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Tara Bohanna,178,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Tayla McMillan,162,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Carlton,Yasmin Duursma,174,https://www.footyinfo.com/team/carlton-aflw
+aflw,2026,Collingwood,Airlie Runnalls,164,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Amber Schutte,169,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Amy Smith,173,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Ariana Hetherington,179,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Ashley Centra,177,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Brianna Davey,171,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Brittany Bonnici,163,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Carly Remmos,175,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Charlotte Brewer,165,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Dominique Carbone,161,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Eliza James,168,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Ellie Brady,179,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Georgia Knight,164,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Imogen Barnett,176,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Imogen Trengove,164,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Jemma Rigoni,173,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Jordyn Allen,174,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Josephine Bamford,183,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Kalinda Howarth,167,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Kellyann Hogan,167,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Lauren Butler,170,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Lucille Cronin,178,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Maisie Nankivell,176,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Mattea Breed,173,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Mischa Barwin,166,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Olivia Lewis,184,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Ruby Schleicher,175,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Sabrina Frederick,182,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Sarah Rowe,169,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Tarni White,170,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Violet Patterson,173,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Collingwood,Zara Neuwirth,183,https://www.footyinfo.com/team/collingwood-aflw
+aflw,2026,Essendon,Alexandra Morcom,166,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Amy Gaylor,171,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Bess Keaney,173,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Bonnie Toogood,178,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Brooke Walker,171,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Chloe Adams,167,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Courtney Murphy,181,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Daria Bannister,162,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Emily Gough,180,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Georgia Clarke,177,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Georgia Gee,160,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Georgia Nanscawen,160,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Grace Belloni,174,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Holly Ridewood,174,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Maddison Gay,166,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Madison Ibrahim,173,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Madison Prespakis,164,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Maggie Johnstone,171,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Maggie MacLachlan,172,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Matilda Dyke,181,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Mia Busch,167,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Nalu Brothwell,173,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Sophie Alexander,178,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Sophie Strong,166,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Sophie Van De Heuvel,171,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Stephanie Cain,169,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Stephanie Wales,188,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Taya Chambers,174,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Essendon,Zoe Prowse,177,https://www.footyinfo.com/team/essendon-aflw
+aflw,2026,Fremantle,Aisling McCarthy,172,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Angelique Stannett,163,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Aoife Healy,179,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Ashleigh Brazill,175,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Bella Smith,182,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Eden Zanker,183,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Emma O'Driscoll,172,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Evie Parker,179,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Gabby O'Sullivan,167,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Gabrielle Newton,175,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Georgie Brisbane,175,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Hayley Miller,171,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Holly Egan,176,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Indi Strom,182,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Indiana West,173,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Jessica Low,165,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Kiara Bowers,164,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Laura Pugh,174,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Lily Johnson,167,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Madeleine Scanlon,172,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Matilda Banfield,173,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Megan Kauffman,165,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Mim Strom,182,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Noa McNaughton,158,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Orlagh Lally,170,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Sarah Verrier,168,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Fremantle,Tunisha Kikoak,180,https://www.footyinfo.com/team/fremantle-aflw
+aflw,2026,Geelong,Aishling Moloney,183,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Alexis Gregor,180,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Amy McDonald,165,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Annie Lee,169,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Bryde O'Rourke,174,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Chantal Mason,177,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Chantel Emonson,162,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Chloe Scheer,165,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Claudia Gunjaca,176,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Emma Kilpatrick,165,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Emma Murray,172,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Evie Cowcher,173,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Georgie Prespakis,168,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Jacqueline Parry,176,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Jasmin Stewart,167,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Julia Crockett-Grills,166,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Kate Kenny,173,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Kate Surman,163,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Mikayla Bowen,163,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Nicola Stevens,173,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Nina Morrison,167,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Piper Dunlop,186,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Priya Bowering,168,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Rachel Kearns,167,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Rebecca Webster,172,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Renee Morgan,169,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Geelong,Zali Friswell,165,https://www.footyinfo.com/team/geelong-aflw
+aflw,2026,Gold Coast,Alannah Welsh,169,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Annabel Kievit,176,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Anne Hatchard,175,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Ava Usher,162,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Bronte Parker,171,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Charlie Rowbottom,179,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Charlotte Wilson,177,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Clara Fitzpatrick,184,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Daisy D'Arcy,167,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Darcie Davies,184,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Dekota Baron,178,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Elise Barwick,168,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Ellie Veerhuis,172,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Georja Davies,184,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Havana Harris,182,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Heidi Talbot,160,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Katie Lynch,179,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Lily Mithen,159,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Lily Quigley,160,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Lucy Single,174,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Maddy Brancatisano,169,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Meara Girvan,176,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Mia Salisbury,169,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Mikayla Nurse,166,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Niamh McLaughlin,157,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Paige Price,184,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Rhianna Ingram,167,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Sunny Lappin,169,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Gold Coast,Tara Harrington,167,https://www.footyinfo.com/team/gold-coast-aflw
+aflw,2026,Greater Western Sydney,Alicia Eva,163,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Alyce Parker,164,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Brodee Mowbray,168,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Caitlin Fletcher,174,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Cambridge McCormick,180,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Daisy Walker,169,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Eilish O'Dowd,180,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Emily Pease,173,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Georgia Clark,173,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Georgia Garnett,176,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Grace Kos,179,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Grace Martin,163,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Isabel Huntington,175,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Jessica Doyle,170,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Madison Brazendale,176,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Mikayla Pauga,161,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Poppy Boltz,178,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Rebecca Beeson,166,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Sara Howley,173,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Tarni Evans,178,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Tilly Lucas-Rodd,160,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Yasmeen Janschek,184,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Greater Western Sydney,Zarlie Goldsworthy,169,https://www.footyinfo.com/team/gws-giants-aflw
+aflw,2026,Hawthorn,Aine McDonagh,182,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Annabelle Embelton,179,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Bridie Hipwell,174,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Casey Sherriff,175,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Daisy Flockart,179,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Eliza West,162,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Elli Symonds,178,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Emily Bates,169,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Greta Bodey,171,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Hayley McLaughlin,164,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Jacqueline Dupuy,181,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Jasmine Fleming,165,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Jenna Richardson,170,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Jess Vukic,180,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Kaitlyn Ashmore,173,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Keely Coyne,164,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Laura Elliott,172,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Laura Stone,170,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Lavinia Cox,172,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Lucy Wales,184,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Mackenzie Eardley,183,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Mikaylah Antony,169,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Najwa Allen,173,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Niamh Martin,174,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Poppy Stockwell,165,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Hawthorn,Tamara Smith,160,https://www.footyinfo.com/team/hawthorn-aflw
+aflw,2026,Melbourne,Alyssa Bannan,177,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Alyssia Pisano,160,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Aoife Horisk,175,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Eliza McNamara,166,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Georgia Campbell,184,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Georgia Gall,183,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Jacinta Hose,184,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Jordyn S. Allen,165,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Jorja Livingstone,172,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Kate Hore,170,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Laela Ebert,165,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Lauren Clifton,173,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Lauren Pearce,184,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Maeve Chaplin,167,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Maggie Mahony,161,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Megan Fitzsimon,169,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Mia Austin,178,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Molly O'Hehir,180,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Olivia Purcell,161,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Paxy Paxman,170,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Sarah Lampard,170,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Shelley Heath-Barker,160,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Sinead Goldrick,168,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Tahlia Fellows,169,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Tahlia Gillard,190,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Tayla Harris,179,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,Melbourne,Tyla Hanks,157,https://www.footyinfo.com/team/melbourne-aflw
+aflw,2026,North Melbourne,Abby Favell,167,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Alice O'Loughlin,170,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Amy Gavin Mangan,171,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Ash Riddell,159,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Bella Eddey,162,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Blaithin Bogue,176,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Claire Mahony,181,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Eilish Sheerin,174,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Eliza Shannon,174,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Emma Kearney,167,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Emma King,187,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Erika O'Shea,167,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Jasmine Ferguson,175,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Jasmine Garner,175,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Jenna Bruton,158,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Kate Shierlaw,182,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Kim Rennie,185,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Kristie-Lee Weston-Turner,176,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Libby Birch,175,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Maddison Torpey,182,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Mia King,166,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Nicole Bresnehan,168,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Ruby Tripodi,162,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Tahlia Randall,173,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Taylah Gatt,169,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Tess Craven,163,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Tessa Boyd,175,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,North Melbourne,Vikki Wall,175,https://www.footyinfo.com/team/north-melbourne-aflw
+aflw,2026,Port Adelaide,Abbey Dowrick,165,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Amelie Borg,177,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Ashleigh Woodland,173,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Cheyenne Hammond,170,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Ebony O'Dea,167,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Ella Boag,170,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Ella Heads,175,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Ellie Hampson,169,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Emily Elkington,157,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Gemma Houghton,179,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Grace Parsons,180,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Indy Tahau,176,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Jasmine Evans,166,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Julia Teakle,178,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Justine Mules-Robinson,162,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Katelyn Pope,159,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Kirsty Lamb,162,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Lauren Young,178,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Lucy Boyd,172,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Maria Moloney,165,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Matilda Scholz,189,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Molly Brooksby,172,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Olivia Crane,181,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Piper Window,167,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Sachi Syme,165,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Shineah Goody,162,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Sophie Eaton,170,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Port Adelaide,Teagan Germech,177,https://www.footyinfo.com/team/port-adelaide-aflw
+aflw,2026,Richmond,Alana Barba,162,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Ally Dallaway,164,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Aoibhin Cleary,173,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Baia Pugh,169,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Beth Lynch,173,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Caitlin Greiser,179,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Caitlin Thorne,172,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Charli Wicksteed,169,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Dana East,167,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Ellie McKenzie,176,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Emelia Yassir,159,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Fina Dethlefsen,174,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Gabby Seymour,175,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Georgia Stubs,167,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Isabel Bacon,172,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Kate Dempsey,160,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Katie Brennan,174,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Laura McClelland,172,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Libby Graham,176,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Mackenzie Ford,163,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Maddie Shevlin,174,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Monique Conti,165,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Montana Beruldsen,164,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Montana McKinnon,183,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Olivia Wolmarans,181,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Paige Scott,169,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Poppy Kelly,184,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Rebecca Miller,184,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Sarah Hosking,164,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Sierra Grieves,163,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,Richmond,Zoe Hargreaves,172,https://www.footyinfo.com/team/richmond-aflw
+aflw,2026,St Kilda,Abby Hobson,174,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Alana Gee,172,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Alice Burke,162,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Amber Clarke,170,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Ashleigh Richards,167,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Bianca Jakobsson,179,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Charlotte Baskaran,165,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Chelsea Sutton,169,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Darcy Guttridge,171,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Ella Friend,175,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Emmelie Fiedler,186,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Georgia Patrikios,169,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Hannah Priest,168,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,J'Noemi Anderson,174,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Jade McLay,178,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Jaimee Lambert,162,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Jesse Tawhiao-Wardlaw,185,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Kyla Forbes,169,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Maya Louvel-Finn,169,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Molly McDonald,167,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Nicola Barr,168,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Olivia Vesely,166,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Paige Trudgeon,180,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Rene Caris,184,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Saoirse Lally,169,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Sophie Butterworth,183,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Tyanna Smith,169,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Zoe Barbakos,170,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,St Kilda,Zoe Besanko,179,https://www.footyinfo.com/team/st-kilda-aflw
+aflw,2026,Sydney,Alexia Hamilton,180,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Ally Morphett,188,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Amelia Martin,173,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Brenna Tarrant,173,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Caitlin Reid,185,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Chloe Molloy,171,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Cynthia Hamilton,168,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Darcy Moloney,166,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Emma Juneja,173,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Holly Cooper,164,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Imogen Brown,172,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Jas Grierson,174,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Julie O'Sullivan,168,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Lara Hausegger,172,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Laura Gardiner,165,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Lucy McEvoy,170,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Lulu Pullar,173,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Maddie Quinn,187,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Montana Ham,179,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Paris McCarthy,175,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Sarah Grunden,168,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Sofia Hurley,166,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Tanya Kennedy,173,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Taylor Smith,180,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,Sydney,Zippy Fish,160,https://www.footyinfo.com/team/sydney-aflw
+aflw,2026,West Coast,Abbygail Bushby,167,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Amy Franklin,180,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Belinda Smith,165,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Beth Schilling,177,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Charlotte Riggs,179,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Courtney Rowley,163,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Ella Roberts,176,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Ella Slocombe,165,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Georgie Cleaver,179,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Isabella Lewis,165,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Isabella Shannon,177,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Jaide Britton,168,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Jessica Rentsch,170,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Jovie Skewes-Clinton,176,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Kayla Dalgleish,161,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Keeley Skepper,163,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Kellie Gibson,170,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Lisa Steane,165,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Lucia Painter,174,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Mia Russo,162,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Natasha Entwistle,170,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Roxanne Roux,170,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Sanne Bakker,173,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,West Coast,Sarah Lakay,186,https://www.footyinfo.com/team/west-coast-aflw
+aflw,2026,Western Bulldogs,Alice Edmonds,189,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Amaia Wain,179,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Analea McKee,180,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Britney Gutknecht,167,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Brooke Barwick,159,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Cleo Buttifant,174,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Deanna Berry,171,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Dominique Carruthers,168,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Elaine Grigg,161,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Elisabeth Georgostathis,162,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Elle Bennetts,172,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Ellie Blackburn,169,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Ellie Gavalas,158,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Emma McDonald,179,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Heidi Woodley,169,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Isabella Grant,175,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Isabelle Pritchard,178,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Jasmyn Smith,159,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Jess Fitzgerald,163,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Kaylee Kimber,174,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Keeley Hardingham,179,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Lauren Ahrens,182,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Louise Stephenson,176,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Mikala Cann,173,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Mizuki Brothwell,175,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Rylie Wilcox,158,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Sarah Hartwig,173,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Sarah Poustie,171,https://www.footyinfo.com/team/western-bulldogs-aflw
+aflw,2026,Western Bulldogs,Vaomua Laloifi,173,https://www.footyinfo.com/team/western-bulldogs-aflw
+vflw,2026,Box Hill,Amy Cariss-Brett,169,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Annabelle Embelton,179,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Eleanor Butler,164,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Emma Di Petta,170,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Evelyn Connolly,169,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Hannah Griffiths,173,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Keely Coyne,164,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Keira Gibbs,164,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Lavinia Cox,172,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Mackenzie Eardley,183,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Maya Dear,176,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Mikaylah Antony,169,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Najwa Allen,173,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Poppy Gardner,173,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Rosie Dillon,165,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Ruby Ford,182,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Box Hill,Tess Cattle,167,https://www.footyinfo.com/team/box-hill-vflw
+vflw,2026,Carlton,Alessia Acquaro,168,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Alli Allen,173,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Brooke Boileau,169,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Danika Di Santo,167,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Emily Elkington,157,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Emily Heaney,164,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Hannah Bowey,165,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Harriet Bingley,175,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Katelyn Busuttil,163,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Kiara Bischa,174,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Lily Baxter,171,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Lou-Lou Field,167,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Lucy Burke,180,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Matilda Fitzgerald,164,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Mia Fuller,164,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Octavia Di Donato,172,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Phoebe Hargreaves,162,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Sophia Green,170,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Steph Demeo,162,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Summer Hall,170,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Carlton,Tara Bohanna,178,https://www.footyinfo.com/team/carlton-vflw
+vflw,2026,Casey,Alexandra Calogero,173,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Amelia Dethridge,172,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Hannah Dyson,173,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Kheely Cornwall,163,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Laela Ebert,165,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Lauren Clifton,173,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Natalie Banjavcic-Mills,160,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Rebecca Fitzpatrick,172,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Shree Fairchild,156,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Tahlia Fellows,169,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Tricia Cowan,170,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Tylah Burn,164,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Casey,Zahri Burn,182,https://www.footyinfo.com/team/casey-vflw
+vflw,2026,Collingwood,Charlotte Gilmore,172,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Dominique Carbone,161,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Ellie Brady,179,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Eva Harris,179,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Jorja Borg,182,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Lexie Cagney,169,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Madeleine Boyd,178,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Sabrina Frederick,182,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Sophia De Castella,165,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Stella Huxtable,171,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Tahlia Fellows,169,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Collingwood,Tamara Henry,170,https://www.footyinfo.com/team/collingwood-vflw
+vflw,2026,Darebin,Alicia Myers,176,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Ally Pilakis,170,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Alyssa Mifsud,176,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Amy Duguid,160,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Avaa Hishongwa-Gibb,174,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Bella Gray,179,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Caitlin Bunker,165,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Caitlin O'Brien,174,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Caley Ryan,168,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Catia Cococcia,161,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Charli McClure,167,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Chloe Kodagoda,169,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Ella Southgate,175,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Freya Hibberd,176,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Isabella Daddo,170,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Jess Fitzpatrick,171,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Kasey Lennox,178,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Lulu Beatty,172,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Marnie Jarvis,167,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Mia Spiteri,164,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Monique De Matteo,168,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Olivia McLennan,170,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Piper Louey,167,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Ruby Langham,165,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Sabine Du Parquet,174,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Shannon Egan,177,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Darebin,Tess Gillson,171,https://www.footyinfo.com/team/darebin-vflw
+vflw,2026,Essendon,Amelie Gladman,167,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Chloe Adams,167,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Christina Bernardi,167,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Daria Bannister,162,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Eloise Chaston,170,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Emma Dineen,175,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Grace Azzopardi,163,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Issy Boulton,150,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Lily Bateman,169,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Maddison Ford,173,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Sarah Ford,157,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Sienna Colgan,170,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Taya Chambers,174,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Taylah Gilcrist,176,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Essendon,Tia Davidge,169,https://www.footyinfo.com/team/essendon-vflw
+vflw,2026,Geelong,Annie Lee,169,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Bindi Crabtree,161,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Brooke Borchard,162,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Cavalle Boxer,168,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Charlotte Canavan,168,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Elise Cook,173,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Isabella Davies,153,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Jenna Hurring,181,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Lucy Marescuk,163,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Lucy Massie,163,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Maddison Cotten,168,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Nikita Harris,162,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Sophie Mahar,167,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Tyla Crabtree,162,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Xenia Allen,165,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,Geelong,Zali Gallagher,164,https://www.footyinfo.com/team/geelong-vflw
+vflw,2026,North Melbourne,Abby Favell,167,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Addison Baars,163,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Alana Barba,162,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Ava Gerada,171,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Bridget Deed,168,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Charlotte Blair,170,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Chloe Bryant,167,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Ellyse Gamble,180,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Emily Hurley,181,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Gabby Collingwood,163,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Jemmika Douglas,166,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Madeleine Di Cosmo,169,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Mikayla Hyde,165,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Molly Eastman,167,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Nyakoat Dojiok,175,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Polly Conway,165,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Sarah Ingram,169,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Tessa Boyd,175,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,North Melbourne,Zara Flanigan,173,https://www.footyinfo.com/team/north-melbourne-vflw
+vflw,2026,Port Melbourne,Alex McBride-Loane,177,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Charlie Anderson,167,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Courteney Bromage,164,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Courtney Jones,169,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Eloise Ashley-Cooper,165,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Emily Harley,169,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Georgia Foran,174,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Georgia Kavanagh,159,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Grace Dicker,169,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Hannah Foran,178,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Harriet Knijff,167,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Isabelle Creaton,164,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Kaitlyn O'Keefe,167,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Kate Adams,168,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Keely Fullerton,161,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Lauren Caruso,161,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Lily Hart,163,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Lisa Davie,173,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Mackenzie Bourne,183,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Maggie McKellar,175,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Maya Crestani,185,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Maya Ellin,169,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Mia Caffry,167,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Nayely Borg,166,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Nicola Davidson,162,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Olivia Barton,172,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Paris Gebel-Lamb,157,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Port Melbourne,Ruby Dale,180,https://www.footyinfo.com/team/port-melbourne-vflw
+vflw,2026,Sandringham,Alannah Fyfe,163,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Arianna Clarke,172,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Ava Bibby,187,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Bella Enno,169,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Charlotte Hewitson,163,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Courtney Aughtie,175,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Darcy Guttridge,171,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Emmelie Fiedler,186,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Georgia Goss,167,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Isobel Hartog,164,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Jacinta Boyd,173,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Kera Galaminda Gellar,157,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Kyla Forbes,169,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Rene Caris,184,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Sophie Casey,165,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Sandringham,Zoe Barbakos,170,https://www.footyinfo.com/team/sandringham-vflw
+vflw,2026,Tasmania,Alicia Gordon,165,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Angelica Clark,167,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Ava Read,180,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Brieanna Barwick,158,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Candice Belbin,163,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Claire Ransom,170,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Courtney Hingston,173,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Dearne Krushka,170,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Ellie Hall,174,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Emilie Saward,167,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Emma Suckling,164,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Gabbi Featherston,170,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Georgia Clark,173,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Georgia Hill,175,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Georgia Nicholas,165,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Georgia Purton,167,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Grace White,170,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Halle Whitehead,172,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Heidi Preshaw,164,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Jacinta Limbrick,174,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Jemma Blair,171,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Jemma Webster,165,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Joherty Revell,180,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Kelsie Hill,166,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Libby Haines,174,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Mackenzie Banks,176,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Madi Lamb,167,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Matilda Elbourne,176,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Meg Radford,170,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Perri King,168,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Sarah Skinner,166,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Tasmania,Taia Lette,176,https://www.footyinfo.com/team/tasmania-vflw
+vflw,2026,Western Bulldogs,Brooke Barwick,159,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Deanna Berry,171,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Ella Bradbury,168,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Ellie Bishop,167,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Ellie Gavalas,158,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Elsie Conroy,172,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Elsie Day,165,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Erica Fowler,180,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,India Barker,164,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Lauren Ahrens,182,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Mizuki Brothwell,175,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Nikki Clover,180,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Rain Dodd,163,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Steph Asciak,164,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Tamsin Crook,178,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Western Bulldogs,Zoe Davies,182,https://www.footyinfo.com/team/western-bulldogs-vflw
+vflw,2026,Williamstown,Adalita Pizzinga,174,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Addison West,167,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Bella Smith,167,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Camryn Bux,165,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Dalia Edward,169,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Elise Vella,156,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Eliza Straford,159,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Ellen Williams,175,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Ellie McLinden,175,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Emily Eaves,165,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Gabriella De Angelis,162,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Georgia Howes,183,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Jazmin Tweddle-O'Donnell,175,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Kiara Boyd,173,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Krystal Russell,180,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Laura Blue,169,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Lilly Pearce,186,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Lilu Hung,176,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Maighan Fogas,162,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Megan Williamson,158,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Melina Ciavarella,153,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Mia Zielinski,174,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Naomi Ferres,164,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Neve Crowley,176,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Sharnie Whiting,169,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Sophia Rothfield,175,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Taelah Smith,169,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Teagan Brett,157,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Yasmin Welsford,163,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Zara Guss,172,https://www.footyinfo.com/team/williamstown-vflw
+vflw,2026,Williamstown,Zoe Day,172,https://www.footyinfo.com/team/williamstown-vflw

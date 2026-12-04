@@ -24,7 +24,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/dam.css">
+<link rel="stylesheet" href="../assets/dam-women.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :where(h1,h2,h3,p,ul,ol,figure){margin:0}
@@ -83,10 +83,10 @@
 .lx-note{margin:14px 2px 0;color:var(--ink-2);font-size:14.5px}.lx-note a{color:var(--hot-ink);font-weight:700;text-decoration:none}
 @media (max-width:1080px){.lx .lx-steps{grid-area:v;max-width:260px}}
 /* Club Lab */
-.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:32px;background:linear-gradient(120deg,#0c3a22,#0f5a33);color:#fff;border:0}
-.lab .kg{color:#7cf0ae}
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:32px;background:linear-gradient(120deg,#0c3a22,#993a21);color:#fff;border:0}
+.lab .kg{color:#efb1a2}
 .lab h3{font:900 clamp(30px,3.4vw,46px)/.95 var(--f-disp);letter-spacing:-.03em;margin:10px 0 14px}
-.lab h3 .acc{color:#7cf0ae}
+.lab h3 .acc{color:#efb1a2}
 .lab p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.5}
 .lab ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
 .lab li{padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.8)}
@@ -102,7 +102,7 @@
 .ix{border-top:2px solid var(--ink);background:#fff;border-radius:0 0 14px 14px;border-left:1px solid var(--rule-c);border-right:1px solid var(--rule-c);border-bottom:1px solid var(--rule-c)}
 .ix li+li{border-top:1px solid var(--rule-c)}
 .ix a{display:grid;grid-template-columns:64px minmax(0,1fr) 110px minmax(0,1.2fr) 150px 30px;gap:20px;align-items:center;padding:18px 20px;text-decoration:none;color:var(--ink);transition:background .15s}
-.ix a:hover{background:#f7fbf8}
+.ix a:hover{background:#fbf8f7}
 .ix-n{font:800 36px/.9 var(--f-disp);color:var(--hot);font-variant-numeric:tabular-nums}
 .ix-t{font:900 clamp(22px,2.2vw,28px)/1 var(--f-disp);letter-spacing:-.02em}
 .ix-lg{justify-self:start;padding:5px 8px;border-radius:99px;background:var(--hot-tint);color:var(--hot-ink);font:700 11px var(--f-body);letter-spacing:.04em}
@@ -155,12 +155,12 @@
     </div>
   </div>
 </section>
-<div class="hero-pad"><div class="wrap"><ul class="figs"><li><b class="num">511</b><span class="k">AFLW players rated</span></li><li><b class="num">491</b><span class="k">VFLW players rated</span></li><li><b class="num">117</b><span class="k">AFLW matches</span></li><li><b class="num">2026</b><span class="k">Season</span></li></ul></div></div>
+<div class="hero-pad"><div class="wrap"><ul class="figs"><li><b class="num">511</b><span class="k">AFLW players rated</span></li><li><b class="num">490</b><span class="k">VFLW players rated</span></li><li><b class="num">117</b><span class="k">AFLW matches</span></li><li><b class="num">2026</b><span class="k">Season</span></li></ul></div></div>
 
 <section class="sec" id="war-ladder" aria-labelledby="g-t"><div class="wrap">
   <div class="sh"><span class="sn">01</span><div><span class="kg">Footy Lab WAR</span><h2 id="g-t">Every AFLW player in 2026, <span class="acc">ranked</span></h2></div><p>Wins above replacement: how many extra wins a player added compared with a fringe player in her position. Zero is replacement level.</p></div>
   <figure class="box ladder-c">
-    <div class="lc-key k" aria-hidden="true"><span><i style="background:#0f9a4f"></i>Above replacement</span><span><i style="background:#7fa9e8"></i>Below</span></div>
+    <div class="lc-key k" aria-hidden="true"><span><i style="background:#e0532f"></i>Above replacement</span><span><i style="background:#7fa9e8"></i>Below</span></div>
     <div id="ladder" role="img" aria-label="Bar chart of all 511 AFLW players ranked by 2026 WAR, from Georgie Prespakis at plus 2.18 down to -0.41. 369 players are above replacement."></div>
     <figcaption class="lc-foot k"><span>Source: Footy Lab WAR (VFL WAR formula), 2026 AFLW season</span><a href="aflw-war.html">Full rankings &rarr;</a></figcaption>
   </figure>
@@ -201,8 +201,8 @@
 <script>
 (function(){
 var d=document,$=function(x){return d.getElementById(x)},el=FL.el,f2=FL.f2,rows=FL.warRows();
-var G='#0f9a4f',B='#7fa9e8',INK='#0e1612',GRID='#eef1ef';
-$('ground').appendChild(FL.oval({stroke:'#9fc3ad',sw:4,stripes:['#e6f3eb','#f4faf6'],fill:'#f4faf6',id:'home'}));
+var G='#e0532f',B='#7fa9e8',INK='#0e1612',GRID='#eef1ef';
+$('ground').appendChild(FL.oval({stroke:'#d1beb9',sw:4,stripes:['#f3e9e7','#faf5f4'],fill:'#faf5f4',id:'home'}));
 if(!rows.length)return;
 var mx=rows[0].w,mn=rows[rows.length-1].w,above=rows.filter(function(r){return r.w>0}).length;
 
