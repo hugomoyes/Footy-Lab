@@ -349,6 +349,7 @@ def method_page():
     <h3>Data and sources</h3>
     <p><strong>Season stats</strong> (per-game averages, ages, AFLW positions): supplied data-provider season files. The underlying statistics are recorded by Champion Data for the AFL.</p>
     <p><strong>Results and match-by-match stats</strong> (club margins for WAR, and everything in the Club Lab and Training Lab): the AFL match centre feed, pulled with the fitzRoy R package (James Day and contributors, MIT licence).</p>
+    <p><strong>Heights and some quarter-by-quarter scores</strong> (Club Lab and Training Lab): footyinfo.com.</p>
     <p class="sm">Footy Lab is independent and isn't affiliated with or endorsed by the AFL, AFLW, VFL, VFLW or Champion Data. Only derived numbers are published. A blank stat is shown as a dash, never a zero. The VFLW match feed leaves several stats blank (time on ground, metres gained, turnovers, clangers, one percenters, marks inside 50, goal assists), so the Club Lab leaves them out for VFLW rather than showing zeros. Women's data is kept separate from the men's and never scaled from it.</p>
   </div>
 </div>
