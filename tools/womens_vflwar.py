@@ -15,7 +15,9 @@ out the same way from each women's competition, as the VFL model does from the V
         are for the VFL)
   K     points of season margin per win, fitted on club margins against wins, 2025-26
 
-Inputs: provider season files (finals included, as supplied) and fitzRoy results for the club margins.
+Home and away only, like the men's models: finals games (from the fitzRoy match feed) are taken back out of the
+season-file averages, and club margins use home and away results.
+Inputs: provider season files and fitzRoy match data.
 VFLW positions aren't published: they come from the women's position model (inferred) via POSFILE.
 Usage: python3 tools/womens_vflwar.py RAW_FITZROY SEASON_FILES POSFILE_FOLDER OUT
   POSFILE_FOLDER holds vflw_positions.csv (name, team, season, pos)
@@ -47,12 +49,50 @@ def equity(d):
 
 def results(comp, y):
     _, r = W.load_matches(comp, y)
+    r = r[~r['round'].str.contains('Final')]   # home and away only, like the men's models
     rows = []
     for m in r.itertuples(index=False):
         h, a, hs, as_ = DISPLAY.get(m.home, m.home), DISPLAY.get(m.away, m.away), m.hs, m[4]
         rows += [(h, hs - as_, int(hs > as_) + .5 * (hs == as_)), (a, as_ - hs, int(as_ > hs) + .5 * (hs == as_))]
     g = pd.DataFrame(rows, columns=['team', 'margin', 'win']).groupby('team').agg(margin=('margin', 'sum'), wins=('win', 'sum'), games=('win', 'size'))
     return g
+
+
+FEED = {'Goals_Avg': 'Goals', 'Behinds': 'Behinds', 'Disposals': 'Disposals', 'Intercepts': 'Intercepts', 'ContestedMarks': 'ContestedMarks',
+        'Inside50s': 'Inside50s', 'TotalClearances': 'Clearances', 'ScoreInvolvements': 'ScoreInvolvements', 'TacklesInside50': 'TacklesInside50',
+        'ContestedPossessions': 'ContestedPossessions', 'FreesAgainst': 'FreesAgainst', 'Tackles': 'Tackles'}
+
+
+def home_and_away(d, comp, y):
+    """The season files include finals. Take each player's finals games (from the AFL match feed) back out of her
+    season averages, so WAR counts home and away games only, as the men's models do."""
+    g, r = W.load_matches(comp, y)
+    fin = g[g.match.isin(set(r[r['round'].str.contains('Final')].match))].copy()
+    fin['team'] = fin.team.map(lambda t: DISPLAY.get(t, t))
+    f = fin.groupby([fin.name.map(nk), 'team']).agg(n=('match', 'nunique'), eff=('EffDisposals', 'sum'),
+                                                   **{k: (v, 'sum') for k, v in FEED.items()}).reset_index()
+    fk = {(a, t): row for a, t, row in zip(f.name, f.team, f.itertuples())}
+    fn = {}
+    for row in f.itertuples(): fn.setdefault(row.name, []).append(row)
+    d = d.copy(); d['finals'] = 0
+    for i, p in d.iterrows():
+        k = nk(p.Player)
+        x = fk.get((k, p.Team)) or (fn[k][0] if p.Team == 'Multiple clubs' and len(fn.get(k, [])) == 1 else None)
+        if x is None: continue
+        if (d.Player.map(nk) == k).sum() > 1 and (d[(d.Player.map(nk) == k)].Team == p.Team).sum() > 1:
+            continue   # two players with one name at one club (the feed merges them): can't split their finals, leave as supplied
+        n0 = p.Matches; n1 = n0 - x.n
+        if n1 <= 0: d.loc[i, 'Matches'] = 0; continue
+        disp_all = p.Disposals * n0; disp_f = x.Disposals
+        eff_all = (p.DisposalEfficiency / 100 * disp_all) if pd.notna(p.DisposalEfficiency) else np.nan
+        for col in FEED:
+            if pd.notna(p[col]): d.loc[i, col] = (p[col] * n0 - getattr(x, col)) / n1
+        if pd.notna(eff_all) and disp_all - disp_f > 0:
+            d.loc[i, 'DisposalEfficiency'] = (eff_all - x.eff) / (disp_all - disp_f) * 100
+        d.loc[i, 'Matches'] = n1; d.loc[i, 'finals'] = x.n
+    print(f'  {comp} {y}: finals removed for {int((d.finals > 0).sum())} players ({int(d.finals.sum())} games), '
+          f'{int((d.Matches == 0).sum())} players had only finals')
+    return d[d.Matches > 0]
 
 
 def run(comp):
@@ -62,6 +102,7 @@ def run(comp):
     for y in YEARS:
         d = pd.read_csv(f'{SEAS}{comp}-player-stats-{y}.csv')
         d['Team'] = d.Team.replace(RENAME).replace({'Multiple': 'Multiple clubs'})
+        d = home_and_away(d, comp, y)
         num = ['Goals_Avg', 'Intercepts', 'Disposals', 'DisposalEfficiency', 'ContestedMarks', 'Inside50s', 'TotalClearances',
                'ScoreInvolvements', 'TacklesInside50', 'ContestedPossessions', 'FreesAgainst', 'Behinds', 'Tackles']
         x = d[num].copy(); x['DisposalEfficiency'] = x.DisposalEfficiency.fillna(72); x = x.fillna(0)   # blank DE: no credit either way

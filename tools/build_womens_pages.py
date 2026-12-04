@@ -165,7 +165,7 @@ def war_page(comp):
     s = rep(s, '<div class="badge">Footy Lab VFL WAR · 2026</div>', f'<div class="badge">Footy Lab {X} WAR · 2025 and 2026</div>')
     s = rep(s, '<h1>VFL <span>WAR</span><br>Dashboard</h1>', f'<h1>{X} <span>WAR</span><br>Dashboard</h1>')
     s = rep(s, '<div class="meta">Wins Above VFL Replacement · Same formula as AFL WAR · Equity estimated from VFL stats · Minimum 5 games</div>',
-            f'<div class="meta">Wins Above {X} Replacement · Same formula as VFL WAR · Equity estimated from {X} stats · Finals included</div>')
+            f'<div class="meta">Wins Above {X} Replacement · Same formula as VFL WAR · Equity estimated from {X} stats · Home and away</div>')
     note = (f'{X} WAR is how many extra wins a player adds compared with a fringe {X} player in her position. It uses the Footy Lab VFL WAR formula '
             f'unchanged; the league average, replacement levels and points per win are worked out from the {X} itself. ')
     note += (f'Players marked <span class="aflt" style="margin:0">Played {O}</span> also played {O} that season; their {X} WAR only counts their {X} games. ')
@@ -214,8 +214,8 @@ def profile_page(comp, data):
     s = rep(s, 'vs VFL ${esc(r[2].toLowerCase())}s · pct.', f'vs {X} ${{esc(r[2].toLowerCase())}}s · pct.')
     s = rep(s, "' · VFL Player Profile · Footy Lab'", f"' · {X} Player Profile · Footy Lab'")
     pos_note = 'Positions are estimated from stats (VFLW doesn\\\'t publish them). ' if comp == 'vflw' else 'Positions are as listed by Champion Data. '
-    note = (f"<div class=\"note\">{X} WAR counts every {X} game in the season, finals included${{r[6]?', so her {O} games aren\\'t included':''}}. "
-            f"Stats are per {X} game. Bars are percentiles against {X} ${{esc(r[2].toLowerCase())}}s that season. {pos_note}"
+    note = (f"<div class=\"note\">{X} WAR counts {X} home and away games only${{r[6]?', so her {O} games aren\\'t included':''}}. "
+            f"Stats are per {X} game across the whole season, finals included. Bars are percentiles against {X} ${{esc(r[2].toLowerCase())}}s that season. {pos_note}"
             f"The radar compares her with all {X} players with 5+ games that season. ↓ lower is better. <a href=\"how-war-works.html\">How women's WAR works</a></div>")
     s = re.sub(r'<div class="note">VFL WAR counts.*?</div>', lambda m: note, s, count=1, flags=re.S)
     s = s.replace("${r[3]<6?'<span class=\"ss\">Small sample</span>':''}", "${r[3]<5?'<span class=\"ss\">Small sample</span>':''}")
@@ -290,7 +290,7 @@ def method_page():
 
   <div class="hw">
     <h3><span>3</span>Team adjustment</h3>
-    <p>Each club gets an adjustment so its players add up to its actual points margin for the season, shared out by games played. That's <strong>T</strong>. Margins come from every 2025 and 2026 result in the AFL match centre feed. Unlike the men's models, finals are included, because the women's season files count finals games.</p>
+    <p>Each club gets an adjustment so its players add up to its actual points margin for the season, shared out by games played. That's <strong>T</strong>. Margins come from every 2025 and 2026 home and away result in the AFL match centre feed. Finals are left out, as in the men's models: the season files count finals games, so each player's finals (from the match feed) are taken back out of her season averages before step 1.</p>
   </div>
 
   <div class="hw">
@@ -303,7 +303,7 @@ def method_page():
 
   <div class="hw">
     <h3><span>5 + 6</span>Accumulate, then convert to wins</h3>
-    <p>Multiply points above replacement per game by games played, then divide by the points of margin it takes to add one win across a season: <strong>{A["K"]}</strong> in the AFLW and <strong>{V["K"]}</strong> in the VFLW, from fitting every club's season margin against its wins in 2025 and 2026. The VFL figure is 100.5. Lower scoring means fewer points buy a win.</p>
+    <p>Multiply points above replacement per game by games played, then divide by the points of margin it takes to add one win across a season: <strong>{A["K"]}</strong> in the AFLW and <strong>{V["K"]}</strong> in the VFLW, from fitting every club's season margin against its wins in the 2025 and 2026 home and away seasons. The VFL figure is 100.5. Lower scoring means fewer points buy a win.</p>
   </div>
 
   <div class="hw ex">
@@ -354,7 +354,7 @@ def method_page():
 </div>
 '''
     s = re.sub(r'<div id="pstats" class="panel on">.*?\n</div>\n</div>', lambda m: body + '</div>', s, count=1, flags=re.S)
-    s = rep(s, '<div class="badge">2026 VFL · WAR v37 · Home &amp; Away</div>', '<div class="badge">AFLW and VFLW · 2025 and 2026 · Finals included</div>')
+    s = rep(s, '<div class="badge">2026 VFL · WAR v37 · Home &amp; Away</div>', '<div class="badge">AFLW and VFLW · 2025 and 2026 · Home &amp; Away</div>')
     s = rep(s, '<h1>How VFL <span>WAR</span> works</h1>', '<h1>How women\'s <span>WAR</span> works</h1>')
     s = re.sub(r'<div class="meta">The formula step by step.*?</div>', '<div class="meta">The VFL WAR formula, applied to the AFLW and VFLW · Step by step · Data and sources</div>', s, count=1)
     s = re.sub(r'<title>[^<]*</title>', "<title>How women's WAR works · Footy Lab</title>", s, count=1)
@@ -411,7 +411,7 @@ def home_page():
 </div></section>
 
 <section class="sec" id="tools" aria-labelledby="t-h"><div class="wrap">
-  <div class="sh"><span class="sn">03</span><div><span class="kg">The tools</span><h2 id="t-h">Dig into the <span class="acc">data</span></h2></div><p>Interactive tools for the 2025 and 2026 seasons, finals included.</p></div>
+  <div class="sh"><span class="sn">03</span><div><span class="kg">The tools</span><h2 id="t-h">Dig into the <span class="acc">data</span></h2></div><p>Interactive tools for the 2025 and 2026 seasons. WAR covers home and away games.</p></div>
   <ol class="ix">
     <li><a href="aflw-war.html"><span class="ix-n">01</span><span class="ix-t">AFLW WAR</span><span class="ix-lg">AFLW</span><span class="ix-d">Every player ranked, searchable by club and position.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
     <li><a href="vflw-war.html"><span class="ix-n">02</span><span class="ix-t">VFLW WAR</span><span class="ix-lg">VFLW</span><span class="ix-d">Footy Lab WAR for the VFLW. Every player rated for 2025 and 2026.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>

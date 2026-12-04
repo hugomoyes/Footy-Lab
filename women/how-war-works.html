@@ -183,7 +183,7 @@ h1{font-size:clamp(40px,7vw,68px)}
 
 <div class="page" id="main">
 <header class="dam-hero"><span class="dam-pin">Method · WAR</span>
-  <div class="badge">AFLW and VFLW · 2025 and 2026 · Finals included</div>
+  <div class="badge">AFLW and VFLW · 2025 and 2026 · Home &amp; Away</div>
   <h1>How women's <span>WAR</span> works</h1>
   <div class="meta">The VFL WAR formula, applied to the AFLW and VFLW · Step by step · Data and sources</div>
 </header>
@@ -202,7 +202,7 @@ h1{font-size:clamp(40px,7vw,68px)}
     </div>
   </div>
 
-  <div class="formula">WAR = (V + T &minus; R<sub>pos</sub>) &times; Games &divide; K &nbsp;·&nbsp; AFLW K = 85.3 &nbsp;·&nbsp; VFLW K = 82.9</div>
+  <div class="formula">WAR = (V + T &minus; R<sub>pos</sub>) &times; Games &divide; K &nbsp;·&nbsp; AFLW K = 84.4 &nbsp;·&nbsp; VFLW K = 85.2</div>
 
   <div class="hw">
     <h3><span>1</span>Estimated value per game</h3>
@@ -216,54 +216,54 @@ h1{font-size:clamp(40px,7vw,68px)}
 
   <div class="hw">
     <h3><span>2</span>Minus the league average</h3>
-    <p>Take away the competition's average for that season, weighted by games. In 2026 that was <strong>7.84 points per game in the AFLW</strong> and <strong>6.63 in the VFLW</strong> (the VFL's is 6.22). What's left is <strong>V</strong>: points above an average player in that competition.</p>
+    <p>Take away the competition's average for that season, weighted by games. In 2026 that was <strong>7.82 points per game in the AFLW</strong> and <strong>6.64 in the VFLW</strong> (the VFL's is 6.22). What's left is <strong>V</strong>: points above an average player in that competition.</p>
   </div>
 
   <div class="hw">
     <h3><span>3</span>Team adjustment</h3>
-    <p>Each club gets an adjustment so its players add up to its actual points margin for the season, shared out by games played. That's <strong>T</strong>. Margins come from every 2025 and 2026 result in the AFL match centre feed. Unlike the men's models, finals are included, because the women's season files count finals games.</p>
+    <p>Each club gets an adjustment so its players add up to its actual points margin for the season, shared out by games played. That's <strong>T</strong>. Margins come from every 2025 and 2026 home and away result in the AFL match centre feed. Finals are left out, as in the men's models: the season files count finals games, so each player's finals (from the match feed) are taken back out of her season averages before step 1.</p>
   </div>
 
   <div class="hw">
     <h3><span>4</span>Minus replacement level</h3>
-    <p>Replacement level is the player any club can call on: players outside their club's top 20 for games played, pooled across 2025 and 2026, the same cut-off as VFL WAR. In the VFLW, players who also played AFLW that season are left out of this group, as AFL-listed players are in the VFL. Where a position has only a few fringe players, its level is pulled towards the overall fringe level (-2.60 AFLW, -1.95 VFLW) so one or two players can't set it.</p>
-    <p style="margin-top:12px"><strong>AFLW</strong></p><div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder<small>VFL: -1.15 · fringe pool 53</small></div><div class="sw-val" style="color:#141414">-1.37</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>VFL: -1.84 · fringe pool 75</small></div><div class="sw-val" style="color:#141414">-2.48</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward<small>VFL: -1.72 · fringe pool 17</small></div><div class="sw-val" style="color:#141414">-2.50</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender<small>VFL: -1.39 · fringe pool 23</small></div><div class="sw-val" style="color:#141414">-2.58</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>VFL: -0.47 · fringe pool 22</small></div><div class="sw-val" style="color:#141414">-2.83</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>VFL: -2.13 · fringe pool 18</small></div><div class="sw-val" style="color:#141414">-3.16</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>VFL: -2.72 · fringe pool 97</small></div><div class="sw-val" style="color:#141414">-3.23</div></div></div>
-    <p style="margin-top:12px"><strong>VFLW</strong></p><div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender<small>VFL: -1.39 · fringe pool 12</small></div><div class="sw-val" style="color:#141414">-1.10</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>VFL: -1.84 · fringe pool 80</small></div><div class="sw-val" style="color:#141414">-1.67</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>VFL: -0.47 · fringe pool 21</small></div><div class="sw-val" style="color:#141414">-1.71</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder<small>VFL: -1.15 · fringe pool 102</small></div><div class="sw-val" style="color:#141414">-1.92</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>VFL: -2.13 · fringe pool 19</small></div><div class="sw-val" style="color:#141414">-2.18</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>VFL: -2.72 · fringe pool 107</small></div><div class="sw-val" style="color:#141414">-2.44</div></div></div>
+    <p>Replacement level is the player any club can call on: players outside their club's top 20 for games played, pooled across 2025 and 2026, the same cut-off as VFL WAR. In the VFLW, players who also played AFLW that season are left out of this group, as AFL-listed players are in the VFL. Where a position has only a few fringe players, its level is pulled towards the overall fringe level (-2.65 AFLW, -1.96 VFLW) so one or two players can't set it.</p>
+    <p style="margin-top:12px"><strong>AFLW</strong></p><div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder<small>VFL: -1.15 · fringe pool 55</small></div><div class="sw-val" style="color:#141414">-1.48</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender<small>VFL: -1.39 · fringe pool 23</small></div><div class="sw-val" style="color:#141414">-2.40</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0891b2"></i>Mid-Forward<small>VFL: -1.72 · fringe pool 17</small></div><div class="sw-val" style="color:#141414">-2.54</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>VFL: -1.84 · fringe pool 75</small></div><div class="sw-val" style="color:#141414">-2.62</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>VFL: -0.47 · fringe pool 21</small></div><div class="sw-val" style="color:#141414">-3.07</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>VFL: -2.13 · fringe pool 19</small></div><div class="sw-val" style="color:#141414">-3.12</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>VFL: -2.72 · fringe pool 94</small></div><div class="sw-val" style="color:#141414">-3.26</div></div></div>
+    <p style="margin-top:12px"><strong>VFLW</strong></p><div class="stat-grid"><div class="sr"><div class="sn"><i class="pdot" style="background:#2f63b8"></i>Key Defender<small>VFL: -1.39 · fringe pool 12</small></div><div class="sw-val" style="color:#141414">-1.07</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#7c3aed"></i>Gen. Defender<small>VFL: -1.84 · fringe pool 79</small></div><div class="sw-val" style="color:#141414">-1.66</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#6f6e69"></i>Ruck<small>VFL: -0.47 · fringe pool 21</small></div><div class="sw-val" style="color:#141414">-1.71</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#0f9a4f"></i>Midfielder<small>VFL: -1.15 · fringe pool 104</small></div><div class="sw-val" style="color:#141414">-1.97</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#f2542d"></i>Key Forward<small>VFL: -2.13 · fringe pool 19</small></div><div class="sw-val" style="color:#141414">-2.22</div></div><div class="sr"><div class="sn"><i class="pdot" style="background:#ca8a04"></i>Gen. Forward<small>VFL: -2.72 · fringe pool 105</small></div><div class="sw-val" style="color:#141414">-2.46</div></div></div>
     <p class="sm">Points per game compared with an average player in that competition. AFLW positions are listed by Champion Data. VFLW positions aren't published, so each player's position is estimated from her stats and her line-up spot, using a model trained on AFLW players' listed positions. The VFLW has no mid-forward group as a result.</p>
   </div>
 
   <div class="hw">
     <h3><span>5 + 6</span>Accumulate, then convert to wins</h3>
-    <p>Multiply points above replacement per game by games played, then divide by the points of margin it takes to add one win across a season: <strong>85.3</strong> in the AFLW and <strong>82.9</strong> in the VFLW, from fitting every club's season margin against its wins in 2025 and 2026. The VFL figure is 100.5. Lower scoring means fewer points buy a win.</p>
+    <p>Multiply points above replacement per game by games played, then divide by the points of margin it takes to add one win across a season: <strong>84.4</strong> in the AFLW and <strong>85.2</strong> in the VFLW, from fitting every club's season margin against its wins in the 2025 and 2026 home and away seasons. The VFL figure is 100.5. Lower scoring means fewer points buy a win.</p>
   </div>
 
   <div class="hw ex">
     <h3>Worked example: Georgie Prespakis, AFLW 2026</h3>
     <table class="wx">
-      <tr><td>AFLW games (Geelong)</td><td>14</td></tr>
-      <tr><td>Estimated equity per game (30.2 disposals, 8.1 clearances, 4.4 inside 50s, 5.4 intercepts)</td><td>20.26</td></tr>
-      <tr><td>Tackles per game (5.3 &times; 0.25)</td><td>+1.32</td></tr>
-      <tr><td>Value per game</td><td>21.58</td></tr>
-      <tr><td>Minus AFLW average (7.84) = V</td><td>13.74</td></tr>
-      <tr><td>Plus team adjustment T (Geelong)</td><td>&minus;0.53</td></tr>
-      <tr><td>Minus replacement level for a midfielder (&minus;1.37)</td><td>14.57</td></tr>
-      <tr><td>&times; 14 games = points above replacement</td><td>204.0</td></tr>
-      <tr class="tot"><td>&divide; 85.3 = AFLW WAR</td><td>+2.39</td></tr>
+      <tr><td>AFLW games (Geelong)</td><td>12</td></tr>
+      <tr><td>Estimated equity per game (30.6 disposals, 8.1 clearances, 4.5 inside 50s, 5.2 intercepts)</td><td>20.91</td></tr>
+      <tr><td>Tackles per game (5.1 &times; 0.25)</td><td>+1.27</td></tr>
+      <tr><td>Value per game</td><td>22.18</td></tr>
+      <tr><td>Minus AFLW average (7.82) = V</td><td>14.37</td></tr>
+      <tr><td>Plus team adjustment T (Geelong)</td><td>&minus;0.52</td></tr>
+      <tr><td>Minus replacement level for a midfielder (&minus;1.48)</td><td>15.33</td></tr>
+      <tr><td>&times; 12 games = points above replacement</td><td>183.9</td></tr>
+      <tr class="tot"><td>&divide; 84.4 = AFLW WAR</td><td>+2.18</td></tr>
     </table>
   </div>
 
   <div class="hw">
     <h3>What the numbers mean</h3>
-    <p>The AFLW adds up to about 135 to 139 WAR a season and the VFLW about 90 to 95. In 2026 the AFLW leader was Georgie Prespakis on 2.39, with 35 players on 1.0 or more. The VFLW leader was Ava Seton on 2.04, with 16 on 1.0 or more.</p>
+    <p>The AFLW adds up to about 130 to 133 WAR a season and the VFLW about 82 to 88. In 2026 the AFLW leader was Georgie Prespakis on 2.18, with 32 players on 1.0 or more. The VFLW leader was Ava Seton on 1.77, with 11 on 1.0 or more.</p>
   </div>
 
   <div class="hw">
     <h3>Does it work?</h3>
     <div class="stat-grid">
-      <div class="sr"><div class="sn">AFLW club WAR vs wins<small>Correlation between a club's total WAR and its actual wins, 2025 / 2026. VFL WAR: 0.93.</small></div><div class="sw-val" style="color:#0f9a4f">0.94 / 0.97</div></div>
-      <div class="sr"><div class="sn">VFLW club WAR vs wins<small>2025 / 2026</small></div><div class="sw-val" style="color:#0f9a4f">0.97 / 0.96</div></div>
-      <div class="sr"><div class="sn">AFLW year-to-year<small>WAR per game, 2025 to 2026, 5+ games both years (336 players). VFL WAR: 0.62.</small></div><div class="sw-val" style="color:#0f9a4f">0.73</div></div>
-      <div class="sr"><div class="sn">VFLW year-to-year<small>180 players</small></div><div class="sw-val" style="color:#0f9a4f">0.66</div></div>
+      <div class="sr"><div class="sn">AFLW club WAR vs wins<small>Correlation between a club's total WAR and its actual wins, 2025 / 2026. VFL WAR: 0.93.</small></div><div class="sw-val" style="color:#0f9a4f">0.90 / 0.95</div></div>
+      <div class="sr"><div class="sn">VFLW club WAR vs wins<small>2025 / 2026</small></div><div class="sw-val" style="color:#0f9a4f">0.94 / 0.94</div></div>
+      <div class="sr"><div class="sn">AFLW year-to-year<small>WAR per game, 2025 to 2026, 5+ games both years (328 players). VFL WAR: 0.62.</small></div><div class="sw-val" style="color:#0f9a4f">0.72</div></div>
+      <div class="sr"><div class="sn">VFLW year-to-year<small>178 players</small></div><div class="sw-val" style="color:#0f9a4f">0.64</div></div>
     </div>
     <p class="sm">Club WAR against wins mostly shows the sums add up (the team adjustment makes sure of that). Year-to-year is the better test: it's how much of a player's number carries from one season to the next.</p>
   </div>
