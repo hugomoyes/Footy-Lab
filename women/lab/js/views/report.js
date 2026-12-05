@@ -144,7 +144,7 @@
   };
 
   /* One line describing a coded event: when, what, the coded values and notes. */
-  const evLines = f => (f.eventIds || []).map(id => M.event(id)).filter(Boolean).sort((a, b) => a.period - b.period || ((U.parseClock(a.clock) || 0) - (U.parseClock(b.clock) || 0)) * (M.state.settings.clockMode === 'elapsed' ? 1 : -1)).map(e => Lab.eventLine(e));
+  const evLines = f => (f.eventIds || []).map(id => M.event(id)).filter(Boolean).sort((a, b) => a.period - b.period || ((U.parseClock(a.clock) || 0) - (U.parseClock(b.clock) || 0)) * (M.clockMode(M.match(a.matchId)) === 'countdown' ? -1 : 1)).map(e => Lab.eventLine(e));
   const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const EVCAP = 6;
   const evHTML = f => { const l = evLines(f); return l.length ? `<p class="small"><b>Coded events:</b></p><ul class="small ev-list">${l.slice(0, EVCAP).map(x => `<li>${U.esc(x)}</li>`).join('')}${l.length > EVCAP ? `<li class="muted">and ${l.length - EVCAP} more</li>` : ''}</ul>` : ''; };

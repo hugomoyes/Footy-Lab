@@ -12,14 +12,14 @@
     const m = M.match(e.matchId);
     const qs = M.quarterSecs(m);
     const c = U.parseClock(e.clock);
-    const countdown = M.state.settings.clockMode !== 'elapsed';
+    const mode = M.clockMode(m), countdown = mode === 'countdown';
     const el = c == null ? null : Math.max(0, countdown ? qs - c : c);
     const tpl = M.template(e.templateId);
     const marginField = tpl && tpl.fields.find(f => f.type === 'margin');
     const mg = marginField ? e.v[marginField.key] : null;
     return {
       m, el, qs,
-      window: el == null ? '' : el < 300 ? 'First 5 min' : el < 600 ? '5–10 min' : el < 900 ? '10–15 min' : '15+ min',
+      window: el == null ? '' : el < 300 ? 'First 5 min' : el < 600 ? '5–10 min' : el < 900 ? '10–15 min' : mode !== 'running' ? '15+ min' : el < 1200 ? '15–20 min' : el < 1500 ? '20–25 min' : '25+ min',
       half: e.period ? (e.period <= 2 ? '1st half' : '2nd half') : '',
       scoreState: mg == null || mg === '' || isNaN(mg) ? '' : +mg <= -19 ? 'Trailing 19+' : +mg < 0 ? 'Trailing 1–18' : +mg === 0 ? 'Level' : +mg < 19 ? 'Leading 1–18' : 'Leading 19+'
     };
@@ -29,7 +29,7 @@
   function dims(tpl, ws) {
     const base = [
       { key: '_match', label: 'Match' }, { key: '_period', label: 'Quarter' }, { key: '_half', label: 'Half' },
-      { key: '_window', label: 'Time into quarter', order: ['First 5 min', '5–10 min', '10–15 min', '15+ min'] },
+      { key: '_window', label: 'Time into quarter', order: ['First 5 min', '5–10 min', '10–15 min', '15+ min', '15–20 min', '20–25 min', '25+ min'] },
       { key: '_team', label: 'Coded for' }
     ];
     if (tpl && tpl.fields.some(f => f.type === 'margin')) base.push({ key: '_state', label: 'Score state', order: ['Trailing 19+', 'Trailing 1–18', 'Level', 'Leading 1–18', 'Leading 19+'] });

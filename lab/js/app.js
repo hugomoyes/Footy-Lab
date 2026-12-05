@@ -307,6 +307,8 @@
   window.addEventListener('storage', e => { if (e.key === M.KEY || e.key === M.TKEY) { M.load(); render(); U.toast('Updated with changes made in another tab'); } });
 
   M.load();
+  /* Games coded before each match had its own clock setting keep the clock they were coded with. */
+  (() => { const coded = new Set(M.state.events.map(e => e.matchId)); let n = 0; M.state.matches.forEach(m => { if (!m.clockMode && coded.has(m.id)) { m.clockMode = M.state.settings.clockMode === 'countdown' ? 'countdown' : 'elapsed'; n++; } }); if (n) M.save(); })();
   /* A finding left unsaved when the page closed is thrown away. */
   (() => { const n0 = M.tl.findings.length + M.state.findings.length; M.tl.findings = M.tl.findings.filter(f => !f.draftNew); M.state.findings = M.state.findings.filter(f => !f.draftNew); if (M.tl.findings.length + M.state.findings.length !== n0) M.save(); })();
   if (Lab.MD && Lab.MD.syncSavedMatches) Lab.MD.syncSavedMatches();

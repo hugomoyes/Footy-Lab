@@ -218,6 +218,11 @@
     return { for: a.pts, against: b.pts, margin: a.pts - b.pts, res: a.pts > b.pts ? 'Win' : a.pts < b.pts ? 'Loss' : 'Draw' };
   }
   function quarterSecs(m) { return ((m && +m.quarterMins) || +state.settings.quarterMins || 20) * 60; }
+  /* How the match clock reads: 'running' counts up and never stops (most VFL and VFLW streams),
+     'elapsed' counts up but stops for stoppages (AFL TV), 'countdown' shows time left.
+     A match can set its own; VFL and VFLW games default to running; others use the setting. */
+  const CLOCKS = { running: 'Counts up, never stops (VFL streams)', elapsed: 'Counts up, stops at stoppages (AFL TV)', countdown: 'Counts down (time left)' };
+  function clockMode(m) { if (m && CLOCKS[m.clockMode]) return m.clockMode; if (m && /^VFLW?$/i.test(m.competition || '')) return 'running'; return CLOCKS[state.settings.clockMode] ? state.settings.clockMode : 'elapsed'; }
 
   /* ---------- metrics and stats ---------- */
   function metric(id) { return state.metrics.find(x => x.id === id) || null; }
@@ -425,7 +430,7 @@
     load, save, on, emit, bytes, get state() { return state; }, get tl() { return tl; }, get persistOk() { return persistOk; }, libraryInfo,
     ws, addWorkspace, updateWorkspace, removeWorkspace, selectWorkspace, wsMatches, wsAllMatches, ourMatches, involves, sortMatches, roundOrder,
     teams, roster, addPlayer, updatePlayer, removePlayer, player, playerName, findPlayer,
-    match, addMatch, updateMatch, removeMatch, matchUsage, opponentIn, matchLabel, parseScore, result, quarterSecs,
+    match, addMatch, updateMatch, removeMatch, matchUsage, opponentIn, matchLabel, parseScore, result, quarterSecs, clockMode, CLOCKS,
     metric, saveMetric, removeMetric, setTeamStat, setPlayerStat, teamValue, playerValue, hasTeamStats, tsKey, psKey,
     template, saveTemplate, removeTemplate, restoreStarters, event, addEvent, updateEvent, removeEvent,
     setVideo, addClip, updateClip, removeClip, playlists, playlist, addPlaylist, updatePlaylist, removePlaylist,

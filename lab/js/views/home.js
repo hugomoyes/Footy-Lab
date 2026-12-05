@@ -47,7 +47,7 @@
 
       <details class="sec card"><summary><b>Match clock settings</b></summary>
         <div class="form" style="max-width:640px;margin-top:10px">
-          <label>Clock you type when coding<select id="clkMode"><option value="countdown" ${M.state.settings.clockMode !== 'elapsed' ? 'selected' : ''}>Time remaining (counts down)</option><option value="elapsed" ${M.state.settings.clockMode === 'elapsed' ? 'selected' : ''}>Time elapsed (counts up)</option></select></label>
+          <label>Match clock for AFL and AFLW games<select id="clkMode">${Object.entries(M.CLOCKS).map(([k, l]) => `<option value="${k}" ${M.state.settings.clockMode === k ? 'selected' : ''}>${U.esc(l)}</option>`).join('')}</select></label>
           <label>Quarter length (minutes)<input id="qMins" type="number" min="5" max="30" value="${U.esc(M.state.settings.quarterMins)}"></label>
         </div><p class="sub">Used in both modes. A single match can have its own quarter length in its match details.</p>
       </details>`;

@@ -20,7 +20,8 @@
     if (c.active == null) c.active = 0;
     return c;
   }
-  const elapsedMode = () => M.state.settings.clockMode === 'elapsed';
+  const clockMode = () => M.clockMode(match());
+  const elapsedMode = () => clockMode() !== 'countdown';
   const tpl = () => M.template(st().templateId);
   const match = () => { const w = M.ws(); return w ? Lab.curMatch(w) : null; };
   const qsecs = () => M.quarterSecs(match());
@@ -203,7 +204,7 @@
           <span class="vc-sep"></span><button class="btn sm" id="kIn">Set in</button><button class="btn sm" id="kOut">Set out &amp; clip</button><span class="muted small" id="kPend">${vs.clipIn != null && vs.clipInMatch === m.id ? 'In ' + U.fmtVideoTime(vs.clipIn) : ''}</span>
           <span class="vc-sep"></span><span class="mono small">Video <span id="vidNow">0:00</span></span></div>
         <div class="vc-clock-row ${s ? 'on' : ''}">
-          ${s ? `<div><span class="k">Match clock (from video)</span><b class="vc-clock" id="vcClock">Q${s.period} ${U.fmtClock(s.clockSec)}</b></div>
+          ${s ? `<div><span class="k">Match clock (from video${clockMode() === 'elapsed' ? ', drifts at stoppages' : ''})</span><b class="vc-clock" id="vcClock">Q${s.period} ${U.fmtClock(s.clockSec)}</b></div>
             <label class="vc-set">Broadcast shows<input id="vcSet" placeholder="${U.fmtClock(s.clockSec)}" aria-label="Type the clock shown on the broadcast"></label>`
           : `<div><span class="k">Match clock</span><p class="small" style="margin:0">Press <b>Q1 starts here</b> at the first bounce. The quarter and clock then come from the video.</p></div>`}
           <div class="ctl">${[1, 2, 3, 4].map(q => `<button class="btn sm${q === nextQ ? ' g' : ''}" data-qstart="${q}" title="${off[q] != null ? `Q${q} starts at ${U.fmtVideoTime(off[q])}. Press to move it to now.` : `Mark the Q${q} first bounce here`}">Q${q} ${off[q] != null ? '✓' : 'starts here'}</button>`).join('')}</div>
@@ -213,7 +214,7 @@
         <div class="form"><label class="full">Video link (direct .mp4/.webm, YouTube, or where the file is kept)<input id="vUrl" value="${U.esc(v.url || '')}"></label></div><div class="ctl" style="margin-top:6px"><button class="btn sm" id="vSave">Save link</button></div>
         <p class="sub" style="margin-top:8px">Video time of each quarter's first bounce (h:mm:ss).</p>
         <div class="offs">${[1, 2, 3, 4].map(q => `<label>Q${q}<input data-off="${q}" value="${off[q] != null ? U.fmtVideoTime(off[q]) : ''}" placeholder="h:mm:ss"></label>`).join('')}</div>
-        <div class="ctl" style="margin-top:8px"><button class="btn sm" id="offSave">Save quarter times</button><label class="small">Clock<select id="clkMode2" class="mini"><option value="elapsed" ${elapsedMode() ? 'selected' : ''}>counts up (broadcast)</option><option value="countdown" ${elapsedMode() ? '' : 'selected'}>counts down</option></select></label></div>
+        <div class="ctl" style="margin-top:8px"><button class="btn sm" id="offSave">Save quarter times</button><label class="small">This match’s clock<select id="clkMode2" class="mini">${Object.entries(M.CLOCKS).map(([k, l]) => `<option value="${k}" ${clockMode() === k ? 'selected' : ''}>${U.esc(l)}</option>`).join('')}</select></label></div>
       </details>
       <input type="file" id="vFile" accept="video/*" class="hidden"><input type="file" id="vFile2" accept="video/*" class="hidden">
     </section>`;
@@ -304,7 +305,7 @@
           <div class="card-h"><div><h2>${editing ? 'Edit event' : `Code ${U.esc(t.unit || 'event')}s`}</h2><p>${U.esc(t.description || '')}</p></div></div>
           ${editing ? `<p class="warnline okline">Editing Q${editing.period} ${U.esc(editing.clock)}${editing.video ? ' · video ' + U.fmtVideoTime(editing.video.time) : ''}. Save keeps its time. <button class="link" id="cEditX">Stop editing</button></p>` : ''}
           ${s || editing ? '' : `<div class="cbar cbar-tight"><div class="f"><label class="k">Quarter</label><div class="qbtns">${[1, 2, 3, 4, 5].map(q => `<button type="button" data-q="${q}" class="${c.period === q ? 'on' : ''}" ${q === 5 ? 'title="Extra time"' : ''}>${q === 5 ? 'ET' : 'Q' + q}</button>`).join('')}</div></div>
-            <div class="f"><label class="k" for="clockIn">Clock (${elapsedMode() ? 'elapsed' : 'time left'})</label><div class="ctl"><input id="clockIn" class="clock" value="${U.fmtClock(manualNow())}"><button class="btn sm" id="clockBtn">${c.runningSince ? 'Stop clock' : 'Start clock'}</button></div></div></div>`}
+            <div class="f"><label class="k" for="clockIn">Clock (${clockMode() === 'running' ? 'running, never stops' : clockMode() === 'elapsed' ? 'counts up' : 'time left'}) <button class="link" id="clkWhich" type="button">change</button></label><div class="ctl"><input id="clockIn" class="clock" value="${U.fmtClock(manualNow())}"><button class="btn sm" id="clockBtn">${c.runningSince ? 'Stop clock' : 'Start clock'}</button></div></div></div>`}
           ${c.mark && !editing ? `<p class="warnline okline">Marked Q${c.mark.period} ${U.esc(c.mark.clock)}${c.mark.video != null ? ' · video ' + U.fmtVideoTime(c.mark.video) : ''}. <button class="link" id="unmark">Clear</button></p>` : ''}
           <div style="margin-top:10px">${fs.map((f, i) => row(f, i, true)).join('')}</div>
           ${sticky().length ? `<details class="sticky-grp" ${(vs.stickyOpen != null ? vs.stickyOpen : sticky().some(f => !get(f.key))) ? 'open' : ''} id="stickyD"><summary>Carries over between events (${sticky().filter(f => get(f.key)).length}/${sticky().length} set)${sticky().some(f => get(f.key)) ? ': ' + U.esc(sticky().map(f => get(f.key)).filter(Boolean).map(x => M.playerName(x)).join(', ')) : ''}</summary>${sticky().map(f => row(f, -1, false)).join('')}</details>` : ''}
@@ -337,7 +338,8 @@
       if (vset) vset.onchange = () => { if (vset.value.trim()) setClockTo(vset.value); };
       U.$('#vSave', el).onclick = () => { M.setVideo(m.id, { url: U.$('#vUrl', el).value.trim() }); U.toast('Link saved'); };
       U.$('#offSave', el).onclick = () => { const o = {}; let bad = false; U.$$('[data-off]', el).forEach(i => { const x = U.parseVideoTime(i.value); if (i.value.trim() && x == null) bad = true; if (x != null) o[i.dataset.off] = x; }); if (bad) { U.toast('Use h:mm:ss', 'warn'); return; } M.setVideo(m.id, { offsets: o }); U.toast('Quarter times saved'); };
-      U.$('#clkMode2', el).onchange = e => { M.state.settings.clockMode = e.target.value; M.emit('settings'); };
+      const cw = U.$('#clkWhich', el); if (cw) cw.onclick = () => { const d = U.$('.vc-more', el); if (d) { d.open = true; const sel = U.$('#clkMode2', el); sel.scrollIntoView({ block: 'center', behavior: 'smooth' }); sel.focus(); } };
+      U.$('#clkMode2', el).onchange = e => { M.updateMatch(m.id, { clockMode: e.target.value }); U.toast('Clock set for this match: ' + M.CLOCKS[e.target.value]); };
       const ki = U.$('#kIn', el), ko = U.$('#kOut', el);
       if (ki) ki.onclick = () => { vs.clipIn = P().time(); vs.clipInMatch = m.id; U.$('#kPend', el).textContent = 'In ' + U.fmtVideoTime(vs.clipIn); };
       if (ko) ko.onclick = () => { const e = P().time(), s0 = vs.clipIn != null && vs.clipInMatch === m.id ? vs.clipIn : Math.max(0, e - 10); if (e <= s0) { U.toast('Out must be after in', 'warn'); return; } vs.clipIn = null; const near = M.state.events.filter(x => x.matchId === m.id && Lab.eventTarget(x)).sort((a, b) => Math.abs(Lab.eventTarget(a).t - s0) - Math.abs(Lab.eventTarget(b).t - s0))[0]; Lab.openClip({ matchId: m.id, start: s0, end: e, eventId: near && Math.abs(Lab.eventTarget(near).t - s0) < 30 ? near.id : '' }); };

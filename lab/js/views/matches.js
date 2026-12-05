@@ -2,6 +2,7 @@
 (function (Lab) {
   'use strict';
   const U = Lab.U, M = Lab.Model, C = Lab.Charts;
+  Lab.clockDefault = m => { const k = Lab.Model.clockMode(Object.assign({}, m, { clockMode: '' })); return Lab.Model.CLOCKS[k].replace(/ \(.*\)$/, '').toLowerCase(); };
 
   Lab.openMatchForm = function (id, preset) {
     const m = id ? M.match(id) : Object.assign({ season: '', round: '', competition: '', date: '', venue: '', home: '', away: '', homeScore: '', awayScore: '', quarterMins: '', note: '' }, preset || {});
@@ -20,11 +21,12 @@
         <label>Home score<input id="mHS" value="${U.esc(m.homeScore)}" placeholder="e.g. 12.10 (82)"></label>
         <label>Away score<input id="mAS" value="${U.esc(m.awayScore)}" placeholder="e.g. 9.8 (62)"></label>
         <label>Quarter length (mins)<input id="mQ" type="number" value="${U.esc(m.quarterMins)}" placeholder="${U.esc(M.state.settings.quarterMins)} (default)"></label>
+        <label>Match clock<select id="mClk"><option value="">Default (${U.esc(Lab.clockDefault(m))})</option>${Object.entries(M.CLOCKS).map(([k, l]) => `<option value="${k}" ${m.clockMode === k ? 'selected' : ''}>${U.esc(l)}</option>`).join('')}</select></label>
         <label class="full">Note<input id="mNote" value="${U.esc(m.note)}" placeholder="e.g. wet, key outs, travel"></label>
       </div><p class="sub">Scores as 12.10, 12.10 (82) or 82. Leave blank if unknown.</p>
       <div class="ctl" style="margin-top:12px"><button class="btn g" id="mSave">${id ? 'Save match' : 'Add match'}</button></div><div id="mErr" class="warnline hidden"></div></div>`, d => {
       U.$('#mSave', d).onclick = () => {
-        const v = { home: U.$('#mHome', d).value.trim(), away: U.$('#mAway', d).value.trim(), season: U.$('#mSeason', d).value.trim(), round: U.$('#mRound', d).value.trim(), competition: U.$('#mComp', d).value, date: U.$('#mDate', d).value, venue: U.$('#mVenue', d).value.trim(), homeScore: U.$('#mHS', d).value.trim(), awayScore: U.$('#mAS', d).value.trim(), quarterMins: U.$('#mQ', d).value.trim(), note: U.$('#mNote', d).value.trim() };
+        const v = { home: U.$('#mHome', d).value.trim(), away: U.$('#mAway', d).value.trim(), season: U.$('#mSeason', d).value.trim(), round: U.$('#mRound', d).value.trim(), competition: U.$('#mComp', d).value, date: U.$('#mDate', d).value, venue: U.$('#mVenue', d).value.trim(), homeScore: U.$('#mHS', d).value.trim(), awayScore: U.$('#mAS', d).value.trim(), quarterMins: U.$('#mQ', d).value.trim(), clockMode: U.$('#mClk', d).value, note: U.$('#mNote', d).value.trim() };
         const err = U.$('#mErr', d);
         if (!v.home || !v.away || !v.round) { err.textContent = 'Home team, away team and round are required.'; err.classList.remove('hidden'); return; }
         if (v.home === v.away) { err.textContent = 'Home and away must be different teams.'; err.classList.remove('hidden'); return; }
