@@ -23,7 +23,15 @@ worked out from each women's competition. Match data comes from fitzRoy
     python3 tools/build_womens_packs.py RAW_FITZROY SEASON_FILES WAR_OUT .
     python3 tools/build_womens_tl_data.py
     python3 tools/build_womens_pages.py SEASON_FILES WAR_OUT
+    python3 tools/build_womens_list_status.py SEASON_FILES WAR_OUT/vflw_war_hist.csv LIST_STATUS.csv
+    python3 tools/build_womens_recruit.py RAW_FITZROY SEASON_FILES WAR_OUT LIST_STATUS.csv UPLOADS recruit.json
+    python3 tools/build_womens_recruit_page.py recruit.json
     python3 tools/womens_chrome.py
+    python3 tools/womens_recolour.py
+
+The VFLW Recruitment Tool (women/vflw-recruitment-tool.html) mirrors the men's tool. WAR for 2023 and 2024 is
+scored with the 2025 to 2026 constants (womens_vflwar.py writes *_war_hist.csv). AFLW list history comes from
+tools/data/womens_aflw_signings.csv, compiled from Wikipedia's AFLW draft and player movement pages and AFL.com.au.
 
 Source credit (on every women's page): Champion Data / AFL via supplied provider season files, and the
 AFL match centre feed via the fitzRoy R package.

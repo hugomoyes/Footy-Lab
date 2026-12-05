@@ -28,10 +28,10 @@
   if (bar && !d.querySelector('.comp-switch')) {
     var toW = { 'index.html': 'index.html', 'players.html': 'players.html', 'vfl-players.html': 'vflw-players.html',
       'afl-radar.html': 'players.html', 'vfl-radar.html': 'vflw-players.html', 'afl-war.html': 'aflw-war.html', 'vfl-war.html': 'vflw-war.html',
-      'how-war-works.html': 'how-war-works.html', 'how-vfl-war-works.html': 'how-war-works.html', 'club-lab.html': 'lab/index.html' };
+      'how-war-works.html': 'how-war-works.html', 'how-vfl-war-works.html': 'how-war-works.html', 'club-lab.html': 'lab/index.html', 'vfl-recruitment-tool.html': 'vflw-recruitment-tool.html' };
     var toM = { 'index.html': 'index.html', 'players.html': 'players.html', 'vflw-players.html': 'vfl-players.html', 'aflw-war.html': 'afl-war.html',
       'vflw-war.html': 'vfl-war.html', 'how-war-works.html': 'how-vfl-war-works.html', 'lab/index.html': 'lab/index.html',
-      'training-lab/index.html': 'training-lab/index.html' };
+      'training-lab/index.html': 'training-lab/index.html', 'vflw-recruitment-tool.html': 'vfl-recruitment-tool.html' };
     var up = womens ? new Array(sub.split('/').length + 1).join('../') : '';
     var men = womens ? up + (toM[sub] || 'index.html') : null;
     var wom = womens ? null : 'women/' + (toW[page] || 'index.html');
