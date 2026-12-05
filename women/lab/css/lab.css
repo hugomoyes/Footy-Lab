@@ -1,7 +1,7 @@
 /* Opponent Lab. Loaded after assets/dam.css (a copy of the site's shared interface),
    so tokens, fonts, header and footer match the Don't Argue Media site. */
 :root{
-  --team:#e9460e; --opp:#6c8cf5; --none:#d2cfc6; --team-soft:#f5e2db; --opp-soft:#e6ecfe;
+  --team:#c24628; --opp:#6c8cf5; --none:#d2cfc6; --team-soft:#f1e2de; --opp-soft:#e6ecfe;
   --warn:#b45309; --warn-soft:#fdf1de;
   --wrap:1320px;
 }
@@ -46,7 +46,7 @@ body.dam .f input[type=search]{width:180px}
 .f-n{font-size:13px;color:var(--muted)}
 .f-n b{color:var(--ink);font:700 15px var(--f-mono)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.fchip{display:inline-flex;align-items:center;gap:4px;background:var(--mint);border:1px solid #ecd0c7;border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px;color:var(--green-ink)}
+.fchip{display:inline-flex;align-items:center;gap:4px;background:var(--mint);border:1px solid #e7cfca;border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px;color:var(--green-ink)}
 .fchip button{border:0;background:none;cursor:pointer;color:var(--green-ink);font-size:15px;line-height:1;padding:0 4px}
 
 /* ---------- buttons ---------- */
@@ -208,7 +208,7 @@ details>summary{cursor:pointer;font-weight:650;margin:8px 0}
 .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);position:relative}
 .step b{display:block;font:900 14px/1.1 var(--f-display);font-stretch:112%;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
 .step::before{counter-increment:st;content:counter(st);font:600 10px var(--f-mono);color:#fff;background:var(--green-deep);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px}
-.step.done{background:var(--mint);border-color:#ecd0c7}
+.step.done{background:var(--mint);border-color:#e7cfca}
 
 /* coding screen */
 .code-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:12px;align-items:start}
@@ -217,7 +217,7 @@ details>summary{cursor:pointer;font-weight:650;margin:8px 0}
 .qbtns button{width:40px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font:700 13px var(--f-mono);cursor:pointer}
 .qbtns button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .clock{font:700 26px/1 var(--f-mono);letter-spacing:.02em;width:110px;text-align:center;border:1px solid var(--line-2);border-radius:12px;padding:5px 6px;background:#fff}
-.clock.run{border-color:var(--green-deep);box-shadow:0 0 0 3px rgba(235,106,62,.2)}
+.clock.run{border-color:var(--green-deep);box-shadow:0 0 0 3px rgba(210,100,74,.2)}
 .cf{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;border:1px solid transparent}
 .cf+.cf{margin-top:2px}
 .cf .cf-l{font:500 10.5px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -314,7 +314,7 @@ select.mini,.ctl select.mini{border:1px solid var(--line-2);border-radius:9px;pa
 .tabs button[aria-selected="true"] .dot{border-color:#fff}
 
 /* home */
-.next{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mint);border:1px solid #ecd0c7;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.next{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mint);border:1px solid #e7cfca;border-radius:14px;padding:10px 14px;margin-bottom:12px}
 .next b{font-weight:650}.next span:not(.k){color:var(--ink-2);font-size:13px}
 .next.done{background:var(--tint);border-color:var(--line)}
 .sec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -322,7 +322,7 @@ select.mini,.ctl select.mini{border:1px solid var(--line-2);border-radius:9px;pa
 .secbox p{margin:0;font-size:13px;color:var(--ink-2)}
 .secbox-h{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .sec-empty{background:var(--tint);border-style:dashed}
-.sec-complete{border-color:#ecd0c7}
+.sec-complete{border-color:#e7cfca}
 .mini-status{display:flex;gap:4px}
 .ms{width:22px;height:6px;border-radius:3px;background:var(--line)}
 .ms-progress{background:var(--yellow)}.ms-complete{background:var(--green)}
@@ -343,7 +343,7 @@ tr.dim td{opacity:.5}
 /* stats entry */
 table.entry input.num{width:76px;text-align:right;border:1px solid var(--line-2);border-radius:8px;padding:4px 6px;font:13px var(--f-mono)}
 table.entry input.num:focus{outline:2px solid var(--green-deep);outline-offset:0}
-input.num.saved{border-color:#e4c1b7;background:#fcf4f2}
+input.num.saved{border-color:#dcbfb9;background:#fbf5f3}
 .calc{font:13px var(--f-mono);color:var(--muted)}
 .nmatch{font:500 10px var(--f-mono);color:var(--muted)}
 .rcn{font:500 10.5px var(--f-mono);font-style:normal;color:var(--muted)}
@@ -443,7 +443,7 @@ th.cmp,td.cmp{background:#f6f6f4}
 @media (max-width:1180px){.fp3{grid-template-columns:1fr}}
 
 /* ---------- opponent (built-in season pack) ---------- */
-.fam-Midfield{background:#e9460e}.fam-Forward{background:#e0a92c}.fam-Defence{background:#5b7ee8}.fam-Ruck{background:#8a68e6}.fam-none{background:#c9c6bd}
+.fam-Midfield{background:#c24628}.fam-Forward{background:#e0a92c}.fam-Defence{background:#5b7ee8}.fam-Ruck{background:#8a68e6}.fam-none{background:#c9c6bd}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .leg{white-space:nowrap;margin-right:8px}
 .form5{display:flex;gap:5px}
@@ -497,7 +497,7 @@ details.card>summary{cursor:pointer}
 .ptab2 .sv{display:block;font-weight:600}
 .sb{display:block;height:4px;border-radius:2px;background:var(--bg);margin-top:4px;overflow:hidden}
 .sb i,.pf-bar i{display:block;height:100%;border-radius:2px}
-.b-hi{background:#eb6a3e}.b-mid{background:#b8b5ac}.b-lo{background:#d9663a}.b-n{background:#8fa2d8}
+.b-hi{background:#d2644a}.b-mid{background:#b8b5ac}.b-lo{background:#d9663a}.b-n{background:#8fa2d8}
 .leg2{font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
 .leg2 i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-left:6px}
 .pf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin:4px 0 12px}

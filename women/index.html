@@ -83,10 +83,10 @@
 .lx-note{margin:14px 2px 0;color:var(--ink-2);font-size:14.5px}.lx-note a{color:var(--hot-ink);font-weight:700;text-decoration:none}
 @media (max-width:1080px){.lx .lx-steps{grid-area:v;max-width:260px}}
 /* Club Lab */
-.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:32px;background:linear-gradient(120deg,#0c3a22,#b93b0d);color:#fff;border:0}
-.lab .kg{color:#fdb399}
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:36px;align-items:center;padding:32px;background:linear-gradient(120deg,#0c3a22,#993a21);color:#fff;border:0}
+.lab .kg{color:#efb1a2}
 .lab h3{font:900 clamp(30px,3.4vw,46px)/.95 var(--f-disp);letter-spacing:-.03em;margin:10px 0 14px}
-.lab h3 .acc{color:#fdb399}
+.lab h3 .acc{color:#efb1a2}
 .lab p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.5}
 .lab ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
 .lab li{padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.8)}
@@ -160,7 +160,7 @@
 <section class="sec" id="war-ladder" aria-labelledby="g-t"><div class="wrap">
   <div class="sh"><span class="sn">01</span><div><span class="kg">Footy Lab WAR</span><h2 id="g-t">Every AFLW player in 2026, <span class="acc">ranked</span></h2></div><p>Wins above replacement: how many extra wins a player added compared with a fringe player in her position. Zero is replacement level.</p></div>
   <figure class="box ladder-c">
-    <div class="lc-key k" aria-hidden="true"><span><i style="background:#ff5a1f"></i>Above replacement</span><span><i style="background:#7fa9e8"></i>Below</span></div>
+    <div class="lc-key k" aria-hidden="true"><span><i style="background:#e0532f"></i>Above replacement</span><span><i style="background:#7fa9e8"></i>Below</span></div>
     <div id="ladder" role="img" aria-label="Bar chart of all 511 AFLW players ranked by 2026 WAR, from Georgie Prespakis at plus 2.18 down to -0.41. 369 players are above replacement."></div>
     <figcaption class="lc-foot k"><span>Source: Footy Lab WAR (VFL WAR formula), 2026 AFLW season</span><a href="aflw-war.html">Full rankings &rarr;</a></figcaption>
   </figure>
@@ -201,8 +201,8 @@
 <script>
 (function(){
 var d=document,$=function(x){return d.getElementById(x)},el=FL.el,f2=FL.f2,rows=FL.warRows();
-var G='#ff5a1f',B='#7fa9e8',INK='#0e1612',GRID='#eef1ef';
-$('ground').appendChild(FL.oval({stroke:'#d8c0b9',sw:4,stripes:['#f5e9e5','#fbf5f3'],fill:'#fbf5f3',id:'home'}));
+var G='#e0532f',B='#7fa9e8',INK='#0e1612',GRID='#eef1ef';
+$('ground').appendChild(FL.oval({stroke:'#d1beb9',sw:4,stripes:['#f3e9e7','#faf5f4'],fill:'#faf5f4',id:'home'}));
 if(!rows.length)return;
 var mx=rows[0].w,mn=rows[rows.length-1].w,above=rows.filter(function(r){return r.w>0}).length;
 
