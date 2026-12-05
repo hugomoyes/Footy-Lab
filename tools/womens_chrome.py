@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # page (relative to women/) -> (nav key, footer word, footer tagline)
 PAGES = {
     'index.html': 'home', 'aflw-war.html': 'tools', 'vflw-war.html': 'tools', 'players.html': 'players', 'vflw-players.html': 'players',
-    'how-war-works.html': 'method', 'lab/index.html': 'labs', 'training-lab/index.html': 'labs',
+    'how-war-works.html': 'method', 'vflw-recruitment-tool.html': 'tools', 'lab/index.html': 'labs', 'training-lab/index.html': 'labs',
 }
 # same items and order as the men's nav, with Method in place of Deep Dives
 NAV = [('tools', 'index.html#tools', 'Tools'), ('players', 'players.html', 'Players'), ('method', 'how-war-works.html', 'Method'),

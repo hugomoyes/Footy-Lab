@@ -3,14 +3,16 @@ import os
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RENAME = {'Southern Saints': 'Sandringham'}   # rebranded as the Sandringham Zebras in 2025
+RENAME = {'Southern Saints': 'Sandringham'}   # rebranded 2024, first played as the Sandringham Zebras in 2025
+RENAME_FROM = 2025
 
 
 def load_season(seas_dir, comp, year, multiple='Multiple'):
     """Provider season file with club names fixed and known split players merged back into one row
     (games-weighted averages; totals added; age taken from the row that has one). See data/womens_merges.csv."""
     d = pd.read_csv(os.path.join(seas_dir, f'{comp}-player-stats-{year}.csv'))
-    d['Team'] = d.Team.replace(RENAME)
+    if int(year) >= RENAME_FROM: d['Team'] = d.Team.replace(RENAME)
+    else: d['Team'] = d.Team.replace({v: k for k, v in RENAME.items()})
     if multiple != 'Multiple': d['Team'] = d.Team.replace({'Multiple': multiple})
     mf = os.path.join(HERE, 'data', 'womens_merges.csv')
     if os.path.exists(mf):

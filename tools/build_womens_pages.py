@@ -26,7 +26,8 @@ PAGES = {'index.html', 'aflw-war.html', 'vflw-war.html', 'players.html', 'vflw-p
 MAP = {'vfl-war.html': 'vflw-war.html', 'afl-war.html': 'aflw-war.html', 'how-vfl-war-works.html': 'how-war-works.html',
        'how-war-works.html': 'how-war-works.html', 'vfl-players.html': 'vflw-players.html', 'players.html': 'players.html',
        'index.html': 'index.html', 'vflw-players.html': 'vflw-players.html', 'aflw-war.html': 'aflw-war.html', 'vflw-war.html': 'vflw-war.html',
-       'lab/index.html': 'lab/index.html', 'training-lab/index.html': 'training-lab/index.html'}
+       'lab/index.html': 'lab/index.html', 'training-lab/index.html': 'training-lab/index.html',
+       'vfl-recruitment-tool.html': 'vflw-recruitment-tool.html', 'vflw-recruitment-tool.html': 'vflw-recruitment-tool.html'}
 
 
 def nk(s): return re.sub(r'[^a-z]', '', unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower())
@@ -418,7 +419,8 @@ def home_page():
     <li><a href="aflw-war.html"><span class="ix-n">01</span><span class="ix-t">AFLW WAR</span><span class="ix-lg">AFLW</span><span class="ix-d">Every player ranked, searchable by club and position.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
     <li><a href="vflw-war.html"><span class="ix-n">02</span><span class="ix-t">VFLW WAR</span><span class="ix-lg">VFLW</span><span class="ix-d">Footy Lab WAR for the VFLW. Every player rated for 2025 and 2026.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
     <li><a href="players.html"><span class="ix-n">03</span><span class="ix-t">Player profiles</span><span class="ix-lg">AFLW + VFLW</span><span class="ix-d">Radar, WAR and every stat for every player, against her position.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a aria-disabled="true" style="cursor:default"><span class="ix-n">04</span><span class="ix-t">VFLW to AFLW</span><span class="ix-lg">Coming</span><span class="ix-d">How a VFLW season translates to the AFLW, from players who played both.</span><span aria-hidden="true"></span><span class="ix-go" aria-hidden="true"></span></a></li>
+    <li><a href="vflw-recruitment-tool.html"><span class="ix-n">04</span><span class="ix-t">VFLW Recruitment Tool</span><span class="ix-lg">VFLW</span><span class="ix-d">Every 2026 VFLW player projected to AFLW level: who is ready, who could be picked up, and where she would fit.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a aria-disabled="true" style="cursor:default"><span class="ix-n">05</span><span class="ix-t">VFLW to AFLW</span><span class="ix-lg">Coming</span><span class="ix-d">How a VFLW season translates to the AFLW, from players who played both.</span><span aria-hidden="true"></span><span class="ix-go" aria-hidden="true"></span></a></li>
   </ol>
 </div></section>
 
