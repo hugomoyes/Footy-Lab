@@ -1,6 +1,6 @@
 # Footy Lab
 
-Free AFL and VFL analytics: WAR rankings, player profiles, the Stat Explorer and the AFL Readiness Score.
+Free AFL and VFL analytics: WAR rankings, player profiles, the Stat Explorer and the VFL Recruitment Tool.
 
 Live site: https://hugsmoyes.github.io/footy-lab/
 
