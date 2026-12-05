@@ -59,11 +59,12 @@ SL = {'TacklesInside50': 'tackles inside 50', 'ScoreInvolvementPercentage': 'sco
       'Rebound50s': 'rebound 50s', 'ContestedMarks': 'contested marks', 'DisposalEfficiency': 'disposal efficiency', 'KickPercentage': 'kick share',
       'ContestedPossessionRate': 'contested possession rate', 'FreesFor': 'free kicks won', 'FreesAgainst': 'free kicks given away', 'Hitouts': 'hitouts',
       'Intercepts': 'intercepts', 'Marks': 'marks', 'Tackles': 'tackles', 'Kicks': 'kicks', 'Disposals': 'disposals', 'Handballs': 'handballs', 'Behinds': 'behinds'}
-# VFLW club -> aligned AFLW club, by season (Hugo's alignment sheet, Dec 2026; GWS and Sydney played five VFLW games in 2024)
+# VFLW club -> aligned AFLW club, by season (Hugo's alignment sheet, Dec 2026). GWS and Sydney played five VFLW games in 2024
+# but were never aligned (Hugo, 6 Dec), so they count as standalone
 def aligned_to(team, y):
     a = {'Box Hill': 'Hawthorn', 'Casey': 'Melbourne', 'Carlton': 'Carlton', 'Collingwood': 'Collingwood', 'Essendon': 'Essendon',
          'Geelong': 'Geelong', 'North Melbourne': 'North Melbourne', 'Western Bulldogs': 'Western Bulldogs', 'Southern Saints': 'St Kilda',
-         'Sandringham': 'St Kilda', 'Greater Western Sydney': 'Greater Western Sydney', 'Sydney': 'Sydney'}
+         'Sandringham': 'St Kilda'}
     if team == 'Port Melbourne': return 'Richmond' if y <= 2024 else None
     return a.get(team)
 
@@ -117,7 +118,7 @@ mu = {k: {s: np.average(g[s].dropna(), weights=g.loc[g[s].notna(), 'g']) if g[s]
 # list status (build_womens_list_status.py) and the 2027 list changes (Hugo's sheet, Dec 2026)
 LS = pd.read_csv(LSTAT)
 LSK = {(r.player, r.vflw_season): r for r in LS.itertuples()}
-SIG = pd.read_csv(os.path.join(HERE, 'data', 'womens_aflw_signings.csv')); SIG['k'] = SIG.player.map(nk)
+SIG = pd.read_csv(os.path.join(HERE, 'data', 'womens_aflw_signings.csv')); SIG['k'] = SIG.player.map(nk).replace({'ellaksmith': 'ellasmith'})
 CH = pd.read_csv(os.path.join(UP, '63d0e361-2_aflw_2027_list_changes_filled.csv'))
 CH.columns = ['player', 'vflw_club', 'aflw_club', 'change', 'list_type', 'date', 'source']
 CH['k'] = CH.player.map(nk)
@@ -580,7 +581,26 @@ if __name__ == '__main__':
         top = b.nsmallest(12, 'rk')
         tr.append(dict(y=int(y), n=int(len(b)), hits=int(top.y.sum()), rows=[dict(n=x.Player, t=x.tf, a=r2(x.Age, 1), rk=int(x.rk), pj=r2(x.pjv), y=int(x.y),
                        nx=later_outcome(x.Player, int(y))) for x in top.itertuples()]))
-    live = [dict(n=p['n'], t=p['t'], a=p['a'], tier=p['ch'].get('tier'), rk=p['ch'].get('rank'), grp='all', club=p['signed']) for p in players if p['st'] == 'Signed 2027']
+    # live test: the board trained on 2023-25 ranks every 2026 VFLW player who started 2026 off a list; who has been picked up so far
+    L26 = T[(T.Season == NOW) & (T.listed == False) & (T.g >= 5)].dropna(subset=FP).copy()
+    L26['p'] = mP.predict_proba(L26[FP])[:, 1]; L26['rk'] = L26.p.rank(ascending=False, method='first').astype(int)
+    L26['tier'] = [tier_of(r) for r in L26.rk]
+    L26['y'] = [int(bool(r.picked) or nk(r.Player) in SIGN27) for r in L26.itertuples()]
+    def how26(r):
+        s_ = ls_of(r.Player, NOW)
+        if s_ is not None and s_.picked_up:
+            m_ = str(s_.how) if isinstance(s_.how, str) and s_.how else 'AFLW games'
+            return f"{s_.aflw_club} ({m_.replace('replacement or top-up signing', 'replacement or top-up').replace(' signing', '')})" if isinstance(s_.aflw_club, str) else m_
+        if nk(r.Player) in SIGN27: return f"{SIGN27[nk(r.Player)].aflw_club} (2027)"
+        return ''
+    live = [dict(n=r.Player, t=r.tf, a=r2(r.Age, 1), tier=r.tier, rk=int(r.rk), grp='all', club=how26(r)) for r in L26[L26.y == 1].sort_values('rk').itertuples()]
+    lrt = L26.groupby('tier').y.agg(['size', 'sum'])
+    meta['live26'] = dict(n=int(len(L26)), picks=int(L26.y.sum()), auc=r2(roc_auc_score(L26.y, L26.p)) if 0 < L26.y.sum() < len(L26) else None,
+                          rates={t: [int(x['size']), int(x['sum'])] for t, x in lrt.iterrows()})
+    print('live 2026', meta['live26'])
+    top = L26.nsmallest(12, 'rk')
+    tr.append(dict(y=NOW, n=int(len(L26)), hits=int(top.y.sum()), partial=True, rows=[dict(n=x.Player, t=x.tf, a=r2(x.Age, 1), rk=int(x.rk), pj=r2(x.pjv), y=int(x.y),
+                   nx=later_outcome(x.Player, NOW)) for x in top.itertuples()]))
     hb = T[(T.Season < NOW) & (T.g >= 5) & (T.listed != True)].copy(); hb['band'] = [band(x, p) for x, p in zip(hb.pjv, hb.pos)]
     meta['bandrates'] = {b: [int(len(g_)), int(g_.picked.sum())] for b, g_ in hb.groupby('band')}
     def age_band(a): return 'under 20' if a < 20 else '20 to 21' if a < 22 else '22 to 23' if a < 24 else '24 to 25' if a < 26 else '26 to 27' if a < 28 else '28 and over'

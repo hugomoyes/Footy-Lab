@@ -53,8 +53,12 @@ rep("Each pick-up's VFL season is matched to 2026 players at the same position o
     "Each pick-up's VFLW season is matched to 2026 players at the same position on stat shape, VFLW level, age, games, trend and projection. Matching is a scouting aid only: it hasn't been tested as a predictor on the women's side, where there are too few pick-ups to test it properly.")
 rep('For each season, the pick-up model was trained without that season, then ranked every non-listed VFL player aged 20 and over. These are its top 12, and what happened after.',
     'For each season, the pick-up model was trained without that season, then ranked every VFLW player who started it off an AFLW list. These are its top 12, and what happened after (a list spot that year or the next).')
-rep("2026 VFL players who weren't on an AFL list in 2026 and are on a 2027 list so far, with where the board had them. The supplemental period is still to come.",
-    "2026 VFLW players who weren't on an AFLW list after the 2026 season and are on a 2027 list so far, with where the board had them. The draft and the pre-season signing period are still to come.")
+rep('<h2>Live test: 2027 signings</h2>', '<h2>Live test: 2026</h2>')
+rep("<p class=\"cs\">2026 VFL players who weren't on an AFL list in 2026 and are on a 2027 list so far, with where the board had them. The supplemental period is still to come.</p>",
+    "<p class=\"cs\" id=\"livecs\"></p>")
+rep('.trk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}', '.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}')
+rep('<th>Board rank</th><th class="l">Tier</th><th class="l">Signed by</th>', '<th>Board rank</th><th class="l">Tier</th><th class="l">Picked up by</th>')
+rep("$('live').innerHTML=", "var L6=M.live26,f6=function(t){var r=L6.rates[t];return r?r[1]+' of '+r[0]:'0'};$('livecs').innerHTML='The board was trained on 2023 to 2025 only, then ranked all '+L6.n+' VFLW players who started 2026 off an AFLW list. '+L6.picks+' of them have been picked up so far (a replacement or top-up signing, AFLW games in 2026, or a 2027 signing). By tier: Shortlist '+f6('Shortlist')+', Watch '+f6('Watch')+', Long shot '+f6('Long shot')+'.'+(L6.auc?' AUC so far '+L6.auc.toFixed(2)+'.':'')+' The 2027 draft and pre-season signings are still to come, so this will move.';$('live').innerHTML=")
 rep('Non-listed VFL players, 2021 to 2025, each season ranked by a model that hadn\'t seen it.', 'VFLW players off an AFLW list, 2023 to 2025, each season ranked by a model that hadn\'t seen it.')
 
 # ---- card ----
@@ -96,7 +100,8 @@ resub(r"\$\('pnote'\)\.innerHTML=\(grp==='under 20'.*?\+'Historic pick-up rates:
 rep("<th>VFL level</th><th class=\"l\">History</th>", "<th>VFLW level</th><th class=\"l\">History</th>")
 resub(r"\$\('ageseg'\)\.querySelectorAll\('button'\)\.forEach\(.*?\}\}\);\n", '', flags=re.S)
 rep("(o.kind==='afl'?'AFL games '+o.y", "(o.kind==='afl'?'AFLW games '+o.y")
-rep("' of the top 12 went on to an AFL list ('", "' of the top 12 went on to an AFLW list ('")
+rep("' of the top 12 went on to an AFL list ('", "' of the top 12 '+(t.partial?'have been picked up so far':'went on to an AFLW list')+' ('")
+rep("'<div><h3 style=\"font:800 18px var(--f-disp);margin:0 0 4px\">'+t.y+' season</h3>", "'<div><h3 style=\"font:800 18px var(--f-disp);margin:0 0 4px\">'+t.y+' season'+(t.partial?' (live)':'')+'</h3>")
 rep('<th class="l">VFL club</th><th>Age</th><th class="l">Group</th>', '<th class="l">VFLW club</th><th>Age</th>')
 rep("'</td><td>'+Math.floor(r.a)+'</td><td class=\"l\">'+esc(r.grp)+'</td>", "'</td><td>'+Math.floor(r.a)+'</td>")
 rep("[['o20','20 and over'],['u20','Under 20']]", "[['all','All ages']]")

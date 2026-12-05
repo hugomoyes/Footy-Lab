@@ -16,7 +16,7 @@ import womens_common as C
 SEAS, WARH, OUT = sys.argv[1:4]
 HERE = os.path.dirname(os.path.abspath(__file__))
 def nk(s): return re.sub(r'[^a-z]', '', unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower())
-ALIAS = {'tegangermech': 'teagangermech', 'ashcentra': 'ashleycentra', 'ashleighvanloon': 'ashvanloon', 'bethanypinchin': 'bethpinchin',
+ALIAS = {'ellaksmith': 'ellasmith', 'tegangermech': 'teagangermech', 'ashcentra': 'ashleycentra', 'ashleighvanloon': 'ashvanloon', 'bethanypinchin': 'bethpinchin',
          'cassidymailer': 'cassmailer', 'domcarbone': 'dominiquecarbone', 'emmabrady': 'elliebrady', 'gabbybiedenwegwebster': 'gabriellebiedenwegwebster',
          'gabbynewton': 'gabriellenewton', 'genlawsontavan': 'genevievelawsontavan', 'georgiefowler': 'georginafowler', 'jacquidupuy': 'jacquelinedupuy',
          'jasminegrierson': 'jasgrierson', 'jesshosking': 'jessicahosking', 'jessrentsch': 'jessicarentsch', 'jessverbrugge': 'jessicaverbrugge',
