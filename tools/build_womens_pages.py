@@ -385,7 +385,7 @@ def home_page():
   <div class="wrap">
     <div class="dateline k"><span>Free AFLW + VFLW analytics</span><span>2025 and 2026 seasons &middot; Footy Lab WAR</span></div>
     <div class="hero-in">
-      <h1 id="h1">Footy Lab<br>Women&rsquo;s.</h1>
+      <h1 id="h1">Footy Lab.</h1>
       <p class="tag acc">Check the numbers.</p>
       <p class="lede">Free AFLW and VFLW analytics. One number for what a player is worth, and the tools to back it up.</p>
       <div class="acts"><a class="btn go" href="#labs">Open the labs &rarr;</a><a class="btn" href="aflw-war.html">WAR rankings</a><a class="btn" href="players.html">Player profiles</a></div>
@@ -430,10 +430,10 @@ def home_page():
 </main>'''
     s = re.sub(r'<main id="main">.*?</main>', lambda m: '@@MAIN@@', s, count=1, flags=re.S)
     s = rep(s, '<script src="lab/data/war-2026.js"', '<script src="lab/data/war-2026.js"></script>\n<script>window.LAB_WAR.AFL=window.LAB_WAR.AFLW;window.LAB_WAR.VFL=window.LAB_WAR.VFLW;</script>\n<script data-x="1"')
-    s = re.sub(r'<title>[^<]*</title>', "<title>Footy Lab Women's · Free AFLW and VFLW analytics</title>", s, count=1)
+    s = re.sub(r'<title>[^<]*</title>', "<title>Footy Lab · Free AFLW and VFLW analytics</title>", s, count=1)
     desc = 'Free AFLW and VFLW analytics. WAR rankings, player profiles and the Club Lab and Training Lab, 2025 and 2026.'
     s = re.sub(r'(<meta[^>]+(?:name="description"|property="og:description"|name="twitter:description")[^>]+content=")[^"]*', lambda m: m.group(1) + desc, s)
-    s = re.sub(r'(<meta[^>]+(?:property="og:title"|name="twitter:title")[^>]+content=")[^"]*', lambda m: m.group(1) + "Footy Lab Women's · Free AFLW and VFLW analytics", s)
+    s = re.sub(r'(<meta[^>]+(?:property="og:title"|name="twitter:title")[^>]+content=")[^"]*', lambda m: m.group(1) + "Footy Lab · Free AFLW and VFLW analytics", s)
     s = re.sub(r'<meta[^>]+(?:og:image|twitter:image)[^>]*>\n?', '', s)
     s = s.replace('content="https://hugsmoyes.github.io/footy-lab/"', 'content="https://hugsmoyes.github.io/footy-lab/women/"').replace('href="https://hugsmoyes.github.io/footy-lab/"', 'href="https://hugsmoyes.github.io/footy-lab/women/"')
     s = paths(s, {'lab/data/war-2026.js': 'lab/data/war-2026.js'})

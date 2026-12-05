@@ -21,7 +21,7 @@ def chrome(page):
     site = up + '../'                     # to the site root
     href = lambda h: site + h[1:] if h.startswith('@') else up + h
     nav = ''.join(f'<a href="{href(h)}"{" aria-current=\"page\"" if k == key else ""}>{label}</a>' for k, h, label in NAV)
-    brand = (f'<a class="brand" href="{up}index.html" aria-label="Footy Lab Women\'s, home"><img class="mark" src="{site}assets/brand/fl-mark.svg" '
+    brand = (f'<a class="brand" href="{up}index.html" aria-label="Footy Lab, home"><img class="mark" src="{site}assets/brand/fl-mark.svg" '
              'width="30" height="30" alt=""><span class="brand-word" aria-hidden="true">Footy Lab</span></a>')
     header = ('<header class="site-header"><div class="sh-bar">' + brand +
               '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>'
