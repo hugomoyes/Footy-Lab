@@ -6,7 +6,7 @@
 <title>AFLW Player Profiles · Footy Lab</title>
 <meta name="description" content="Every AFLW player in one place: radar, AFLW WAR and every stat from 2025 and 2026, measured against her position.">
 <style id="dm-reskin">
-:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#e0532f;
+:root{--dm-paper:#f1f0ec;--dm-ink:#141414;--dm-muted:#6f6e69;--dm-line:#e3e1db;--dm-grass:#ff5a1f;
 --dm-display:"Archivo",Impact,"Arial Narrow",sans-serif;--dm-cond:"Archivo Condensed","Arial Narrow",sans-serif;--dm-body:"Inter",system-ui,sans-serif}
 body{font-family:var(--dm-body);font-variant-numeric:tabular-nums;background:var(--dm-paper)}
 .dm-nav{position:sticky;top:0;z-index:9999;background:rgba(241,240,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--dm-line)}
@@ -20,7 +20,7 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:560px){.dm-wrap{height:auto;flex-wrap:wrap;padding-block:8px;row-gap:6px}.dm-links{width:100%;gap:13px;font-size:14px;white-space:nowrap;flex-wrap:wrap;row-gap:6px}.dm-links .dm-cta{margin-left:auto}}
 </style>
 <style>
-:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#e0532f;--text:#141414;--muted:#6f6e69;--cond:"Archivo Condensed","Arial Narrow",sans-serif;--disp:"Archivo",Impact,sans-serif}
+:root{--bg:#f1f0ec;--surface:#ffffff;--border:#e3e1db;--accent:#ff5a1f;--text:#141414;--muted:#6f6e69;--cond:"Archivo Condensed","Arial Narrow",sans-serif;--disp:"Archivo",Impact,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{color:var(--text)}
 .container{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
@@ -150,7 +150,7 @@ function pct(y,pos,k,x){
   let lo=0;while(lo<a.length&&a[lo]<x)lo++;const p=Math.round(lo/a.length*100);
   return KI[k]!=null&&ST[KI[k]][4]?100-p:p;
 }
-const pcol=p=>p==null?'#d2d0c9':p>=75?'#e0532f':p>=50?'#d3aca2':p>=25?'#d2d0c9':'#a9c1e8';
+const pcol=p=>p==null?'#d2d0c9':p>=75?'#ff5a1f':p>=50?'#deaf9f':p>=25?'#d2d0c9':'#a9c1e8';
 function fmt(k,x){if(x==null)return'–';if(k==='war')return(x>=0?'+':'')+x.toFixed(2);if(k==='warpg')return(x>=0?'+':'')+x.toFixed(3);return x.toFixed(ST[KI[k]][3]);}
 
 function buildRadar(pos,pc){
@@ -177,13 +177,13 @@ function buildRadar(pos,pc){
   [25,50,75,90].forEach(v=>{const is50=v===50;svg+=`<path d="${path(stats.map(()=>v))}" fill="none" stroke="rgba(20,20,20,${is50?'0.30':'0.10'})" stroke-width="${is50?0.9:0.6}"${is50?' stroke-dasharray="3,2.5"':''}/>`;});
   for(let i=0;i<N;i++){const a=st+i*as;svg+=`<line x1="${cx}" y1="${cy}" x2="${(cx+arcIn*Math.cos(a)).toFixed(1)}" y2="${(cy+arcIn*Math.sin(a)).toFixed(1)}" stroke="rgba(20,20,20,0.08)" stroke-width="0.6"/>`;}
   const v=stats.map(s=>{const i=RKI[s.key];return i==null?50:(pc[i]??50);});
-  svg+=`<path d="${path(v)}" fill="rgba(224,83,47,0.20)" stroke="#e0532f" stroke-width="2.4" stroke-linejoin="round"/>`;
-  v.forEach((x,i)=>{const[px,py]=pt(x,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#e0532f" stroke="#ffffff" stroke-width="1"/>`;});
+  svg+=`<path d="${path(v)}" fill="rgba(255,90,31,0.20)" stroke="#ff5a1f" stroke-width="2.4" stroke-linejoin="round"/>`;
+  v.forEach((x,i)=>{const[px,py]=pt(x,i);svg+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#ff5a1f" stroke="#ffffff" stroke-width="1"/>`;});
   stats.forEach((s,i)=>{const a=st+i*as,lx=cx+lblR*Math.cos(a),ly=cy+lblR*Math.sin(a);const anch=Math.abs(Math.cos(a))<0.2?'middle':Math.cos(a)>0?'start':'end';
     svg+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" font-size="10.5" font-weight="600" font-family="'Archivo Condensed','Arial Narrow',sans-serif" fill="#141414" text-anchor="${anch}">${esc(s.label)}${s.inv?' ↓':''}</text>`;});
   const[rx,ry]=pt(50,0);
   svg+=`<text x="${(rx+4).toFixed(1)}" y="${(ry-3).toFixed(1)}" font-size="8" font-weight="600" font-family="'Archivo Condensed','Arial Narrow',sans-serif" fill="#6f6e69">50TH</text>`;
-  svg+=`<text x="${W-8}" y="${H-8}" font-size="10" font-weight="800" letter-spacing="1" font-family="'Archivo',Impact,sans-serif" fill="#141414" text-anchor="end" opacity="0.55">FOOTY <tspan fill="#e0532f">LAB</tspan></text>`;
+  svg+=`<text x="${W-8}" y="${H-8}" font-size="10" font-weight="800" letter-spacing="1" font-family="'Archivo',Impact,sans-serif" fill="#141414" text-anchor="end" opacity="0.55">FOOTY <tspan fill="#ff5a1f">LAB</tspan></text>`;
   return svg+'</svg>';
 }
 
@@ -209,7 +209,7 @@ function render(){
     <div class="right-col">
       <div class="panel">
         <div class="pnl-hdr"><span class="pnl-title">Key stats · ${yr}</span><span class="pnl-sub">vs AFLW ${esc(r[2].toLowerCase())}s · pct.</span></div>
-        <div class="grp-hdr" style="color:#e0532f;border-bottom-color:#e0532f40">Value</div>
+        <div class="grp-hdr" style="color:#ff5a1f;border-bottom-color:#ff5a1f40">Value</div>
         ${row(yr,r,'war',true)}${row(yr,r,'warpg',true)}
         ${body}
         <div class="note">AFLW WAR counts AFLW home and away games only${r[6]?', so her VFLW games aren\'t included':''}. Stats are per AFLW game across the whole season, finals included. Bars are percentiles against AFLW ${esc(r[2].toLowerCase())}s that season. Positions are as listed by Champion Data. The radar compares her with all AFLW players with 5+ games that season. ↓ lower is better. <a href="how-war-works.html">How women's WAR works</a></div>

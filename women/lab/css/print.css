@@ -97,7 +97,7 @@ td.nowrap{white-space:nowrap}
 .reel-l li{counter-increment:c;padding:9px 10px 9px 34px;border-radius:8px;cursor:pointer;position:relative;font-size:13px}
 .reel-l li::before{content:counter(c);position:absolute;left:10px;top:9px;font:600 12px var(--f-mono);color:#7f9388}
 .reel-l li:hover{background:#18211b}.reel-l li.on{background:var(--hot);color:#fff}.reel-l li.on::before{color:#fff}
-.reel-l b{display:block;font-weight:600}.reel-l span{font:500 11px var(--f-mono);color:#9fb3a7}.reel-l li.on span{color:#f5e9e7}
+.reel-l b{display:block;font-weight:600}.reel-l span{font:500 11px var(--f-mono);color:#9fb3a7}.reel-l li.on span{color:#f8e9e4}
 .reel-now{font:500 13px var(--f-mono);color:#c9d4cd;min-height:18px}
 @media (max-width:900px){.reel-b{grid-template-columns:1fr;grid-template-rows:1fr 140px}}
 

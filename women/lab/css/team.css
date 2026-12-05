@@ -45,7 +45,7 @@
 fieldset.fband{border:1px solid var(--line);border-radius:14px;padding:8px 12px 12px;margin:12px 0 0}
 fieldset.fband legend{padding:0 4px}
 fieldset.fband legend span{margin:0}
-.fb-obs{background:#fbf7f6}.fb-int{background:#fffaf1}.fb-act{background:#f6f8ff}.fb-train{background:#faf5f4;border-color:#e7cfca}
+.fb-obs{background:#fcf7f5}.fb-int{background:#fffaf1}.fb-act{background:#f6f8ff}.fb-train{background:#fbf5f3;border-color:#ecd0c7}
 .defs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
 .defs b{color:var(--ink);font-weight:600}
 .defs .lbl-obs,.defs .lbl-int,.defs .lbl-act,.defs .lbl-q{margin:0 4px 0 0}
