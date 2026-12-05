@@ -10,13 +10,13 @@
   /* Three jobs: review our games, scout the opponent, and findings and report (which covers both). */
   const JOBS = [{ id: 'team', label: 'Review our games' }, { id: 'opp', label: 'Scout the opponent' }, { id: 'rep', label: 'Findings & report' }];
   const SUB = {
-    team: [['team', 'Season'], ['players', 'Players'], ['matches', 'Matches'], ['review', 'Match review'], ['code', 'Video & code'], ['explore', 'Explore']],
-    opp: [['team', 'Their season'], ['players', 'Players'], ['matches', 'Their games'], ['review', 'Game analysis'], ['code', 'Video & code'], ['explore', 'Explore']],
+    team: [['team', 'Season'], ['dna', 'Team DNA'], ['players', 'Players'], ['matches', 'Matches'], ['review', 'Match review'], ['code', 'Video & code'], ['explore', 'Explore']],
+    opp: [['team', 'Their season'], ['dna', 'Team DNA'], ['players', 'Players'], ['matches', 'Their games'], ['review', 'Game analysis'], ['code', 'Video & code'], ['explore', 'Explore']],
     rep: [['findings', 'Findings'], ['report', 'Report']]
   };
   const jobOf = id => ['findings', 'report'].includes(id) ? 'rep' : M.mode();
   const TABS = () => SUB[jobOf(current)].map(([id, label]) => ({ id, label })).concat([{ id: 'home' }, { id: 'data' }]);
-  const ALL_TABS = ['home', 'team', 'players', 'matches', 'review', 'code', 'explore', 'findings', 'report', 'data'];
+  const ALL_TABS = ['home', 'team', 'dna', 'players', 'matches', 'review', 'code', 'explore', 'findings', 'report', 'data'];
   const NEEDS_WS = ['team', 'players', 'matches', 'review', 'code', 'explore', 'findings', 'report'];
   const lastTab = { team: 'team', opp: 'team', rep: 'report' };
   Lab.isOpp = () => M.mode() === 'opp';
