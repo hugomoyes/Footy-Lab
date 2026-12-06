@@ -155,10 +155,10 @@
   function player(id) { return state.players.find(p => p.id === id) || null; }
   function playerName(idOrName) { const p = player(idOrName); return p ? p.name : (idOrName || ''); }
   /* Resolve typed text ("12", "#12", "Smith", "J. Smith") to a player on a team; returns id or null. */
-  function findPlayer(team, text) {
+  function findPlayer(team, text, within) {
     const t = String(text || '').trim();
     if (!t) return null;
-    const list = team ? roster(team) : state.players;
+    const list = within || (team ? roster(team) : state.players);
     const num = t.replace(/^#/, '');
     if (/^\d+$/.test(num)) { const p = list.find(x => String(x.number) === num); if (p) return p.id; }
     const n = U.norm(t);

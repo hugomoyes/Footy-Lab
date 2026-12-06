@@ -13,7 +13,23 @@
     const comp = String((ws && ws.competition) || 'AFL').toUpperCase();
     const list = Object.values(Lab.Packs).filter(x => x.raw.competition.toUpperCase() === comp).sort((a, b) => b.raw.season.localeCompare(a.raw.season));
     return list.find(x => ws && x.raw.season === String(ws.season)) || list[0] || null;
+  };  /* Who can be picked when coding a match: the team's line-up if one is set, else the players who
+     played that built-in game, else the club's list in this competition (never another league's
+     players who share the club name). Players missing from the Lab are added to its player list. */
+  Lab.matchSquad = function (m, team) {
+    const M = Lab.Model, U = Lab.U; if (!m || !team) return [];
+    const lu = (m.lineups || {})[team]; if (lu && lu.length) return lu.map(M.player).filter(Boolean);
+    const packs = Object.values(Lab.Packs || {});
+    const own = (m.packId && packs.find(x => x.matches && x.matches.some(y => y.id === m.packId))) || packs.find(x => x.raw && x.raw.competition === m.competition && String(x.raw.season) === String(m.season));
+    const ros = M.roster(team);
+    const ensure = p => ros.find(x => U.norm(x.name) === U.norm(p.name)) || M.addPlayer({ team, name: p.name, number: p.number, position: p.position }, true);
+    if (own && m.packId) { const sq = own.matchSquad(m.packId, team); if (sq.length) return sq.map(ensure).sort((a, b) => (+a.number || 999) - (+b.number || 999) || a.name.localeCompare(b.name)); }
+    if (!own) return ros;
+    const t = own.resolve ? own.resolve(team) : team, mine = new Set(own.listPlayers.filter(p => p.team === t).map(p => U.norm(p.name)));
+    const elsewhere = new Set(packs.filter(x => x !== own).flatMap(x => (x.listPlayers || []).filter(p => p.team === (x.resolve ? x.resolve(team) : team)).map(p => U.norm(p.name))));
+    return ros.filter(p => mine.has(U.norm(p.name)) || !elsewhere.has(U.norm(p.name)));
   };
+
   Lab.Pack = Lab.Packs['AFL|2026'] || Object.values(Lab.Packs)[0] || { ok: false };
 
   function build(P) {
@@ -224,6 +240,14 @@
 
   /* Keep the playing lists of the fixture's clubs in the workspace roster, for coding.
      Adds missing players only; never removes or renames anything the analyst entered. */
+  /* The players who played one built-in game for one team: name, jumper number and position. */
+  X.listPlayers = lists.players;
+  X.matchSquad = function (packId, team) {
+    const mm = X.matches.find(x => x.id === packId), t = X.resolve ? X.resolve(team) : team;
+    if (!mm || !t) return [];
+    return Object.entries(P.players).filter(([k, v]) => k.split('|')[1] === t && !v.dup && (v.g || []).some(g => g[0] === mm.i))
+      .map(([k]) => { const nm = k.split('|')[0], b = bio[k] || {}; return { name: nm, number: b.number || '', position: b.position || '' }; });
+  };
   X.syncRoster = function (wsTeam) {
     const t = X.resolve ? X.resolve(wsTeam) : (X.teams.includes(wsTeam) ? wsTeam : '');
     if (!t) return 0;

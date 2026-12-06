@@ -127,7 +127,7 @@
     const inp = f => {
       const v = e.v[f.key];
       if (f.type === 'choice' || f.type === 'zone') { const o = f.type === 'zone' ? Lab.Library.ZONES : f.options || []; const all = v && !o.includes(v) ? o.concat([v]) : o; return `<label>${U.esc(f.label)}<select data-ek="${f.key}"><option value="">(not coded)</option>${all.map(x => `<option ${x === v ? 'selected' : ''}>${U.esc(x)}</option>`).join('')}</select></label>`; }
-      if (f.type === 'player') { const tm = f.side === 'against' ? M.opponentIn(m, e.team) : f.side === 'any' ? '' : e.team; return `<label>${U.esc(f.label)}<select data-ek="${f.key}"><option value="">(not coded)</option>${(tm ? M.roster(tm) : M.state.players).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${U.esc((p.number ? p.number + ' ' : '') + p.name)}</option>`).join('')}${v && !M.player(v) ? `<option selected value="${U.esc(v)}">${U.esc(v)}</option>` : ''}</select></label>`; }
+      if (f.type === 'player') { const tm = f.side === 'against' ? M.opponentIn(m, e.team) : f.side === 'any' ? '' : e.team; return `<label>${U.esc(f.label)}<select data-ek="${f.key}"><option value="">(not coded)</option>${(tm ? Lab.matchSquad(m, tm) : Lab.matchSquad(m, m.home).concat(Lab.matchSquad(m, m.away))).map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${U.esc((p.number ? p.number + ' ' : '') + p.name)}</option>`).join('')}${v && !M.player(v) ? `<option selected value="${U.esc(v)}">${U.esc(v)}</option>` : ''}</select></label>`; }
       if (f.key === 'notes') return '';
       return `<label>${U.esc(f.label)}<input data-ek="${f.key}" value="${U.esc(v == null ? '' : v)}"></label>`;
     };

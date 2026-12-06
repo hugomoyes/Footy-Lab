@@ -32,7 +32,7 @@
 
   Lab.openClip = function (clip) {
     const isNew = !clip.id, m = M.match(clip.matchId);
-    const ros = m ? M.roster(m.home).concat(M.roster(m.away)) : [];
+    const ros = m ? Lab.matchSquad(m, m.home).concat(Lab.matchSquad(m, m.away)) : [];
     const tags = [...new Set(M.state.clips.flatMap(c => c.tags || []).concat(M.state.events.flatMap(e => e.tags || [])))].sort();
     const evs = M.state.events.filter(e => e.matchId === clip.matchId).sort((a, b) => a.period - b.period || (A.derive(a).el ?? 0) - (A.derive(b).el ?? 0));
     Lab.openDrawer(`<div class="drawer-h"><div><span class="k">${U.esc(M.matchLabel(m))}</span><h2 id="drawerTitle">${isNew ? 'New clip' : 'Edit clip'}</h2></div><button class="btn sm" data-close>Cancel</button></div>

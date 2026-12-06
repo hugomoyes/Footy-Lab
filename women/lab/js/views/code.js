@@ -93,7 +93,8 @@
       if (x == null || x === '') return;
       if (f.type === 'player') {
         const tm = f.side === 'against' ? M.opponentIn(m, team) : f.side === 'any' ? '' : team;
-        let id = M.player(x) ? x : M.findPlayer(tm, x);
+        const within = tm ? Lab.matchSquad(m, tm) : Lab.matchSquad(m, m.home).concat(Lab.matchSquad(m, m.away));
+        let id = M.player(x) ? x : M.findPlayer(tm, x, within);
         if (!id && tm) { id = M.addPlayer({ team: tm, name: String(x).replace(/^#?\d+\s+/, '') || String(x), number: (String(x).match(/^#?(\d+)/) || [])[1] || '' }, true).id; added++; }
         x = id || x;
       }
@@ -176,7 +177,7 @@
     } else if (f.long) {
       ctl = `<textarea data-fk="${f.key}" rows="2">${U.esc(v || '')}</textarea>`;
     } else if (f.type === 'player') {
-      const tm = teamFor(f), ros = tm ? M.roster(tm) : M.state.players;
+      const m0 = match(), tm = teamFor(f), ros = tm ? Lab.matchSquad(m0, tm) : m0 ? Lab.matchSquad(m0, m0.home).concat(Lab.matchSquad(m0, m0.away)) : [];
       const shown = v && M.player(v) ? (M.player(v).number ? M.player(v).number + ' ' : '') + M.player(v).name : (v || '');
       ctl = `<input data-fk="${f.key}" list="pl_${f.key}" value="${U.esc(shown)}" placeholder="${U.esc(tm ? tm + ': number or name' : 'number or name')}"><datalist id="pl_${f.key}">${ros.map(p => `<option value="${U.esc((p.number ? p.number + ' ' : '') + p.name)}">`).join('')}</datalist>`;
     } else {
