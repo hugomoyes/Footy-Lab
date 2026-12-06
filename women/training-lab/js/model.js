@@ -225,7 +225,7 @@
   /* ---------- evidence written in Training Lab (analysts or coaches) ---------- */
   M.evidence = () => mine('evidence').sort((a, b) => b.created.localeCompare(a.created));
   M.ev = id => S.evidence.find(x => x.id === id) || null;
-  M.saveEv = function (f) { const s = M.season(); let x = f.id && M.ev(f.id); if (x) Object.assign(x, f); else { x = Object.assign({ id: U.uid('ev'), seasonId: s.id, created: new Date().toISOString(), kind: 'Match', matchId: '', title: '', observed: '', stat: '', n: null, interpretation: '', confidence: '', limitations: '', clips: [], by: 'Analyst', status: 'Draft', toTraining: true, group: 'A' }, f); S.evidence.push(x); } M.save(); return x; };
+  M.saveEv = function (f) { const s = M.season(); let x = f.id && M.ev(f.id); if (x) Object.assign(x, f); else { x = Object.assign({ id: U.uid('ev'), seasonId: s.id, created: new Date().toISOString(), kind: 'Match', matchId: '', title: '', observed: '', stat: '', n: null, interpretation: '', confidence: '', limitations: '', clips: [], by: 'Analyst', status: 'Draft', toTraining: true, group: 'A' }, f, { id: f.id || U.uid('ev') }); S.evidence.push(x); } M.save(); return x; };
   M.removeEv = id => { S.evidence = S.evidence.filter(x => x.id !== id); M.save(); };
   M.CONF = ['', 'Low', 'Medium', 'High'];
   M.EV_KINDS = ['Match', 'Opposition', 'Training', 'Other'];
