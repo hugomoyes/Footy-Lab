@@ -40,6 +40,8 @@
     try { const raw = localStorage.getItem(KEY); state = raw ? Object.assign(blank(), JSON.parse(raw)) : blank(); } catch (e) { persistOk = false; }
     try { const raw = localStorage.getItem(TKEY); const o = raw ? JSON.parse(raw) : null; tl = o && o.version === 1 ? Object.assign(blankTL(), o) : blankTL(); } catch (e) { persistOk = false; }
     if (!state.seeded) { state.metrics = Lab.Library.metrics(); state.templates = Lab.Library.templates(); state.seeded = true; save(); }
+    /* New starter templates reach labs set up before they existed, unless the analyst deleted them. */
+    else { const have = new Set(state.templates.map(t => t.id)), gone = new Set(state.removedStarters || []); const add = Lab.Library.templates().filter(t => !have.has(t.id) && !gone.has(t.id)); if (add.length) { state.templates.push(...add); save(); } }
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); localStorage.setItem(TKEY, JSON.stringify(tl)); persistOk = true; } catch (e) { persistOk = false; }
@@ -280,8 +282,9 @@
     if (i >= 0) state.templates[i] = t; else state.templates.push(t);
     emit('templates');
   }
-  function removeTemplate(id) { if (state.events.some(e => e.templateId === id)) return false; state.templates = state.templates.filter(t => t.id !== id); emit('templates'); return true; }
+  function removeTemplate(id) { if (state.events.some(e => e.templateId === id)) return false; state.templates = state.templates.filter(t => t.id !== id); if (/^tpl-/.test(id)) state.removedStarters = [...new Set((state.removedStarters || []).concat(id))]; emit('templates'); return true; }
   function restoreStarters() {
+    state.removedStarters = [];
     const have = new Set(state.templates.map(t => t.id));
     Lab.Library.templates().forEach(t => { if (!have.has(t.id)) state.templates.push(t); });
     const hm = new Set(state.metrics.map(x => x.id));

@@ -162,6 +162,22 @@
       ]
     },
     {
+      id: 'tpl-pressure', phase: 'Pressure & turnovers', name: 'Our pressure', unit: 'pressure act',
+      description: 'One event each time the team coded puts pressure on an opposition player with the ball. Physical: a tackle or bump. Closing: arriving as they dispose. Chasing: running them down from behind. Corralling: cutting off their space or options.',
+      fields: [
+        ch('type', 'Pressure type', ['Physical (tackle / bump)', 'Closing', 'Chasing', 'Corralling', 'Smother', 'Spoil'], { required: true }),
+        f('zone', 'Where (Forward 50 = our forward 50)', 'zone'),
+        ch('phase', 'When', ['Stoppage', 'Opp general play', 'Opp kick-in / exit', 'Opp rebound 50', 'Forward-50 lock-in', 'After our turnover']),
+        pl('player', 'Applied by', 'for'),
+        pl('help', 'Help from', 'for'),
+        pl('carrier', 'Ball carrier', 'against'),
+        ch('numbers', 'Numbers at the ball', ['We outnumber', 'Even', 'They outnumber']),
+        ch('outcome', 'Outcome', ['Holding the ball', 'Tackle, stoppage', 'Forced turnover (we win it)', 'Rushed disposal, they keep it', 'They got it away clean', 'Free kick against us']),
+        ch('followed', 'What followed', ['Our score', 'Our inside 50', 'Stoppage', 'They kept it', 'Their inside 50', 'Their score']),
+        notes()
+      ]
+    },
+    {
       id: 'tpl-shot', phase: 'Scoring', name: 'Shots at goal', unit: 'shot',
       description: 'Every shot at goal by the team coded.',
       fields: [
