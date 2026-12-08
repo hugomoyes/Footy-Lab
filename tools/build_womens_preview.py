@@ -7,7 +7,7 @@ import os, re, sys, json, base64, posixpath
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
-LIVE = 'https://hugsmoyes.github.io/footy-lab/'
+LIVE = 'https://hugsmoyes.github.io/Footy-Lab/'
 PAGES = {'women/index.html': 'index.html', 'women/war.html': 'war.html', 'women/players.html': 'players.html',
          'women/lab/index.html': 'club-lab.html', 'women/training-lab/index.html': 'training-lab.html'}
 MIME = {'.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.webp': 'image/webp'}

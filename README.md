@@ -2,7 +2,7 @@
 
 Free AFL and VFL analytics: WAR rankings, player profiles, the Stat Explorer and the VFL Recruitment Tool.
 
-Live site: https://hugsmoyes.github.io/footy-lab/
+Live site: https://hugsmoyes.github.io/Footy-Lab/
 
 ## Women's side (AFLW + VFLW)
 

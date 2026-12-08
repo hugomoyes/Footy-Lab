@@ -130,8 +130,8 @@ h1,h2,h3{text-wrap:balance}
 <meta property="og:site_name" content="Footy Lab">
 <meta property="og:title" content="AFL Stat Explorer · 2024 to 2026 · Footy Lab">
 <meta property="og:description" content="58 stats for every AFL player, 2024 to 2026. Filter, sort and plot.">
-<meta property="og:url" content="https://hugsmoyes.github.io/footy-lab/stat-explorer.html">
-<meta property="og:image" content="https://hugsmoyes.github.io/footy-lab/assets/og/afl-stat-explorer.png">
+<meta property="og:url" content="https://hugsmoyes.github.io/Footy-Lab/stat-explorer.html">
+<meta property="og:image" content="https://hugsmoyes.github.io/Footy-Lab/assets/og/afl-stat-explorer.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AFL Stat Explorer · 2024 to 2026 · Footy Lab: Footy Lab">
@@ -140,9 +140,9 @@ h1,h2,h3{text-wrap:balance}
 <meta name="twitter:site" content="@HugoMoyesAFL">
 <meta name="twitter:title" content="AFL Stat Explorer · 2024 to 2026 · Footy Lab">
 <meta name="twitter:description" content="58 stats for every AFL player, 2024 to 2026. Filter, sort and plot.">
-<meta name="twitter:image" content="https://hugsmoyes.github.io/footy-lab/assets/og/afl-stat-explorer.png">
+<meta name="twitter:image" content="https://hugsmoyes.github.io/Footy-Lab/assets/og/afl-stat-explorer.png">
 <meta name="twitter:image:alt" content="AFL Stat Explorer · 2024 to 2026 · Footy Lab: Footy Lab">
-<link rel="canonical" href="https://hugsmoyes.github.io/footy-lab/stat-explorer.html">
+<link rel="canonical" href="https://hugsmoyes.github.io/Footy-Lab/stat-explorer.html">
 <!-- /link previews -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -230,7 +230,7 @@ const v=(r,k)=>{const x=r[6][KI[k]];if(x==null||!st.tog||NOADJ.has(k)||!r[4])ret
 const rid=(r,y)=>r[0]+'|'+r[1]+'|'+y;
 const PLINK=n=>(LG==='vfl'?'vfl-players.html':'players.html')+'#p='+encodeURIComponent(n);
 const byId=id=>{const[n,t,y]=id.split('|');return (D.seasons[y]||[]).find(r=>r[0]===n&&r[1]===t);};
-const SITE='https://hugsmoyes.github.io/footy-lab/';
+const SITE='https://hugsmoyes.github.io/Footy-Lab/';
 const radar=(n,y,n2,y2)=>(location.hostname.endsWith('github.io')?'':SITE)+(LG==='vfl'?'vfl-players.html#':'players.html#')+new URLSearchParams(Object.assign({p:n,y:y},n2?{c:n2,y2:y2}:{},{tab:'radar'})).toString();
 const fmt=(k,x)=>x==null?'–':x.toFixed(ST[KI[k]][3]);
 function rows(){return D.seasons[st.yr].filter(r=>(!st.pos||r[2]===st.pos)&&(!st.club||r[1]===st.club)&&r[3]>=st.mg&&(!st.tog||(r[4]||0)>=50));}

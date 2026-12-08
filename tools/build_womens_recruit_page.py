@@ -28,7 +28,7 @@ def rep(a, b, n=1):
 rep('VFL Recruitment Tool · Footy Lab', 'VFLW Recruitment Tool · Footy Lab', 0)
 rep('Every 2026 VFL player projected to AFL level: who is ready, who could be picked up, and where he would fit.',
     'Every 2026 VFLW player projected to AFLW level: who is ready, who could be picked up, and where she would fit.', 0)
-rep('https://hugsmoyes.github.io/footy-lab/vfl-recruitment-tool.html', 'https://hugsmoyes.github.io/footy-lab/women/vflw-recruitment-tool.html', 0)
+rep('https://hugsmoyes.github.io/Footy-Lab/vfl-recruitment-tool.html', 'https://hugsmoyes.github.io/Footy-Lab/women/vflw-recruitment-tool.html', 0)
 s = re.sub(r'<meta[^>]+(?:og:image|twitter:image)[^>]*>\n?', '', s)
 
 # ---- hub ----
