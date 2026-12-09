@@ -130,6 +130,12 @@
 .le-go{font:700 12px var(--f-mono);letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
 @media (max-width:1080px){.le{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.le{grid-template-columns:minmax(0,1fr)}}
+.le.le2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lx-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.lx-tb span{font:600 13px var(--f-body);border:1px solid var(--rule-c2);border-radius:7px;padding:7px 10px;color:var(--ink-2);background:#fff}
+.lx-tb span.g{font:500 10px var(--f-mono);letter-spacing:.1em;border:0;background:none;color:var(--faint);padding:8px 2px;text-transform:uppercase}
+.lx-tb span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:620px){.le.le2{grid-template-columns:minmax(0,1fr)}}
 .viz{height:46px;display:flex;align-items:flex-end;gap:2px;padding:6px;border-radius:8px;background:var(--paper)}
 .viz i{flex:1;background:var(--hot);border-radius:1px 1px 0 0;opacity:.85}
 .ix-go{font:700 20px var(--f-disp);transition:transform .2s}
@@ -191,9 +197,9 @@
 
 <section class="sec" id="labs" aria-labelledby="l-h"><div class="wrap">
   <div class="sh"><span class="sn">02</span><div><span class="kg">The labs &middot; Beta</span><h2 id="l-h">Work like a <span class="acc">club.</span></h2></div><p>Free workspaces for VFL and AFL staff, with 2026 data built in. Pick the one for your job. They share findings with each other.</p></div>
-  <ol class="ix lx">
-    <li><a href="lab/index.html"><span class="ix-n">01</span><span class="ix-t">Club Lab</span><span class="ix-lg">Analysts</span><span class="ix-d">Review your games and scout the next opponent. Code vision, write findings, build the weekly report.</span><span class="lx-steps" aria-hidden="true"><i>Review</i><i>Scout</i><i>Report</i></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="training-lab/index.html"><span class="ix-n">02</span><span class="ix-t">Training Lab</span><span class="ix-lg">Coaches</span><span class="ix-d">Plan the training week from pre-season to finals, run sessions from your phone on the track, then check it against the next match.</span><span class="lx-steps" aria-hidden="true"><i>Plan</i><i>Run</i><i>Review</i></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+  <ol class="le le2">
+    <li><a href="lab/index.html"><span class="le-k">Analysts</span><h3>Club Lab</h3><span class="le-q">Review your games, scout the next one.</span><span class="le-l">Every tab in the lab</span><span class="lx-tb" aria-hidden="true"><span class="g">Our team</span><span>Team</span><span>Players</span><span class="g">Matches</span><span class="on">Match review</span><span>Code</span><span>Video</span><span>Explore</span><span>Findings</span><span>Report</span><span class="g">Switch to</span><span>Opponent</span></span><span class="le-go">Open Club Lab &rarr;</span></a></li>
+    <li><a href="training-lab/index.html"><span class="le-k">Coaches</span><h3>Training Lab</h3><span class="le-q">Plan the week, run it, review it.</span><span class="le-l">Every tab in the lab</span><span class="lx-tb" aria-hidden="true"><span class="on">Week</span><span class="g">Plan</span><span>Evidence</span><span>Priorities</span><span>Program</span><span>Players</span><span class="g">Deliver</span><span>Run session</span><span>Review</span></span><span class="le-go">Open Training Lab &rarr;</span></a></li>
   </ol>
   <p class="lx-note">Findings an analyst sends from Club Lab land in the Training Lab inbox. <a href="club-lab.html">How Club Lab works &rarr;</a></p>
 </div></section>
