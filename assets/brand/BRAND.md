@@ -42,4 +42,4 @@ All three are self-hosted in `assets/fonts/`.
 
 Independent analytics. Not affiliated with the AFL or VFL. No AFL or club marks are used.
 
-The site lives at hugsmoyes.github.io/Footy-Lab/ (the GitHub repo is hugsmoyes/footy-lab).
+The site lives at hugomoyes.github.io/Footy-Lab/ (the GitHub repo is hugomoyes/Footy-Lab).
