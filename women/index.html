@@ -107,6 +107,23 @@
 .ix-t{font:900 clamp(22px,2.2vw,28px)/1 var(--f-disp);letter-spacing:-.02em}
 .ix-lg{justify-self:start;padding:5px 8px;border-radius:99px;background:var(--hot-tint);color:var(--hot-ink);font:700 11px var(--f-body);letter-spacing:.04em}
 .ix-d{color:var(--ink-2);font-size:15px;line-height:1.45}
+.le{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.le>li>a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:#fff;border:1px solid var(--rule-c);border-top:2px solid var(--ink);border-radius:0 0 14px 14px;padding:20px 20px 18px;color:var(--ink);text-decoration:none;transition:background .15s}
+.le>li>a:hover{background:#f7fbf8}.le>li>a:hover h3{color:var(--hot-ink)}
+.le-k{font:500 11px var(--f-mono);letter-spacing:.1em;color:var(--hot-ink);text-transform:uppercase}
+.le h3{font:900 25px/1 var(--f-disp);letter-spacing:-.02em;margin:8px 0 4px}
+.le-q{font:italic 400 19px/1.2 var(--f-it);color:var(--soft);margin-bottom:14px}
+.le-l{font:500 10.5px var(--f-mono);letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin:auto 0 6px}
+.le ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--rule-c)}
+.le ol li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-c);font:500 14px var(--f-body);align-items:baseline}
+.le ol i{font:700 13px var(--f-mono);color:var(--faint);font-style:normal}
+.le ol small{display:block;color:var(--faint);font-size:11.5px}
+.le ol b{font:800 16px var(--f-disp);color:var(--hot-ink)}
+.le-c{font:700 10px var(--f-body);background:var(--hot);color:#fff;border-radius:4px;padding:3px 6px;letter-spacing:.05em}
+.le-c.sg{background:var(--cold-ink)}
+.le-go{font:700 12px var(--f-mono);letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
+@media (max-width:1080px){.le{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.le{grid-template-columns:minmax(0,1fr)}}
 .viz{height:46px;display:flex;align-items:flex-end;gap:2px;padding:6px;border-radius:8px;background:var(--paper)}
 .viz i{flex:1;background:var(--hot);border-radius:1px 1px 0 0;opacity:.85}
 .ix-go{font:700 20px var(--f-disp);transition:transform .2s}
@@ -177,11 +194,11 @@
 
 <section class="sec" id="tools" aria-labelledby="t-h"><div class="wrap">
   <div class="sh"><span class="sn">03</span><div><span class="kg">The tools</span><h2 id="t-h">Dig into the <span class="acc">data</span></h2></div><p>Interactive tools for the 2025 and 2026 seasons. WAR covers home and away games.</p></div>
-  <ol class="ix">
-    <li><a href="aflw-war.html"><span class="ix-n">01</span><span class="ix-t">AFLW WAR</span><span class="ix-lg">AFLW</span><span class="ix-d">Every player ranked, searchable by club and position.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="vflw-war.html"><span class="ix-n">02</span><span class="ix-t">VFLW WAR</span><span class="ix-lg">VFLW</span><span class="ix-d">Footy Lab WAR for the VFLW. Every player rated for 2025 and 2026.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="players.html"><span class="ix-n">03</span><span class="ix-t">Player profiles</span><span class="ix-lg">AFLW + VFLW</span><span class="ix-d">Radar, WAR and every stat for every player, against her position.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a href="vflw-recruitment-tool.html"><span class="ix-n">04</span><span class="ix-t">VFLW Recruitment Tool</span><span class="ix-lg">VFLW</span><span class="ix-d">Every 2026 VFLW player projected to AFLW level: who is ready, who could be picked up, and where she would fit.</span><span class="viz" aria-hidden="true"></span><span class="ix-go" aria-hidden="true">&rarr;</span></a></li>
+  <ol class="le">
+    <li><a href="aflw-war.html"><span class="le-k">AFLW</span><h3>AFLW WAR</h3><span class="le-q">Every player ranked.</span><span class="le-l">WAR · 2026</span><ol id="le-afl"></ol><span class="le-go" id="le-afl-n">All players &rarr;</span></a></li>
+    <li><a href="vflw-war.html"><span class="le-k">VFLW</span><h3>VFLW WAR</h3><span class="le-q">Footy Lab WAR for the VFLW.</span><span class="le-l">VFLW WAR · 2026</span><ol id="le-vfl"></ol><span class="le-go" id="le-vfl-n">All players &rarr;</span></a></li>
+    <li><a href="players.html"><span class="le-k">AFLW + VFLW</span><h3>Player profiles</h3><span class="le-q">Every stat, against her position.</span><span class="le-l">Disposals a game · AFLW 2026</span><ol><li><i>1</i><span>Ash Riddell<small>North Melbourne</small></span><b>33.2</b></li><li><i>2</i><span>Madison Prespakis<small>Essendon</small></span><b>32.5</b></li><li><i>3</i><span>Charlie Rowbottom<small>Gold Coast</small></span><b>31.6</b></li></ol><span class="le-go">Find a player &rarr;</span></a></li>
+    <li><a href="vflw-recruitment-tool.html"><span class="le-k">VFLW</span><h3>VFLW Recruitment Tool</h3><span class="le-q">Who's ready, and who could be picked up.</span><span class="le-l">Pick-up board · 2026</span><ol><li><i>1</i><span>Kayley Kavanagh<small>Box Hill</small></span><span class="le-c">SHORTLIST</span></li><li><i>2</i><span>Charlotte Blair<small>North Melbourne</small></span><span class="le-c">SHORTLIST</span></li><li><i>3</i><span>Abbey McDonald<small>Collingwood</small></span><span class="le-c">SHORTLIST</span></li></ol><span class="le-go">Full board &rarr;</span></a></li>
   </ol>
 </div></section>
 
@@ -254,11 +271,11 @@ function narrow(box){
 function draw(){var box=$('ladder');box.innerHTML='';(box.clientWidth<640?narrow:wide)(box);}
 draw();var to;addEventListener('resize',function(){clearTimeout(to);to=setTimeout(draw,150)});
 
-/* small previews on the tools */
-var V=window.LAB_WAR.VFL?Object.keys(window.LAB_WAR.VFL.p).map(function(k){return window.LAB_WAR.VFL.p[k][0]}).sort(function(a,b){return b-a}):[];
-function hb(arr){var b=[];for(var i=0;i<16;i++)b.push(0);arr.forEach(function(w){b[Math.min(15,Math.max(0,Math.floor((w+0.6)/0.17)))]++});return b;}
-var seqs=[rows.slice(0,30).map(function(r){return r.w}),V.slice(0,30),hb(rows.map(function(r){return r.w})),hb(V)];
-d.querySelectorAll('.viz').forEach(function(v,k){var seq=seqs[k];if(!seq||!seq.length)return;var m2=Math.max.apply(null,seq);v.innerHTML=seq.map(function(x){return '<i style="height:'+Math.max(3,x/m2*100)+'%"></i>'}).join('');});
+/* top 3s on the tool cards, from the live WAR data */
+function top3(id,list){var o=$(id);if(!o||!list.length)return;o.innerHTML=list.slice(0,3).map(function(r,i){return '<li><i>'+(i+1)+'</i><span>'+r.n+'<small>'+r.c+'</small></span><b>'+f2(r.w)+'</b></li>'}).join('');}
+top3('le-afl',rows);if($('le-afl-n'))$('le-afl-n').innerHTML='All '+((window.LAB_WAR.AFL||{}).of||rows.length)+' &rarr;';
+var VP=window.LAB_WAR.VFL?window.LAB_WAR.VFL.p:null;
+if(VP){var V=Object.keys(VP).map(function(k){var a=k.split('|');return {n:a[0],c:a[1],w:VP[k][0]}}).sort(function(a,b){return b.w-a.w});top3('le-vfl',V);if($('le-vfl-n'))$('le-vfl-n').innerHTML='All '+(window.LAB_WAR.VFL.of||V.length)+' &rarr;';}
 })();
 </script>
 </body>
