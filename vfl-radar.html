@@ -413,7 +413,7 @@ body #afl-match .sp,body #afl-match .pcol,body #afl-match .sv{font-family:var(--
       <li><b>Disposal efficiency</b> is on the radar when the AFL season is 2026, the only AFL season with it so far. For players who played both levels in 2026 it barely moved (72.4% in the VFL, 72.2% in the AFL), so Level mode carries it across unchanged.</li>
       <li><b>Position.</b> Use the POS menu to profile a player at a different position. He is then ranked against VFL players at that position and matched only with AFL players there. Your pick sticks for that player across seasons until you change it back.</li>
       <li>Match score is 100 minus the average gap in percentile points across the 12 radar stats, so 90 means the two profiles sit about 10 percentile points apart on average.</li>
-      <li>VFL positions come from the player's AFL position where he has one, otherwise from the AFL players his stats sit closest to. That method picks the right AFL position about two times in three, so check the position tag.</li>
+      <li>VFL positions come from the player's AFL position where he has one, otherwise from the AFL players his stats sit closest to. That method picks the right AFL position about two times in three.</li>
       <li>Pressure acts, metres gained, spoils and other Champion Data stats aren't recorded for the VFL, so they're left out. Every player needs 5+ VFL games in a season to be included, and his actual per-game averages are used as they are. AFL players need 5+ games.</li>
     </ul>
   </section>
@@ -493,7 +493,7 @@ function simList(v,list,title){
    `<button type="button" class="sim" data-afl="${esc(a.n)}" aria-current="${a1&&a1.n===a.n}"><div style="flex:1;min-width:0"><div class="sn">${esc(a.n)}</div><div class="sm">${esc(a.t)} · ${a.m} gms</div></div><span class="sbar"><i style="width:${Math.max(0,s)}%"></i></span><span class="spct">${s.toFixed(0)}</span></button>`).join('')}</div>`;
 }
 function syncPos(){pSel.disabled=!v1;if(!v1)return;
-  [...pSel.options].forEach(o=>{o.textContent=o.value+(o.value===v1.p?(v1.ps==='AFL radar'?' (AFL)':' (est.)'):'');});pSel.value=P(v1);}
+  [...pSel.options].forEach(o=>{o.textContent=o.value+(o.value===v1.p?(v1.ps==='AFL radar'?' (AFL)':''):'');});pSel.value=P(v1);}
 function renderCompare(){
   const el=document.getElementById('m-compare');syncPos();
   if(!v1){el.innerHTML=`<p class="mode-note">Search for a ${vY} VFL player or pick one from the board below.</p>`;return;}
@@ -505,7 +505,7 @@ function renderCompare(){
   const yrs=[2024,2025,2026].map(y=>{const has=ALL_VFL.some(x=>x.n===v1.n&&x.y===y);return`<button type="button" class="ytab" data-y="${y}" aria-pressed="${y===vY}" ${has?'':'disabled'}>${y}</button>`;}).join('');
   const nx=v1.y<2026?` · ${v1.nx?`<span class="nx-yes">${v1.nx} AFL games in ${v1.y+1}</span>`:`no AFL games in ${v1.y+1}`}`:'';
   el.innerHTML=`<div class="cmp-head">
-    <div class="who"><span class="k" style="color:var(--vfl)"><i style="background:var(--vfl)"></i>VFL ${v1.y}</span><span class="nm">${esc(v1.n)}</span><span class="mt">${esc(v1.t)} · ${v1.a} yrs · ${v1.g} gms · <span class="ptag" title="${OV[v1.n]?'Position you picked':v1.ps==='AFL radar'?'Position from his AFL radar profile':'Position estimated from his stat profile'}">${esc(P(v1))}${OV[v1.n]||v1.ps==='AFL radar'?'':' (est.)'}</span>${nx}</span><div class="ytabs" aria-label="VFL seasons for this player">${yrs}</div></div>
+    <div class="who"><span class="k" style="color:var(--vfl)"><i style="background:var(--vfl)"></i>VFL ${v1.y}</span><span class="nm">${esc(v1.n)}</span><span class="mt">${esc(v1.t)} · ${v1.a} yrs · ${v1.g} gms · <span class="ptag" title="${OV[v1.n]?'Position you picked':v1.ps==='AFL radar'?'Position from his AFL radar profile':'Position estimated from his stat profile'}">${esc(P(v1))}</span>${nx}</span><div class="ytabs" aria-label="VFL seasons for this player">${yrs}</div></div>
     <div class="who"><span class="k" style="color:var(--afl)"><i style="background:var(--afl)"></i>AFL ${a1.y}</span><span class="nm">${esc(a1.n)}</span><span class="mt">${esc(a1.t)} · ${a1.m} gms · <span class="ptag">${esc(a1.p)}</span></span></div>
     <div class="score"><div class="v">${s.toFixed(0)}</div><div class="l">${mode==='style'?'Style':'Level'} match</div></div>
   </div>
@@ -521,7 +521,7 @@ function renderBoard(){
   let rows=VFL().filter(v=>(!pos||P(v)===pos)&&v.a<=age&&v.g>=mg&&(!st||(st==='none'?noAfl(v):!noAfl(v))))
     .map(v=>{const ms=matches(v);return{v,e:ms[0],o:ms[1]};}).filter(r=>r.e).sort((x,y)=>y.e.s-x.e.s).slice(0,60);
   boardBody.innerHTML=rows.map(({v,e,o})=>`<tr data-v="${esc(v.n)}|${esc(v.t)}" aria-selected="${!!(v1&&v1.n===v.n&&v1.t===v.t&&v1.y===v.y)}" tabindex="0">
-    <td class="pl">${esc(v.n)}</td><td class="opt">${esc(v.t)}</td><td class="num">${v.a}</td><td class="num opt">${v.g}</td><td>${esc(P(v))}${OV[v.n]||v.ps==='AFL radar'?'':' <span class="lbl">(est.)</span>'}</td>
+    <td class="pl">${esc(v.n)}</td><td class="opt">${esc(v.t)}</td><td class="num">${v.a}</td><td class="num opt">${v.g}</td><td>${esc(P(v))}</td>
     <td>${esc(e.a.n)} <span class="lbl">${esc(e.a.t)}</span></td><td class="num"><span class="mini"><i style="width:${Math.max(2,(e.s-40)*0.8)}px"></i>${e.s.toFixed(0)}</span></td>
     <td class="opt">${o?`${esc(o.a.n)} <span class="lbl">${o.s.toFixed(0)}</span>`:''}</td><td class="opt"><span class="lbl${noAfl(v)?' open':''}">${esc(v.st)}</span></td>
     ${vY===2026?'':`<td class="num">${v.nx?`<span class="nx-yes">${v.nx}</span>`:'<span class="lbl">0</span>'}</td>`}</tr>`).join('')||'<tr><td colspan="10" class="lbl">No players match these filters.</td></tr>';
