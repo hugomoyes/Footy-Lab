@@ -355,8 +355,8 @@ body #afl-match .sp,body #afl-match .pcol,body #afl-match .sv{font-family:var(--
 #afl-match .board button{all:unset;cursor:pointer}
 #afl-match .mini{display:inline-flex;align-items:center;gap:6px}
 #afl-match .mini i{display:inline-block;height:6px;border-radius:3px;background:var(--afl)}
-#afl-match .st{font-size:11px;color:var(--muted)}
-#afl-match .st.open{color:var(--brand);font-weight:600}
+#afl-match .lbl{font-size:11px;color:var(--muted)}
+#afl-match .lbl.open{color:var(--brand);font-weight:600}
 @media (max-width:640px){#afl-match .board .opt{display:none}
 #afl-match .cmp-head{grid-template-columns:minmax(0,1fr) auto}
 #afl-match .cmp-head .who:nth-of-type(2){grid-column:1/2;grid-row:2;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}
@@ -521,10 +521,10 @@ function renderBoard(){
   let rows=VFL().filter(v=>(!pos||P(v)===pos)&&v.a<=age&&v.g>=mg&&(!st||(st==='none'?noAfl(v):!noAfl(v))))
     .map(v=>{const ms=matches(v);return{v,e:ms[0],o:ms[1]};}).filter(r=>r.e).sort((x,y)=>y.e.s-x.e.s).slice(0,60);
   boardBody.innerHTML=rows.map(({v,e,o})=>`<tr data-v="${esc(v.n)}|${esc(v.t)}" aria-selected="${!!(v1&&v1.n===v.n&&v1.t===v.t&&v1.y===v.y)}" tabindex="0">
-    <td class="pl">${esc(v.n)}</td><td class="opt">${esc(v.t)}</td><td class="num">${v.a}</td><td class="num opt">${v.g}</td><td>${esc(P(v))}${OV[v.n]||v.ps==='AFL radar'?'':' <span class="st">(est.)</span>'}</td>
-    <td>${esc(e.a.n)} <span class="st">${esc(e.a.t)}</span></td><td class="num"><span class="mini"><i style="width:${Math.max(2,(e.s-40)*0.8)}px"></i>${e.s.toFixed(0)}</span></td>
-    <td class="opt">${o?`${esc(o.a.n)} <span class="st">${o.s.toFixed(0)}</span>`:''}</td><td class="opt"><span class="st${noAfl(v)?' open':''}">${esc(v.st)}</span></td>
-    ${vY===2026?'':`<td class="num">${v.nx?`<span class="nx-yes">${v.nx}</span>`:'<span class="st">0</span>'}</td>`}</tr>`).join('')||'<tr><td colspan="10" class="st">No players match these filters.</td></tr>';
+    <td class="pl">${esc(v.n)}</td><td class="opt">${esc(v.t)}</td><td class="num">${v.a}</td><td class="num opt">${v.g}</td><td>${esc(P(v))}${OV[v.n]||v.ps==='AFL radar'?'':' <span class="lbl">(est.)</span>'}</td>
+    <td>${esc(e.a.n)} <span class="lbl">${esc(e.a.t)}</span></td><td class="num"><span class="mini"><i style="width:${Math.max(2,(e.s-40)*0.8)}px"></i>${e.s.toFixed(0)}</span></td>
+    <td class="opt">${o?`${esc(o.a.n)} <span class="lbl">${o.s.toFixed(0)}</span>`:''}</td><td class="opt"><span class="lbl${noAfl(v)?' open':''}">${esc(v.st)}</span></td>
+    ${vY===2026?'':`<td class="num">${v.nx?`<span class="nx-yes">${v.nx}</span>`:'<span class="lbl">0</span>'}</td>`}</tr>`).join('')||'<tr><td colspan="10" class="lbl">No players match these filters.</td></tr>';
   boardBody.querySelectorAll('tr[data-v]').forEach(tr=>{const go=()=>{const[n,t]=tr.dataset.v.split('|');pick(VFL().find(v=>v.n===n&&v.t===t));document.getElementById('m-compare').scrollIntoView({behavior:'smooth',block:'start'});};
     tr.addEventListener('click',go);tr.addEventListener('keydown',e=>{if(e.key==='Enter')go();});});
   return rows;
