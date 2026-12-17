@@ -191,7 +191,13 @@ WR['listed'] = [(p, y) in LISTED for p, y in zip(WR.pid, WR.Season)]
 WR['rk'] = WR.groupby(['Season', 'team']).games.rank(ascending=False, method='first')
 pool = WR[(WR.Season < NOW) & (WR.rk > 20) & ~WR.listed]
 RPL = {p: float(np.average(x.V + x.Tadj, weights=x.games)) for p, x in pool.groupby('pos')}
+# no Mid-Forward reaches the replacement pool (few WAFL players are read or set as one), so the role sits halfway
+# between the two it combines; without this their WAR came out blank, summed to 0 and tied at the 50th percentile
+if 'Mid-Forward' not in RPL: RPL['Mid-Forward'] = (RPL['Gen. Forward'] + RPL['Midfielder']) / 2
+missing = sorted(set(WR.pos) - set(RPL))
+if missing: raise SystemExit(f'no WAFL replacement level for {missing}')
 WR['WAR'] = (WR.V + WR.Tadj - WR.pos.map(RPL)) * WR.games / PPW
+if WR.WAR.isna().any(): raise SystemExit(f'blank WAFL WAR for {int(WR.WAR.isna().sum())} player-seasons')
 log('WAFL points per win', round(PPW, 1), '| replacement', {k: round(v, 2) for k, v in RPL.items()})
 cw = WR[WR.Season < NOW].groupby(['Season', 'team']).WAR.sum().reset_index().merge(MG, on=['Season', 'team'])
 log('club WAR v win rate 2022-25: r', round(float(np.corrcoef(cw.WAR, cw.wins / cw.played)[0, 1]), 3))
