@@ -1,0 +1,31 @@
+"""Merge the WAFL players (build_wafl_recruit.py) into the VFL Recruitment Tool, making the combined VFL + WAFL tool.
+Usage: build_combined_recruit.py WAFL_JSON   (rewrites vfl-recruitment-tool.html in place; safe to re-run)
+The VFL players and every VFL number stay exactly as published; WAFL players are appended with lg='WAFL'."""
+import sys, os, json
+HERE = os.path.dirname(os.path.abspath(__file__)); PAGE = os.path.join(os.path.dirname(HERE), 'vfl-recruitment-tool.html')
+W = json.load(open(sys.argv[1]))
+s = open(PAGE).read(); a = s.index('window.FL_HUB=') + len('window.FL_HUB=')
+hub, end = json.JSONDecoder().raw_decode(s[a:])
+hub['players'] = [p for p in hub['players'] if p.get('lg', 'VFL') == 'VFL'] + W['players']
+m = W['meta']; t4 = m['test4']
+hub['meta']['name'] = 'VFL + WAFL Recruitment Tool'
+hub['meta']['wafl'] = {k: m[k] for k in ('rates', 'cuts', 'test4', 'auc_afl', 'n', 'pickups', 'ppw')}
+MARK = '<p><b>WAFL players.</b>'
+meth = hub['meta']['method'].split(MARK)[0]
+meth += (MARK + f" Every player with 5+ WAFL games in 2026 ({m['n']}) goes through the VFL translation above unchanged (the WAFL backtest found the VFL factor "
+         "predicted WAFL players' AFL output as well as a WAFL-specific one). 2026 WAFL numbers are season totals (finals included) with eight basic stats; any other stat comes from his "
+         "2025 WAFL season at a fifth of the weight, or the WAFL position average, so WAFL projections are rougher than VFL ones. Earlier seasons (2022 to 2025) come from the AFL's "
+         "WAFL match files via fitzRoy.</p>"
+         f"<p><b>WAFL WAR and level.</b> The WAFL has no Footy Lab WAR, so it is rebuilt with the VFL WAR method: equity estimated from box-score stats (r {m['equity']['basic']} with real "
+         f"equity on the eight 2026 stats, {m['equity']['full']} on the full set), club adjustment from the ladder, replacement level from players outside a club's top 20 and off AFL "
+         f"lists, and {m['ppw']} points per win. Club WAR tracks win rate (r 0.92). WAFL level ranks WAR per game against WAFL players at his position. Positions are read from his "
+         "stats and height by a model trained on the VFL tool's positions (about 4 in 5 right), so check the position on any card you rely on.</p>"
+         f"<p><b>WAFL pick-up board and AFL games chance.</b> Same model form as the VFL board, trained on WAFL 2022 to 2025 with a hand-checked list of {m['pickups']} pick-ups "
+         "(mid-season draftees counted for the season they were picked from). Walk-forward test, each of 2024 and 2025 predicted from earlier seasons only: AUC "
+         f"{t4['auc_model']} against {t4['auc_base']} for WAFL WAR and age alone, on {t4['events']} pick-ups with 5+ games. Most WAFL draftees play few senior games first, so the "
+         f"board misses most draft-age picks. Tier cut-offs are scaled to the WAFL pool. The AFL games chance for listed WAFL players is weaker (AUC {m['auc_afl']}, 138 player-seasons). "
+         "Club fits are not shown on WAFL cards yet.</p>")
+hub['meta']['method'] = meth
+out = s[:a] + json.dumps(hub, separators=(',', ':'), ensure_ascii=False) + s[a + end:]
+open(PAGE, 'w').write(out)
+print('players', len(hub['players']), 'WAFL', len(W['players']))
