@@ -649,9 +649,12 @@ MADEW = sorted(MADEW, key=lambda x: (-x['y'], -x['ag']))
 log('who made it (WAFL):', len(MADEW), pd.Series([m['y'] for m in MADEW]).value_counts().to_dict())
 # track record: walk-forward pick-up board (each season predicted from earlier seasons only), top 12 aged 20 and over
 TRW = []
-for y_, b in WF[WF.grp == 'o20'].groupby('Season'):
+# 2023: too few earlier pick-ups to train walk-forward (2022 alone), so it's leave-one-season-out like the VFL boards (trained on 2022, 2024 and 2025)
+o20 = Pk[Pk.Age >= 20]; tr23, te23 = o20[o20.Season != 2023], o20[o20.Season == 2023].copy()
+te23['p'] = lr().fit(tr23[FO], tr23.y).predict_proba(te23[FO])[:, 1]; te23['rk'] = te23.p.rank(ascending=False, method='first'); te23['grp'] = 'o20'
+for y_, b in pd.concat([te23, WF[WF.grp == 'o20']]).groupby('Season'):
     top = b.nsmallest(12, 'rk')
-    TRW.append(dict(y=int(y_), n=int(len(b)), hits=int(top.y.sum()), rows=[dict(n=x.Player, t=x.Team, a=r2(x.Age, 1), rk=int(x.rk), pj=r2(x.pj), y=int(x.y),
+    TRW.append(dict(y=int(y_), n=int(len(b)), hits=int(top.y.sum()), m='loso' if y_ == 2023 else 'wf', rows=[dict(n=x.Player, t=x.Team, a=r2(x.Age, 1), rk=int(x.rk), pj=r2(x.pj), y=int(x.y),
                     nx=later_cached(x.pid, int(y_))) for x in top.itertuples()]))
 log('track (WAFL):', [(t['y'], t['n'], sum(1 for r in t['rows'] if r['nx'])) for t in TRW])
 meta = dict(made=MADEW, track=TRW, rates=RATES, cuts=CUTS, test4=TEST4, auc_afl=AUC_A, ppw=round(PPW, 1), repl={k: round(v, 3) for k, v in RPL.items()},
