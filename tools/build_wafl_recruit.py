@@ -156,8 +156,16 @@ if os.path.exists(_pc):
         v = getattr(r_, 'position_2026_hugo', None)
         if isinstance(v, str) and v.strip():
             hit = [pid for pid, nm in zip(LN[NOW].index, LN[NOW]['name']) if nk(nm) == nk(r_.name)]
-            for pid in hit: POSD[(pid, NOW)] = v.strip()
-            log(f'2026 position (Hugo): {r_.name} -> {v.strip()}' + ('' if hit else ' (NOT FOUND)'))
+            for pid in hit:
+                vv = v.strip()
+                if vv == 'Gen. Forward/Midfielder': vv = 'Mid-Forward'                      # the tool's own mid-forward class
+                elif vv == 'Utility': continue                                              # no single role: keep the 2026 stats read
+                elif '/' in vv:                                                             # two roles: the one his 2026 stats favour
+                    a_, b_ = vv.split('/'); b_ = b_ if b_ in POSP[pid] else a_.split()[0] + ' ' + b_
+                    vv = max([a_, b_], key=lambda q: POSP[pid].get(q, 0))
+                POSD[(pid, NOW)] = vv
+                log(f'2026 position (Hugo): {r_.name} -> {v.strip()} = {vv}')
+            if not hit: log(f'2026 position (Hugo): {r_.name} NOT FOUND')
 for y in YRS: LN[y]['pos'] = [POSD[(p, y)] for p in LN[y].pid]
 pd.DataFrame([dict(pid=k, name=LN[NOW].loc[k, 'name'], **v) for k, v in POSP.items()]).to_csv(os.path.join(os.path.dirname(OUTJ) or '.', 'wafl_pos_probs_2026.csv'), index=False)
 
