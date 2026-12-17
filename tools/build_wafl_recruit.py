@@ -149,6 +149,12 @@ for y in YRS:
         if y == NOW and pid in LN[NOW - 1].index and LN[NOW - 1].loc[pid, 'g'] >= 5:   # 2026 basic stats only: blend in his 2025 full-stat read
             p2 = pos_probs(LN[NOW - 1].loc[pid].to_dict(), h); pr = {k: 0.5 * pr[k] + 0.5 * p2[k] for k in pr}
         POSD[(pid, y)] = max(pr, key=pr.get)
+# Hugo's 2027 positions win over the stats read for the current season (state-leagues/wafl_positions_2027.csv)
+POS27 = pd.read_csv(SL + 'wafl_positions_2027.csv', encoding='utf-8-sig') if os.path.exists(SL + 'wafl_positions_2027.csv') else pd.DataFrame(columns=['name', 'player_id', 'position_2027'])
+for r_ in POS27.itertuples():
+    hit = [pid for pid in LN[NOW].index if str(pid) == str(r_.player_id)] or [pid for pid, nm in zip(LN[NOW].index, LN[NOW]['name']) if nk(nm) == nk(r_.name)]
+    for pid in hit: POSD[(pid, NOW)] = r_.position_2027
+    log(f'2027 position: {r_.name} -> {r_.position_2027}' + ('' if hit else ' (NOT FOUND)'))
 for y in YRS: LN[y]['pos'] = [POSD[(p, y)] for p in LN[y].pid]
 
 # ---------------- WAFL WAR (VFL WAR method) ----------------
@@ -291,7 +297,9 @@ VFLPOOL = {'u20': sum(1 for p in HUB['players'] if p['ch'].get('grp') == 'under 
 N = T[T.Season == NOW].copy()
 MODELS = {}
 for lab, f, m in (('u20', FU, Pk.Age < 20), ('o20', FO, Pk.Age >= 20)): MODELS[lab] = (lr().fit(Pk[m][f], Pk[m].y), f)
-cand = N[~N.listed & (N.g >= 5)].copy(); cand['grp'] = np.where(cand.Age < 20, 'u20', 'o20')
+RETIRED27 = {(k, tm) for k, tm, t in zip(ST27.k, ST27.team, ST27.status_2027.astype(str)) if t.strip().lower() == 'retired'}
+cand = N[~N.listed & (N.g >= 5) & ~pd.Series([(nk(a), b) in RETIRED27 for a, b in zip(N.Player, N.Team)], index=N.index)].copy();   # retired players come off the board, as on the VFL board
+cand['grp'] = np.where(cand.Age < 20, 'u20', 'o20')
 for lab, (m, f) in MODELS.items():
     k = cand.grp == lab
     if k.any(): cand.loc[k, 'pp'] = m.predict_proba(cand.loc[k, f].fillna(cand[f].median()))[:, 1]
