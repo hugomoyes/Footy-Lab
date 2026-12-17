@@ -59,6 +59,11 @@ FF = pd.read_csv(SL + 'wafl_2026_footyfacts_totals.csv')
 FF['name'] = [f"{p.split(',')[1].strip()} {p.split(',')[0].strip().title()}" if ',' in p else p for p in FF.Player]
 ST27 = pd.read_csv(SL + 'wafl_2027_list_status_filled.csv', encoding='utf-8-sig'); ST27['k'] = ST27.name.map(nk)
 ST27['team'] = ST27.wafl_club_2026.map(tm_name)
+# two different Bailey Banfields (Hugo, 17 Dec): Peel's is Fremantle-listed (CD_I998180, born 1998); Claremont's is the 2005-born non-listed one
+# (CD_I1028225). The list sheet gave both rows the Fremantle/Essendon status, so the Claremont row is cleared.
+_bp = (ST27.k == 'baileybanfield') & (ST27.team == 'Peel Thunder'); _bc = (ST27.k == 'baileybanfield') & (ST27.team == 'Claremont')
+ST27.loc[_bp, 'player_id'] = 'CD_I998180'
+ST27.loc[_bc, ['afl_list_2026', 'afl_club_2027']] = np.nan; ST27.loc[_bc, 'status_2027'] = 'Not on an AFL list'
 FF['team'] = FF.Team.map(tm_name)
 FF = FF.merge(ST27[['k', 'team', 'name', 'player_id']].rename(columns={'name': 'disp'}), on=['k', 'team'], how='left')
 log('2026 FootyFacts rows', len(FF), 'linked to the list sheet', int(FF.disp.notna().sum()))
@@ -69,6 +74,12 @@ L26 = pd.DataFrame({'pid': FF.pid, 'name': FF.disp.fillna(FF.name), 'team': FF.t
                     'Tackles': FF['T'] / g, 'Inside50s': FF.I50 / g, 'KickPercentage': 100 * FF.K / FF.D.replace(0, np.nan), 'Season': NOW})
 for s in ALL:
     if s not in L26: L26[s] = np.nan
+# clearances from footyinfo's 2026 totals (Hugo, 17 Dec), matched by name and club
+FI = pd.read_csv(SL + 'footyinfo_wafl_player_stats_2026_totals.csv'); FI['k'] = FI.Player.map(nk)
+FI['team'] = FI.Team.map(lambda t: {'Peel': 'Peel Thunder'}.get(t, tm_name(t)))
+_cl = {(k, t): c for k, t, c in zip(FI.k, FI.team, FI.Clearances)}
+L26['TotalClearances'] = [(_cl.get((k, t), np.nan)) / gg for k, t, gg in zip(FF.k, FF.team, g)]
+log('2026 clearances matched from footyinfo:', int(L26.TotalClearances.notna().sum()), 'of', len(L26))
 LN[NOW] = L26
 LN = {y: d.drop_duplicates('pid').set_index('pid', drop=False) for y, d in LN.items()}
 
