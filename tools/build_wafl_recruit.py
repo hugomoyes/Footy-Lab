@@ -36,6 +36,8 @@ def log(*a):
 
 # ---------------- the live VFL tool ----------------
 HUB = C.read_hub(os.path.join(REPO, 'vfl-recruitment-tool.html'))
+# the page may already hold WAFL players from an earlier combined build: everything below must be fitted on VFL players only
+HUB['players'] = [P for P in HUB['players'] if P.get('lg') != 'WAFL']
 RAD = C.read_radar(os.path.join(REPO, 'vfl-radar.html'))
 D26 = C.read_afl_war26(os.path.join(REPO, 'afl-war.html'))
 TR, BMAP, fit, nfit = C.recover(HUB, RAD)
@@ -384,10 +386,11 @@ CV = {}
 for p in POS:
     c = Cn[Cn.pos == p]
     if len(c): CV[p] = (c, pct_matrix(pd.DataFrame([EQ[(a, b)] for a, b in zip(c.pid, c.Season)], index=c.index), CK[p], APC[p]))
-# club needs: the live tool's needs sheet isn't in the project files, so they're read back from its own club-fit cards (13 of 18 clubs)
+# club needs: Hugo's AFL 2027 club list needs sheet (the same needs the VFL cards use; positional needs are analyst inferences)
 NEEDS = {}
-for P in HUB['players']:
-    for f in P['fits']: NEEDS.setdefault(f['club'], {})[f['rank']] = (f['need'], f['conf'])
+for _, r_ in pd.read_csv(SL + 'afl_club_list_needs_2027.csv', encoding='utf-8-sig').iterrows():
+    NEEDS[r_.club] = {k: (r_[f'priority_need_{k}'], r_.priority_confidence) for k in (1, 2, 3) if pd.notna(r_[f'priority_need_{k}'])}
+log(f'club needs: {len(NEEDS)} clubs from afl_club_list_needs_2027.csv')
 MAPN = [('ruck', ['Ruck']), ('key defen', ['Key Defender']), ('key forward', ['Key Forward']), ('small forward', ['Gen. Forward', 'Mid-Forward']),
         ('wing/forward', ['Gen. Forward', 'Mid-Forward']), ('forward-line', ['Gen. Forward', 'Key Forward', 'Mid-Forward']), ('forward depth', ['Gen. Forward', 'Key Forward', 'Mid-Forward']),
         ('midfield', ['Midfielder', 'Mid-Forward']), ('defensive depth', ['Gen. Defender', 'Key Defender'])]
@@ -554,10 +557,10 @@ def build(i):
     dob = dob_of(pid, n); h = ht_of(pid, n)
     a_now = (ASAT - pd.Timestamp(dob)).days / 365.25 if dob else None
     P = dict(n=n, lg='WAFL', t=r.Team, tf=r.Team, far=far, aflg=int(r.aflnow), p=pos, a=r2(a_now, 1), g=int(r.g), pj=r2(pj), ap=int(round(aflpct(pj, pos))), band=bnd,
-             crank=round(crank), cn=CN[pos], lvl=r2(r.lvl, 0), war=r2(r.WAR), team=LADR.get(r.Team), st=st_, listed=listed, signed=signed, sfit=None,
+             crank=round(crank), cn=CN[pos], lvl=r2(r.lvl, 0), war=r2(r.WAR), team=LADR.get(r.Team), st=st_, listed=listed, signed=signed, sfit=sfit,
              delisted=delisted, drafted=drafted(pid) if str(pid).startswith('CD_') else None, ly=ly, club_latest=latest, lt=None,
              prof=dict(dob=dob, h=str(h) if h else None, jr=None, toy=False, bf=None), car=car, stats=stats, radar=radar, dna=dna, outc=outc, styc=styc,
-             comps=comps, base=base, ch=ch, fits=[], dem=DEM[pos], small=bool(r.g < 8))
+             comps=comps, base=base, ch=ch, fits=fl, dem=DEM[pos], small=bool(r.g < 8))
     P['sum'] = summary(P)
     return P
 
