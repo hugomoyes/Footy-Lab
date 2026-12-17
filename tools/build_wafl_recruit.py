@@ -142,14 +142,24 @@ def pos_probs(row, h):
     cols = FULLP if full else BASIC; key = ('full' if full else 'basic') + ('_h' if h else '')
     x = pd.DataFrame([[row.get(c, np.nan) for c in cols] + ([h] if h else [])], columns=cols + (['h'] if h else [])).fillna(0)
     m = PM[key]; return dict(zip(m.classes_, m.predict_proba(x)[0]))
-POSD = {}
+POSD = {}; POSP = {}
 for y in YRS:
     for pid, r in LN[y].iterrows():
         h = ht_of(pid, r['name']); pr = pos_probs(r.to_dict(), h)
-        if y == NOW and pid in LN[NOW - 1].index and LN[NOW - 1].loc[pid, 'g'] >= 5:   # 2026 basic stats only: blend in his 2025 full-stat read
-            p2 = pos_probs(LN[NOW - 1].loc[pid].to_dict(), h); pr = {k: 0.5 * pr[k] + 0.5 * p2[k] for k in pr}
+        # positions come from each season's own stats (Hugo, 17 Dec: 2026 positions from 2026); no blend with 2025
         POSD[(pid, y)] = max(pr, key=pr.get)
+        if y == NOW: POSP[pid] = pr
+# Hugo's 2026 position checks win over the stats read (state-leagues/wafl_positions_to_check_2026.csv, column position_2026_hugo)
+_pc = SL + 'wafl_positions_to_check_2026.csv'
+if os.path.exists(_pc):
+    for r_ in pd.read_csv(_pc, encoding='utf-8-sig').itertuples():
+        v = getattr(r_, 'position_2026_hugo', None)
+        if isinstance(v, str) and v.strip():
+            hit = [pid for pid, nm in zip(LN[NOW].index, LN[NOW]['name']) if nk(nm) == nk(r_.name)]
+            for pid in hit: POSD[(pid, NOW)] = v.strip()
+            log(f'2026 position (Hugo): {r_.name} -> {v.strip()}' + ('' if hit else ' (NOT FOUND)'))
 for y in YRS: LN[y]['pos'] = [POSD[(p, y)] for p in LN[y].pid]
+pd.DataFrame([dict(pid=k, name=LN[NOW].loc[k, 'name'], **v) for k, v in POSP.items()]).to_csv(os.path.join(os.path.dirname(OUTJ) or '.', 'wafl_pos_probs_2026.csv'), index=False)
 
 # ---------------- WAFL WAR (VFL WAR method) ----------------
 EQM, neq = WW.equity_models(ROOT)
