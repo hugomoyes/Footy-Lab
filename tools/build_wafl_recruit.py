@@ -614,7 +614,47 @@ log('WAFL cards', len(players), '| no birth date', len(noage), noage)
 log('bands', pd.Series([p['band'] for p in players]).value_counts().to_dict())
 log('status', pd.Series([p['st'] for p in players]).value_counts().to_dict())
 log('tiers', pd.Series([p['ch'].get('tier') for p in players if p['ch'].get('tier')]).value_counts().to_dict())
-meta = dict(rates=RATES, cuts=CUTS, test4=TEST4, auc_afl=AUC_A, ppw=round(PPW, 1), repl={k: round(v, 3) for k, v in RPL.items()},
+# who made it: every non-listed WAFL player picked up 2022-25 (5+ games that season), with the closest non-listed 2026 WAFL players
+PIDX = {pid: k for k, pid in enumerate(N.loc[N.index[(N.g >= 5)], 'pid'])}
+LOOK = {}
+for k, i in enumerate(N.index[(N.g >= 5)]):
+    r = N.loc[i]
+    if r.listed or pd.isna(r.Age) or r.pos not in CV or players[k]['st'] == 'Retired': continue
+    eq = EQ[(r.pid, NOW)]
+    LOOK.setdefault(r.pos, []).append((k, np.array([pct_of(APC[r.pos][x], eq[x], x in INV) for x in CK[r.pos]]), r.Age, r.lvl, trend(r.pid, NOW), r.g))
+def afl_after(pid, y):
+    gg = ww = wg = 0
+    for yy in range(y + 1, NOW + 1):
+        g0 = afl_games(pid, yy); gg += g0; w0 = afl_war(pid, yy)
+        if g0 and w0 is not None: ww += w0; wg += g0
+    return int(gg), (r2(20 * ww / wg) if wg else None)
+MADEW = []
+for p_ in POS:
+    if p_ not in CV: continue
+    cdf, cM = CV[p_]
+    for j in np.where(cdf.y.values == 1)[0]:
+        c = cdf.iloc[j]; L_ = LOOK.get(p_, [])
+        if not L_: continue
+        D = []
+        for k, v, ag_, lv_, tr_, g_ in L_:
+            prof = (100 - rms_sim(v, cM[j:j + 1])[0]) / 18
+            dtr = 0 if (pd.isna(tr_) or pd.isna(c.tr)) else (tr_ - c.tr) / 25
+            D.append((np.sqrt(prof ** 2 + ((ag_ - c.Age) / 1.5) ** 2 + (np.nan_to_num(lv_ - c.lvl) / 12) ** 2 + 0.5 * dtr ** 2 + 0.3 * ((g_ - c.g) / 8) ** 2), k))
+        D.sort(key=lambda x: x[0])
+        lo = later_cached(c.pid, int(c.Season)); ag_, aw_ = afl_after(c.pid, int(c.Season))
+        MADEW.append(dict(n=c.Player, t=c.Team, y=int(c.Season), a=r2(c.Age, 1), p=p_, g=int(c.g), lvl=r2(c.lvl, 0), pj=r2(c.pj),
+                          club=(lo or {}).get('club') or short(AFLCLUB.get((c.pid, int(c.Season) + 1))) or short(AFLCLUB.get((c.pid, int(c.Season)))), ag=ag_, aw=aw_,
+                          lk=[dict(i=k, s=int(round(100 * math.exp(-d / 3)))) for d, k in D[:3]]))
+MADEW = sorted(MADEW, key=lambda x: (-x['y'], -x['ag']))
+log('who made it (WAFL):', len(MADEW), pd.Series([m['y'] for m in MADEW]).value_counts().to_dict())
+# track record: walk-forward pick-up board (each season predicted from earlier seasons only), top 12 aged 20 and over
+TRW = []
+for y_, b in WF[WF.grp == 'o20'].groupby('Season'):
+    top = b.nsmallest(12, 'rk')
+    TRW.append(dict(y=int(y_), n=int(len(b)), hits=int(top.y.sum()), rows=[dict(n=x.Player, t=x.Team, a=r2(x.Age, 1), rk=int(x.rk), pj=r2(x.pj), y=int(x.y),
+                    nx=later_cached(x.pid, int(y_))) for x in top.itertuples()]))
+log('track (WAFL):', [(t['y'], t['n'], sum(1 for r in t['rows'] if r['nx'])) for t in TRW])
+meta = dict(made=MADEW, track=TRW, rates=RATES, cuts=CUTS, test4=TEST4, auc_afl=AUC_A, ppw=round(PPW, 1), repl={k: round(v, 3) for k, v in RPL.items()},
             n=len(players), pickups=int(T.y.sum()), translation_fit=round(fit, 4), equity={k: v[1] for k, v in EQM.items()}, log=LOG)
 json.dump(dict(meta=meta, players=players), open(OUTJ, 'w'), separators=(',', ':'), default=float)
 print('wrote', OUTJ)
