@@ -30,7 +30,7 @@ meth += (MARK + f" Every player with 5+ WAFL games in 2026 ({m['n']}) goes throu
          "(mid-season draftees counted for the season they were picked from). Walk-forward test, each of 2024 and 2025 predicted from earlier seasons only: AUC "
          f"{t4['auc_model']} against {t4['auc_base']} for WAFL WAR and age alone, on {t4['events']} pick-ups with 5+ games. Most WAFL draftees play few senior games first, so the "
          f"board misses most draft-age picks. Tier cut-offs are scaled to the WAFL pool. The AFL games chance for listed WAFL players is weaker (AUC {m['auc_afl']}, 138 player-seasons). "
-         "Who made it and the track record include WAFL pick-ups from 2022 to 2025 (those with 5+ games that season) and the WAFL board's walk-forward top 12 for 2024 and 2025. Club fits use the same AFL 2027 club needs sheet as the VFL cards. Its positional needs are analyst inferences from list changes, and four clubs are rated low confidence, so read each fit with its confidence.</p>")
+         "Who made it and the track record include WAFL pick-ups from 2022 to 2025 (those with 5+ games that season) and the WAFL board's top 12 for 2023 (trained on the other seasons, as the VFL boards are) and for 2024 and 2025 (walk-forward). Club fits use the same AFL 2027 club needs sheet as the VFL cards. Its positional needs are analyst inferences from list changes, and four clubs are rated low confidence, so read each fit with its confidence.</p>")
 hub['meta']['method'] = meth
 out = s[:a] + json.dumps(hub, separators=(',', ':'), ensure_ascii=False) + s[a + end:]
 open(PAGE, 'w').write(out)
