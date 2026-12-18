@@ -80,6 +80,20 @@ FI['team'] = FI.Team.map(lambda t: {'Peel': 'Peel Thunder'}.get(t, tm_name(t)))
 _cl = {(k, t): c for k, t, c in zip(FI.k, FI.team, FI.Clearances)}
 L26['TotalClearances'] = [(_cl.get((k, t), np.nan)) / gg for k, t, gg in zip(FF.k, FF.team, g)]
 log('2026 clearances matched from footyinfo:', int(L26.TotalClearances.notna().sum()), 'of', len(L26))
+# contested and uncontested possessions, contested marks and frees from footyinfo's 2026 totals (Hugo, 18 Dec; state-leagues/
+# footyinfo_wafl_2026_extra_stats_filled.csv), per game on that file's own games. Intercepts, rebound 50s, tackles inside 50, score
+# involvements and effective disposals stay blank there, so those still come from 2025 or the position average.
+_xf = SL + 'footyinfo_wafl_2026_extra_stats_filled.csv'
+if os.path.exists(_xf):
+    XS = pd.read_csv(_xf, encoding='utf-8-sig'); XS['k'] = XS.Player.map(nk)
+    XS['team'] = XS.Team.map(lambda t: {'Peel': 'Peel Thunder'}.get(t, tm_name(t)))
+    XS = XS.drop_duplicates(['k', 'team']).set_index(['k', 'team'])
+    for col, key in (('contested_possessions', 'ContestedPossessions'), ('uncontested_possessions', 'UncontestedPossessions'),
+                     ('contested_marks', 'ContestedMarks'), ('frees_for', 'FreesFor'), ('frees_against', 'FreesAgainst')):
+        L26[key] = [XS.at[(k, t), col] / XS.at[(k, t), 'Games'] if (k, t) in XS.index and pd.notna(XS.at[(k, t), col]) and XS.at[(k, t), 'Games'] > 0 else np.nan
+                    for k, t in zip(FF.k, FF.team)]
+    L26['ContestedPossessionRate'] = 100 * L26.ContestedPossessions / (L26.ContestedPossessions + L26.UncontestedPossessions).replace(0, np.nan)
+    log('2026 extra stats matched from footyinfo:', int(L26.ContestedPossessions.notna().sum()), 'of', len(L26))
 LN[NOW] = L26
 LN = {y: d.drop_duplicates('pid').set_index('pid', drop=False) for y, d in LN.items()}
 

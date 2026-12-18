@@ -19,8 +19,9 @@ hub['meta']['wafl'] = {k: m[k] for k in ('rates', 'cuts', 'test4', 'auc_afl', 'n
 MARK = '<p><b>WAFL players.</b>'
 meth = hub['meta']['method'].split(MARK)[0]
 meth += (MARK + f" Every player with 5+ WAFL games in 2026 ({m['n']}) goes through the VFL translation above unchanged (the WAFL backtest found the VFL factor "
-         "predicted WAFL players' AFL output as well as a WAFL-specific one). 2026 WAFL numbers are season totals (finals included) with eight basic stats; any other stat comes from his "
-         "2025 WAFL season at a fifth of the weight, or the WAFL position average, so WAFL projections are rougher than VFL ones. Earlier seasons (2022 to 2025) come from the AFL's "
+         "predicted WAFL players' AFL output as well as a WAFL-specific one). 2026 WAFL numbers are season totals (finals included): eight basic stats from FootyFacts, plus clearances, contested and "
+         "uncontested possessions, contested marks and frees from footyinfo. Intercepts, rebound 50s, tackles inside 50, score involvements and disposal efficiency "
+         "come from his 2025 WAFL season at a fifth of the weight, or the WAFL position average, so WAFL projections are rougher than VFL ones. Earlier seasons (2022 to 2025) come from the AFL's "
          "WAFL match files via fitzRoy.</p>"
          f"<p><b>WAFL WAR and level.</b> The WAFL has no Footy Lab WAR, so it is rebuilt with the VFL WAR method: equity estimated from box-score stats (r {m['equity']['basic']} with real "
          f"equity on the eight 2026 stats, {m['equity']['full']} on the full set), club adjustment from the ladder, replacement level from players outside a club's top 20 and off AFL "
